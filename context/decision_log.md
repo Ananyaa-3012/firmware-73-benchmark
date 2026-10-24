@@ -47,3 +47,15 @@ confound; budget ($18) allows 3 runs (~$12) with a buffer. Design reviewed by st
 Decided by: user + stats-reviewer
 Revisit if: dry run doesn't list 240 calls; any OpenRouter run fails or is partial; n=3
 SD judged too unstable (then add 1 run or use the 3-model yardstick as sensitivity).
+
+## 2026-10-24 — Amendment: OpenRouter side of the CLI comparison becomes 5 genC runs
+Made at 15:20 IST, before the 2 extra runs exist and before any CLI-vs-OpenRouter statistic
+was computed. Only the 3 new OpenRouter runs' raw scores had been looked at (completeness check).
+Options considered: keep 3 OpenRouter runs; add 1; add 2.
+Chosen: add 2 genC runs (`backfill --target-runs 6 --per-algo`), so the OpenRouter side =
+the 5 genC runs from 2026-10-24 (old genB exp-40 run still excluded). Margin = median cell SD
+across those 5 runs. Everything else in the pre-registration unchanged.
+Why: SD from 3 values is very unstable; 5 vs 5 matches the CLI side. Measured cost of the 3
+runs was $8.70 (~$2.90/run), so 2 more (~$5.80) fit the researcher's remaining budget.
+Decided by: user
+Revisit if: either extra run is incomplete — then analyse the complete runs and report n.
