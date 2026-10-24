@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+literature/.text_cache/
+experiments/logs/
+.claude/skills
+.claude/agents
+.claude/settings.json
+.claude/hooks
+experiments/*/runs/*/checkpoints/
+reports/ledgers.xlsx

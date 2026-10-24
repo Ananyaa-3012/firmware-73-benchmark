@@ -1,0 +1,14 @@
+# Search terms for the literature survey — proposed from the approved project
+# understanding, then edited and approved by you. Only approved terms are searched.
+# origin: user | ai-suggested | user-revised
+# There is deliberately no `approved:` field: you approve it in your own terminal with
+# the command Claude hands you (tools.status.state approval-command --gate search-terms),
+# pinned to this file's exact content — any edit afterwards (even to a comment)
+# means approving again before the sweep will run.
+terms:
+  core: []        # the central phrases, e.g. {term: "quantization-aware training", origin: ai-suggested}
+  methods: []     # techniques and algorithms
+  problems: []    # the tasks / datasets / settings the work applies to
+  synonyms: []    # other names for the same things
+  exclude: []     # terms that pull in unrelated work
+queries: []       # combined search strings actually used, e.g. '"physics-informed" "quantization"'

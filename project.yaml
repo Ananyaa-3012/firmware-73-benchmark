@@ -1,0 +1,53 @@
+# Project-level config. Any key here overrides config/pipeline.yaml in the
+# framework. Project code must read its tunable values from config too — never
+# hardcode them (see shared/CODING_STANDARDS.md).
+
+project:
+  name: firmware-73-benchmark
+  created: 2026-10-24
+  framework_root: /home/ananyaa/shru_researcher
+
+# Confirm with the user during project-setup; do not guess.
+compute:
+  profile: null   # name of config/compute/<name>.yaml in the framework; set in project-setup
+  notes: ""
+
+symbolic_verification:
+  seed: 0
+
+# Seed sweeps (seed-sweep skill): which experiment-config key holds the random seed.
+# Asked before the first sweep (shared/RECURRING_QUESTIONS.md R1).
+seed_sweep:
+  seed_key: null   # e.g. train.seed
+
+# Chosen with the user in project-setup from recommendations; edit any time.
+expert_panel:
+  seats: []        # [{domain, focus, why, researcher_level}] — always-on seats are added automatically
+
+# Paper categories — suggested by the AI, decided by you. Each one is a Zotero
+# sub-folder (zotero_path) and every paper in the papers table gets one category.
+literature:
+  zotero_root: null          # e.g. "PINNs" — the Zotero collection for this project
+  categories: []             # [{name, description, zotero_path}]
+  coverage:
+    start_year: null
+
+# Filled by venue-targeting from official sources (each value's source URL in
+# paper/venue.md). null = not stated in sources / not decided yet.
+venue:
+  name: null
+  year: null
+  track: null
+  cfp_url: null
+  template_url: null
+  deadline: null
+  page_limit: null
+  references_count_toward_limit: null
+  anonymized: null
+  checklist_required: null
+  llm_use_policy: null
+  plot_style: null
+
+analysis:
+  metric_direction: {}   # e.g. {l2_error: lower, accuracy: higher} — required before comparisons
+  equivalence_margins: {}   # e.g. {l2_error: 0.005} — set before any results exist
