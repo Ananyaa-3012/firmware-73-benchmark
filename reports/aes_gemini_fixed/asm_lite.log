@@ -1,0 +1,75 @@
+Gemini_3.5_Flash_Lite run 1 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 2 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 3 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 4 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed diffusion score=1.0
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 5 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed confusion score=0.9
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_second_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-asm AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_first_fixed diffusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_second_fixed diffusion score=1.0
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-asm   AES_third_fixed diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete

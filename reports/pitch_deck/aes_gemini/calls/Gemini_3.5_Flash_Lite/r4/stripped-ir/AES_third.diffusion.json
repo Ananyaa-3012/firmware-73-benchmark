@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c6a5629fec528f8f5ed56d6624545d9d7ccac62741931477c95c3d056c63cff2",
+  "prompt_chars": 64478,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"S-box table lookups and multi-byte XOR chains\",\n      \"spread\": \"One input bit propagates through 44 rounds of table lookups and mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\",\n      \"what\": \"Nested multiplications and row additions across 16 state bytes\",\n      \"spread\": \"Full avalanche effect spreading input changes across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Extensive multi-round block cipher structure with full avalanche potential and widespread bit dependency.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Extensive multi-round block cipher structure with full avalanche potential and widespread bit dependency."
+  },
+  "usage": {
+    "promptTokenCount": 33816,
+    "candidatesTokenCount": 240,
+    "totalTokenCount": 34056,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-27T01:16:01+00:00"
+}

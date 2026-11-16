@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion"
+          },
+          {
+            "text": "_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiplications and additions combining state"
+          },
+          {
+            "text": " and key bytes\",\n      \"spread\": \"Each input byte influences multiple output bytes across rounds\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Bit-shifts, z"
+          },
+          {
+            "text": "ext, and bitwise indexing (and/xor)\",\n      \"spread\": \"Bytes index into substituted locations spreading bits"
+          },
+          {
+            "text": " widely\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n"
+          },
+          {
+            "text": "      \"what\": \"Iterative multi-round calls to @8 and @9\",\n      \"spread\": \""
+          },
+          {
+            "text": "Complete avalanche across all 128 state bits through 10 rounds\"\n    }\n  ],\n  "
+          },
+          {
+            "text": "\"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_"
+          },
+          {
+            "text": "per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \""
+          },
+          {
+            "text": "summary\": \"Multi-round block cipher structure with strong avalanche potential, achieving widespread bit dependency via iterative mixing and permutations.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TzzgLF1p5j0bXe8dSPYToF132b29Fba6CW2pCsGoq2pufEITDwlgjQcDH6rjF9QP4r8Es6Mc07ISqrzXBu9sBgW3aIiYyZeXNCGdO5w44GtosGiMgn/2fN6g="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 297,
+    "totalTokenCount": 18943,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "xrThapToLoLl4t4P84PgkAE"
+}

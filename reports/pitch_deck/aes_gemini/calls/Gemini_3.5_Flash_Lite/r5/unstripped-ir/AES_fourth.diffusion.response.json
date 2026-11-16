@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"Vector multiplication, Galois"
+          },
+          {
+            "text": " field operations, and xor mixing.\",\n      \"spread\": \"Single input byte influences multiple state bytes across rounds.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"non_linear_mixing\",\n      \"location\": \"key_schedule\",\n      \""
+          },
+          {
+            "text": "what\": \"S-box substitutions combined with xor operations.\",\n      \"spread\": \"Spreads single bit changes across key words"
+          },
+          {
+            "text": " recursively.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Get"
+          },
+          {
+            "text": "RoundKey.exit\",\n      \"what\": \"Multi-stage shift, addition, and select instructions.\",\n      \"spread\": \"High"
+          },
+          {
+            "text": " avalanche effect propagating through multiple iterative loops.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6"
+          },
+          {
+            "text": "+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation featuring robust multi"
+          },
+          {
+            "text": "-stage bit diffusion, S-box substitution, and Galois field mixing yielding full avalanche spread.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TGGssgtDhoEiG+THbj3/WR8wm3TllPiLUEvPNCFd/S7ievk9wkbtkwQ5zlG99Ep41PrIHxNUJKgqJn5H1tFRMEFkwDJ48h0QXWrY44dSlJxP0MbZQ3c6jkAE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 299,
+    "totalTokenCount": 17034,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "L3Tfau-SOe-43LUP8K7rgAU"
+}

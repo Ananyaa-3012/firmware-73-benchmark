@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "91e40a7b04d7e8ff1ff3a7b6e6193de93156e65ccaf7b676d89c07459a68b9fe",
+  "prompt_chars": 50597,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012f2\",\n      \"what\": \"r8b, r12b, r15b, cl combined via xor\",\n      \"spread\": \"Single input bit affects multiple state bytes via MixColumns matrix multiplication.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x0010186d\",\n      \"what\": \"rsi, rdi bytes multiplied and added\",\n      \"spread\": \"Arithmetic multiplication cascades bit changes across output bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010157a\",\n      \"what\": \"state bytes through S_box lookup\",\n      \"spread\": \"Non-linear substitution spreads input bit differences across entire state block.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES implementation with substitution, shift rows, and mix columns providing maximal structural avalanche diffusion.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES implementation with substitution, shift rows, and mix columns providing maximal structural avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 28683,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 28997,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28683
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:53:17+00:00"
+}

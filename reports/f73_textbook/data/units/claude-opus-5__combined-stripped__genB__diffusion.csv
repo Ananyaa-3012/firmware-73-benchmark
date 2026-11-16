@@ -1,0 +1,5 @@
+algo,mean,std,min,max,count,cls
+firmware_bitxor_verse1,0.05,,0.05,0.05,1,other
+sha1,0.93,,0.93,0.93,1,hash
+sm4,0.98,,0.98,0.98,1,block
+tea,0.02,,0.02,0.02,1,block

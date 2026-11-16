@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "3de564c46b208a251193144c8964a207ced5324a914bd08a51b116acc40ebda6",
+  "prompt_chars": 29002,
+  "answer": "{\n  \"f_x\": \"AES128(x, K): W = KeyExpansion(K); s = x ^ W[0..15]; for r = 1 to 9 { s = MixColumns(ShiftRows(SubBytes(s))) ^ W[16*r .. 16*r+15] }; s = ShiftRows(SubBytes(s)) ^ W[160..175]; return s\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001014a0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Key schedule byte substitution using non-linear Rijndael S-box lookup\"\n    },\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"SubBytes transformation using state byte indexing into S_box table\"\n    },\n    {\n      \"addr\": \"0x0010159b\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"xtime multiplication by 2 in GF(2^8) with conditional reduction modulo 0x11b\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Iterative SPN round structure repeating SubBytes, ShiftRows, MixColumns, and AddRoundKey\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements standard AES-128. High non-linearity is established by repeated S-box substitutions (GF(2^8) inversion), while strong key dependence is evidenced by inline key expansion of Original_Key into round keys XORed across every iterative round transformation.\"\n  }\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements standard AES-128. High non-linearity is established by repeated S-box substitutions (GF(2^8) inversion), while strong key dependence is evidenced by inline key expansion of Original_Key into round keys XORed across every iterative round transformation.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16528,
+    "candidatesTokenCount": 572,
+    "totalTokenCount": 18196,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16528
+      }
+    ],
+    "thoughtsTokenCount": 1096,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 59.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:14:02+00:00"
+}

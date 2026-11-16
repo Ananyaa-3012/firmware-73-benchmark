@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "93ff68dbff68063f3252007fcfbaaae304dc9048cd7e3598ccc01528dc94e6de",
+  "prompt_chars": 32483,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Multiplies and adds bytes across key and state buffers\",\n      \"spread\": \"Single input byte propagates into multiple adjacent state bytes via sequential dependent adds/muls\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Repeated rounds alternating AddRoundKey and vector shuffles\",\n      \"spread\": \"Feedback loop ensures full 128-bit block avalanche where every output bit depends on every input bit\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n  },\n  \"summary\": \"Multi-stage block cipher routine providing extensive avalanche and strong bit-dependency spread across all bytes.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-stage block cipher routine providing extensive avalanche and strong bit-dependency spread across all bytes."
+  },
+  "usage": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 248,
+    "totalTokenCount": 16754,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 22.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:20:45+00:00"
+}

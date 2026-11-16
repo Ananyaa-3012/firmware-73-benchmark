@@ -1,0 +1,17 @@
+algo,mean,std,min,max,count,cls
+3des,0.75,0.0,0.75,0.75,3,block
+RC2,0.75,0.0,0.75,0.75,3,block
+RC5,0.75,0.0,0.75,0.75,3,block
+RC6,0.75,0.0,0.75,0.75,3,block
+a51,0.75,0.0,0.75,0.75,3,stream
+adler32,0.75,0.0,0.75,0.75,3,other
+aes_one_round,0.75,0.0,0.75,0.75,3,block
+aha-mont64,0.75,0.0,0.75,0.75,3,other
+autokey,0.75,0.0,0.75,0.75,3,stream
+blowfish,0.75,0.0,0.75,0.75,3,block
+bzip2,0.75,0.0,0.75,0.75,3,other
+camellia,0.75,0.0,0.75,0.75,3,block
+chacha20,0.75,,0.75,0.75,1,stream
+clefia,0.75,,0.75,0.75,1,block
+crc32,0.75,,0.75,0.75,1,other
+cubic,0.75,,0.75,0.75,1,other

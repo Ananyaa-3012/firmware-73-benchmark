@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c40bbda04a5bfda0e4b6d8b0039f43ba72b3f7d6570068d57733385f39b5a59a",
+  "prompt_chars": 70732,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.88,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%26 in @AES_AddRoundKey\",\n      \"what\": \"Multiplied key and state bytes combined via addition (%25, %21)\",\n      \"spread\": \"Combines state bytes 0 and 1, spreading bit influence across state elements.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%36 in @AES_AddRoundKey\",\n      \"what\": \"Accumulated mixed state %31 combined with multiplied byte 3 (%35)\",\n      \"spread\": \"Chains dependencies from four input state bytes into single accumulated byte.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%5 in @AES_ShiftRows\",\n      \"what\": \"State byte value shifted and masked to compute dynamic index\",\n      \"spread\": \"Permutes byte locations across the 16-byte state, dispersing dependencies across array.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"The program implements multi-stage arithmetic mixing and permuted state transformations, producing strong cascade diffusion across output bits.\"\n}\n```",
+  "parsed": {
+    "score": 0.88,
+    "level": "STRONG",
+    "text": "The program implements multi-stage arithmetic mixing and permuted state transformations, producing strong cascade diffusion across output bits."
+  },
+  "usage": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 339,
+    "totalTokenCount": 39615,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "thoughtsTokenCount": 1821,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 12.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:42:39+00:00"
+}

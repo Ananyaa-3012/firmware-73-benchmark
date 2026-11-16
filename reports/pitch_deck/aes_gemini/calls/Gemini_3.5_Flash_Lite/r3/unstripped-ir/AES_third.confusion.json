@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_third",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1260d0a6bb5876b2d0dab08eb6ad5e3b25e8f4ab13fa1b694867f04dec98e321",
+  "prompt_chars": 66074,
+  "answer": "```json\n{\n  \"f_x\": \"state = AES_AddRoundKey(state, subkey); for round in 1..10: state = MixColumns(ShiftRows(SubBytes(state))) ^ round_key; state = AddRoundKey(ShiftRows(SubBytes(state)), final_key)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Implements full AES round-based structure with SubBytes, MixColumns, and AddRoundKey operations.\"\n    },\n    {\n      \"location\": \"AES_SubBytes.exit\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 255,\n      \"justification\": \"Uses an explicit 256-byte S-box array for non-linear substitution across the entire state.\"\n    },\n    {\n      \"location\": \"AES_AddRoundKey\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicitly XORs or non-linearly combines expanded round keys directly into the working state.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the complete AES-128 encryption/decryption algorithm including visible key schedule generation, S-box lookups, ShiftRows, and MixColumns. The secret key material is explicitly combined and mixed into the internal state through non-linear operations.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the complete AES-128 encryption/decryption algorithm including visible key schedule generation, S-box lookups, ShiftRows, and MixColumns. The secret key material is explicitly combined and mixed into the internal state through non-linear operations.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 34310,
+    "candidatesTokenCount": 448,
+    "totalTokenCount": 34758,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34310
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 3,
+  "wall_s": 222.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:25:47+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6a1e3b7de50938a51da83a83af9ef37360b69025d891fcb04d011a28bad384ef",
+  "prompt_chars": 39994,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%175, %182, %190, %192\",\n      \"what\": \"Mixes S-box output vectors using GF(2^8) shift-row arithmetic.\",\n      \"spread\": \"Single input bit affects entire state array across multiple rows.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"what\": \"Iterative round transformations with sub-bytes, shift, mix-columns.\",\n      \"spread\": \"Avalanche propagation reaches saturation through 10 full encryption rounds.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%43, %44, %45, %47\",\n      \"what\": \"XOR operations combined with S-box table lookups in key schedule.\",\n      \"spread\": \"Expands key bytes into fully dependent round key bit arrays.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation featuring strong cryptographic diffusion with widespread bit dependency across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES implementation featuring strong cryptographic diffusion with widespread bit dependency across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 20607,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 19.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:19:50+00:00"
+}

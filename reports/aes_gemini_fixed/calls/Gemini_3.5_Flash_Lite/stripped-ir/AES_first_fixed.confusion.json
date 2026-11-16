@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+  "prompt_chars": 36567,
+  "answer": "```json\n{\n  \"f_x\": \"Iterates a sequence of 10 rounds where state @1 is transformed by subfunction @8 (matrix-like multiplication / linear mixing using key-like buffer @0) and subfunction @9 (data-dependent index permutations / byte substitutions using bitwise shifts, AND masks, and XORs), interspersed with vector additions.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Function @8 performs chained multiplications and additions between the state and the external buffer @0 across multiple rows, creating strong non-linear diffusion.\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Function @9 uses byte values from the state as indices (via zero-extension, shifts, masks, and XORs) to perform byte permutations, mimicking an S-box substitution layer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code exhibits high structural confusion through repeated rounds of non-linear state permutations and mixing operations. Buffer @0 acts as an external key or parameter matrix, satisfying INDIRECT key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code exhibits high structural confusion through repeated rounds of non-linear state permutations and mixing operations. Buffer @0 acts as an external key or parameter matrix, satisfying INDIRECT key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18731,
+    "candidatesTokenCount": 371,
+    "totalTokenCount": 19102,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18731
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:39:28+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "34ef609615541f5283a7f9ddeff8bdcb1880967677c4fc29e97a372e93818a2f",
+  "prompt_chars": 57825,
+  "answer": "```json\n{\n  \"f_x\": \"State = DAT_00105030; Key = DAT_00105020; for round in 0..9 { State = MulMix(State, Key); State += 0xFD; State = DataDepPermute(State); State += 0x03; }; return State;\",\n  \"confusion_score\": 0.92,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x101381\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear AES S-box table lookup (DAT_00105040) performing byte substitution on input state bytes.\"\n    },\n    {\n      \"addr\": \"0x1013e4\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Galois Field GF(2^8) multiplication by 2 with conditional xor 0x1b reduction in MixColumns layer.\"\n    },\n    {\n      \"addr\": \"0x101c55\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"8-bit multiplication between key schedule bytes and state buffer bytes creating quadratic non-linear mixing.\"\n    },\n    {\n      \"addr\": \"0x102036\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"State byte values masked with 0x03 are used as dynamic indices to select target memory offsets.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"High confusion score (0.92) due to iterative AES S-box lookups, GF(2^8) polynomial reductions, and non-linear byte multiplications. Key dependence is INDIRECT as the cipher operates on key schedule tables and pre-expanded key material.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.92,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"High confusion score (0.92) due to iterative AES S-box lookups, GF(2^8) polynomial reductions, and non-linear byte multiplications. Key dependence is INDIRECT as the cipher operates on key schedule tables and pre-expanded key material.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 33336,
+    "candidatesTokenCount": 573,
+    "totalTokenCount": 36340,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33336
+      }
+    ],
+    "thoughtsTokenCount": 2431,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 15.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:51:35+00:00"
+}

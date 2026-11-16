@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00",
+  "prompt_chars": 25974,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101190\",\n      \"what\": \"rcx state bytes combined with xor\",\n      \"spread\": \"Single bit flipped in input column cascades into row-wide xor diffs.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101245\",\n      \"what\": \"xmm1, xmm2 vector addition cascade\",\n      \"spread\": \"Byte additions and conditional shifts multiply bit dependencies across vector lanes.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"xmm0/xmm1 pshufw, pshufd, pand/por shuffling\",\n      \"spread\": \"Bit shuffling and mask operations thoroughly mix bytes across whole 128-bit blocks.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Heavy cryptographic-style mixing using XOR cascades, vector additions, and bit/byte permutations ensuring complete avalanche spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Heavy cryptographic-style mixing using XOR cascades, vector additions, and bit/byte permutations ensuring complete avalanche spread."
+  },
+  "usage": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 15937,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:19:12+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "8b0b827a1069e83b684a3710f997f35e12685cd430a92e466f82fc13d1735fb2",
+  "prompt_chars": 37236,
+  "answer": "```json\n{\n  \"f_x\": \"State vector S (16 bytes) initialized from @data undergoes 10 rounds of mixing controlled by key material @Original_Key. Each round calls AES_AddRoundKey (combining state bytes with non-linearly indexed key bytes using multiplication and addition), vector addition/subtraction, and AES_ShiftRows (index permutation based on state values).\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_AddRoundKey\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicit secret key bytes from @Original_Key are loaded and multiplied with state variables across multiple indices, achieving explicit non-linear state-key mixing.\"\n    },\n    {\n      \"location\": \"AES_ShiftRows\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"State values undergo zero-extension, bitwise shifts, and masked offsets to dynamically re-index state bytes in a non-linear permutation.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a block cipher structure containing explicit round functions with non-linear multiplications, data-dependent index permutations (ShiftRows), and iterative mixing. Key dependence is STRONG because explicit key material (@Original_Key) is loaded and directly mixed into the state non-linearly.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a block cipher structure containing explicit round functions with non-linear multiplications, data-dependent index permutations (ShiftRows), and iterative mixing. Key dependence is STRONG because explicit key material (@Original_Key) is loaded and directly mixed into the state non-linearly.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18955,
+    "candidatesTokenCount": 396,
+    "totalTokenCount": 19351,
+    "cachedContentTokenCount": 16356,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18955
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:43:27+00:00"
+}

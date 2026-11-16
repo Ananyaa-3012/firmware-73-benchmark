@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion"
+          },
+          {
+            "text": "_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear"
+          },
+          {
+            "text": "_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"16-byte state matrix multiplication"
+          },
+          {
+            "text": " with coefficients\",\n      \"spread\": \"Linear combinations spread single input bytes to all state outputs.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"@13\",\n      \"what\": \""
+          },
+          {
+            "text": "S-box lookups, xor mixing, rotations, and multi-round Feistel-like structure\",\n      "
+          },
+          {
+            "text": "\"spread\": \"Avalanche propagation across 10 rounds ensures global bit-dependency.\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"type\": \"bit_permutation\",\n      \"location\": \"@16\",\n      \"what\": \"Bit"
+          },
+          {
+            "text": "-level shuffling and index-based data reordering\",\n      \"spread\": \"Scatters input bit positions thoroughly across output"
+          },
+          {
+            "text": " bytes.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \""
+          },
+          {
+            "text": "many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages"
+          },
+          {
+            "text": "\": 10\n  },\n  \"summary\": \"Multi-round substitution-permutation network with extensive mixing,"
+          },
+          {
+            "text": " providing strong avalanche potential and global bit-dependency spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TvjdtRqwCMsPvce8tTfIt7cDn8AeOWRxtso/V32HBPkJjW4I2+C9xJUAISOEBnRk1ExNb4TRi1Bj/IjU4gYsQr0AIqe9jT7gRX/YyGjvPkvL5pVxEnmh8IBI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37023,
+    "candidatesTokenCount": 300,
+    "totalTokenCount": 37323,
+    "cachedContentTokenCount": 34785,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37023
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34785
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "9LXhau2UL4uQ694P5pqr8AU"
+}

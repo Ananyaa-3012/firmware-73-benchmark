@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+  "prompt_chars": 29400,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption: SubBytes(S) -> ShiftRows(S) -> MixColumns(S) -> AddRoundKey(S, K_i) over 10 rounds, initialized with key expansion FUN_00101400.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101400\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Key schedule expansion routine utilizing S-box substitutions and round constants.\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes and MixColumns operations implementing AES rounds with S-box table `DAT_00104040`.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cipher structure featuring S-box non-linear substitutions, MixColumns matrix multiplication, and iterative round key additions. Key dependence is INDIRECT due to key expansion handling and table-driven cipher rounds.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cipher structure featuring S-box non-linear substitutions, MixColumns matrix multiplication, and iterative round key additions. Key dependence is INDIRECT due to key expansion handling and table-driven cipher rounds.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 17030,
+    "candidatesTokenCount": 365,
+    "totalTokenCount": 17395,
+    "cachedContentTokenCount": 14309,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17030
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14309
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 11.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:15:31+00:00"
+}

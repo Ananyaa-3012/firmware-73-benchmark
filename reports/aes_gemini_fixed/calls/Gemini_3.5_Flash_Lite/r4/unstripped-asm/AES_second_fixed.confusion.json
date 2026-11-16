@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "a96e167a83937c2348b70a5be16d699c4613ae4bd8bd676d5368c90628fed20a",
+  "prompt_chars": 57472,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) operating through custom rounds of S-box substitution, bitwise shifts, and polynomial mixing loops.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101200\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Key schedule expansion and S-box lookup integration in AES rounds.\"\n    },\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplication and dynamic indexing routines simulating Galois Field arithmetic.\"\n    },\n    {\n      \"addr\": \"0x00102030\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"ShiftRows and bitwise mixing combining state bytes non-linearly.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The program implements an AES-like cipher with S-box substitutions and custom polynomial mixing rounds. Key dependence is INDIRECT due to internal key expansion and multi-round state updates, yielding high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The program implements an AES-like cipher with S-box substitutions and custom polynomial mixing rounds. Key dependence is INDIRECT due to internal key expansion and multi-round state updates, yielding high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 32688,
+    "candidatesTokenCount": 396,
+    "totalTokenCount": 33084,
+    "cachedContentTokenCount": 28643,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32688
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28643
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:51:22+00:00"
+}

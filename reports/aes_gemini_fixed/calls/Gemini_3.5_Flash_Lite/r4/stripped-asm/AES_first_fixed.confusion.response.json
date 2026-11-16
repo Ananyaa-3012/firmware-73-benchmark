@@ -1,0 +1,101 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"For round i from 1 to 11"
+          },
+          {
+            "text": ": apply mixing function FUN_00101380 using key bytes (from rsi), add round"
+          },
+          {
+            "text": " constant (DAT_00102010 or DAT_00102020 via"
+          },
+          {
+            "text": " paddb), and apply non-linear substitution/permutation FUN_00101760.\",\n  \"confusion_score\":"
+          },
+          {
+            "text": " 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {"
+          },
+          {
+            "text": "\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_"
+          },
+          {
+            "text": "mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      "
+          },
+          {
+            "text": "\"degree\": 2,\n      \"justification\": \"Multiplies data bytes by key bytes combined with previous"
+          },
+          {
+            "text": " round values, introducing multiplicative non-linearity.\"\n    },\n    {\n      \"addr\": \"0x0"
+          },
+          {
+            "text": "0101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is"
+          },
+          {
+            "text": "_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"Performs bitwise and shift operations combined with index calculations derived from the data bytes themselves (S-box-"
+          },
+          {
+            "text": "like substitution).\"\n    },\n    {\n      \"addr\": \"0x0010115"
+          },
+          {
+            "text": "4\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,"
+          },
+          {
+            "text": "\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \""
+          },
+          {
+            "text": "Vector addition (paddb) using constant round keys from .rodata (.DAT_00102010 /"
+          },
+          {
+            "text": " DAT_00102020).\"\n    }\n  ],\n  \"justification\": {"
+          },
+          {
+            "text": "\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function executes 11 rounds of custom"
+          },
+          {
+            "text": " mixing and substitution mixing data with key bytes via multiplication and index-based lookups. The explicit use of key material via"
+          },
+          {
+            "text": " `rsi` combined with iterative non-linear transformations provides strong key dependence and high structural confusion.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T5bUKDMgZBt2CNc2oShpLx9panfenXtftIa7YE17G6i1qGtPD0HWzUh3B/BJBuIFjR3KNvyOYqlKUgaUzTbcemaeZnqpbdNC4wQO4vh5lVXLu9NV4Wy5SaD0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 503,
+    "totalTokenCount": 16555,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "2sLiaqj3D_6Wz7sPn9Ch0Aw"
+}

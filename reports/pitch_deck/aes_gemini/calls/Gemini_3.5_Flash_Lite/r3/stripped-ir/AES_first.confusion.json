@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"state = input_block; key = static_buffer; for round in 1..12: state = mix_layer(state, key); state = sub_or_shift(state); return state;\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Repeated 8-bit multiplications and additions combining state bytes with key/constant bytes across 12 rounds.\"\n    },\n    {\n      \"location\": \"%5 in @7\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Constant vector subtraction applied to the state vectors between mixing rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an iterative block-cipher-like routine consisting of 12 rounds of dense 8-bit multiplication/addition mixing steps and state shuffles. External key material is applied indirectly via static buffers, exhibiting high structural confusion and INDIRECT key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an iterative block-cipher-like routine consisting of 12 rounds of dense 8-bit multiplication/addition mixing steps and state shuffles. External key material is applied indirectly via static buffers, exhibiting high structural confusion and INDIRECT key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 16673,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 20.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:35:56+00:00"
+}

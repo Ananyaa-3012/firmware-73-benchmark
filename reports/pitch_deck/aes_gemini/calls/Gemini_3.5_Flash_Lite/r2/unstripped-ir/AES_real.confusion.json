@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "80bfa88cfcfc7ea38d83488215ea375cd8dd3c7410f27dd82e82cafec545edfe",
+  "prompt_chars": 40314,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption Algorithm: Takes 16-byte plaintext 'data' and 16-byte key 'Original_Key', expands the key using S-box substitutions and Rcon XORs, and performs 10 rounds of AddRoundKey, SubBytes, ShiftRows, and MixColumns.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Multi-round state updates incorporating SubBytes, MixColumns, and round-key XOR operations.\"\n    },\n    {\n      \"location\": \"S_box\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 255,\n      \"justification\": \"Non-linear substitution using the AES S-box lookup table based on state and key bytes.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the full AES-128 cipher, featuring explicit key schedule expansion, non-linear S-box substitutions, MixColumns matrix mixing, and iterative round-key XORs. This establishes a high degree of structural confusion and explicit strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the full AES-128 cipher, featuring explicit key schedule expansion, non-linear S-box substitutions, MixColumns matrix mixing, and iterative round-key XORs. This establishes a high degree of structural confusion and explicit strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20356,
+    "candidatesTokenCount": 363,
+    "totalTokenCount": 20719,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 96.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:54:09+00:00"
+}

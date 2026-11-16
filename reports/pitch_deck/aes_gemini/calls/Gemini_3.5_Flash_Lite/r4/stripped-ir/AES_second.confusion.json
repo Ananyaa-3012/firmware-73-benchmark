@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "180495a2efc1345f197a3e37410da9d245d195e8397a92c12e860267f7a10a04",
+  "prompt_chars": 65142,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption implementation operating on 16-byte state blocks, utilizing SubBytes (via 256-byte S-box array @7), ShiftRows, MixColumns (finite field arithmetic over GF(2^8) with irreducible polynomial x^8+x^4+x^3+x+1), and AddRoundKey driven by a key expansion schedule.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Substitution box (S-box) implemented as a static 256-byte table lookup providing strict non-linear diffusion.\"\n    },\n    {\n      \"location\": \"function @13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Performs multi-round AES key expansion and state initialization combining XOR operations with S-box transformations.\"\n    },\n    {\n      \"location\": \"function @15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Implements polynomial multiplication steps resembling MixColumns mixing state bytes through arithmetic over GF(2^8).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES encryption with S-box table lookups, MixColumns Galois field arithmetic, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are derived and applied via pre-expanded internal buffers (@8) rather than direct visible key parameters.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES encryption with S-box table lookups, MixColumns Galois field arithmetic, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are derived and applied via pre-expanded internal buffers (@8) rather than direct visible key parameters.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 34714,
+    "candidatesTokenCount": 470,
+    "totalTokenCount": 35184,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34714
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 22.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:14:57+00:00"
+}

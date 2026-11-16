@@ -1,0 +1,8 @@
+algo,mean,std,min,max,count,cls
+idea,0.2667,0.4619,0.0,0.8,3,block
+lzw,0.8,0.0,0.8,0.8,2,other
+prince,0.65,0.2121,0.5,0.8,2,block
+tea,0.8,,0.8,0.8,1,block
+ud,0.8,,0.8,0.8,1,other
+whirlpool,0.7333,0.1155,0.6,0.8,3,hash
+xor_cipher,0.8,,0.8,0.8,1,stream

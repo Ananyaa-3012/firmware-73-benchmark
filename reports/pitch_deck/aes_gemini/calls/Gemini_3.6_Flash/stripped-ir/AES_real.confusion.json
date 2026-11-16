@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "e81738ba5b6829d95950179159a8c9c95c2955a98353dd493a661859b0a04af1",
+  "prompt_chars": 39453,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption: state = Plaintext XOR RoundKey[0]; for r=1..9: state = MixColumns(ShiftRows(SubBytes(state))) XOR RoundKey[r]; state = ShiftRows(SubBytes(state)) XOR RoundKey[10]\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%24\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box lookup (@7) during AES key schedule loop (%4) operating on key byte inputs\"\n    },\n    {\n      \"location\": \"%105\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes transformation using 256-byte substitution table (@7) indexed by state bytes\"\n    },\n    {\n      \"location\": \"%170\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Galois Field GF(2^8) multiplication by 2 (xtime implementation using shift and conditional XOR with 0x1B)\"\n    },\n    {\n      \"location\": \"%100\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Main encryption loop executing 9 standard AES rounds combining SubBytes, ShiftRows, MixColumns, and AddRoundKey\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"Function @12 implements full AES-128 encryption. It takes an explicit 128-bit key (%1) to generate 11 round keys via the visible key schedule, then executes 10 rounds of non-linear state mixing using S-box table lookups and GF(2^8) MixColumns arithmetic.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"Function @12 implements full AES-128 encryption. It takes an explicit 128-bit key (%1) to generate 11 round keys via the visible key schedule, then executes 10 rounds of non-linear state mixing using S-box table lookups and GF(2^8) MixColumns arithmetic.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20026,
+    "candidatesTokenCount": 552,
+    "totalTokenCount": 22335,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20026
+      }
+    ],
+    "thoughtsTokenCount": 1757,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 44.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:53:23+00:00"
+}

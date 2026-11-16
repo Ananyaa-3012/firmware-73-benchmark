@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_third",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "b82358477f7f4c43a6a4e9829dacb7eb992a038593ee0754b48ac683b6530e0c",
+  "prompt_chars": 65754,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes combined with round keys via XOR\",\n      \"spread\": \"Single input byte influences entire state block across rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S-box lookups, bit shifts, and multiplications\",\n      \"spread\": \"Avalanche effect propagates changes across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting strong structural diffusion, widespread bit dependency, and multi-stage avalanche.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES cipher implementation exhibiting strong structural diffusion, widespread bit dependency, and multi-stage avalanche."
+  },
+  "usage": {
+    "promptTokenCount": 34225,
+    "candidatesTokenCount": 235,
+    "totalTokenCount": 34460,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34225
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 9.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:59:26+00:00"
+}

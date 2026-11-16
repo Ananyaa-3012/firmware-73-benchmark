@@ -1,0 +1,100 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Process(data, Original"
+          },
+          {
+            "text": "_Key) operating over multiple rounds of S-box substitutions, MixColumns-like arithmetic (`mul`, `add`),"
+          },
+          {
+            "text": " ShiftRows permutations, and key schedule rounds referencing `g_W_key` and `S_box`\",\n"
+          },
+          {
+            "text": "  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT"
+          },
+          {
+            "text": "\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101"
+          },
+          {
+            "text": "240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\":"
+          },
+          {
+            "text": " true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"Key schedule round generation implementing non-linear S-box lookups combined with XOR operations.\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101370\",\n      \"pattern\": \"data_dependent"
+          },
+          {
+            "text": "_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n"
+          },
+          {
+            "text": "      \"degree\": 2,\n      \"justification\": \"SubBytes and MixColumns transformation using non-linear"
+          },
+          {
+            "text": " S-box array indexing (`S_box`).\"\n    },\n    {\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101c50\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is"
+          },
+          {
+            "text": "_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \""
+          },
+          {
+            "text": "justification\": \"Multiplication instructions (`mul`) emulating finite field arithmetic for round transformation.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x00102030\",\n      \"pattern\": \""
+          },
+          {
+            "text": "linear_only\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      "
+          },
+          {
+            "text": "\"degree\": 1,\n      \"justification\": \"ShiftRows operation performing linear byte permutations via indexing.\"\n    }\n  ],"
+          },
+          {
+            "text": "\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\":"
+          },
+          {
+            "text": " \"The binary implements a complete AES-like cipher utilizing S-box lookups, custom MixColumns arithmetic, and iterative"
+          },
+          {
+            "text": " round key schedules. Key dependence is classified as INDIRECT because keys are pre-expanded into `g_W_key"
+          },
+          {
+            "text": "` and consumed across multi-round transformations.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T7H4ypfN0urP/4Eanbu1sY/aNJCYC3Rn2jEHThQK9bRNKYBhoifGBUbrWUeR4sjD3/FUlEFv84wuqXpjg36mUgUfyo0LbML9TbY9CV9g7nsDist4HzPT97t8="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 32688,
+    "candidatesTokenCount": 530,
+    "totalTokenCount": 33218,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32688
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "o8HiatSVGeGK694Pmevl2Qc"
+}

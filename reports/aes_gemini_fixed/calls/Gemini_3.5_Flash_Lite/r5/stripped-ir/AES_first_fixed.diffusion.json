@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb",
+  "prompt_chars": 36247,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiplications and additions combining state and key bytes\",\n      \"spread\": \"Single input byte propagates across multiple output bytes via cumulative multiplication.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Zext, shifts, bitwise AND/XOR on state array\",\n      \"spread\": \"Shifts and conditional XOR operations scramble bit positions across words.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Iterative application of @8 and @9 over multiple rounds\",\n      \"spread\": \"Feedback loop ensures full avalanche effect across all 128 state bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round iterative block mixing with arithmetic combinations and bit permutations achieving strong avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round iterative block mixing with arithmetic combinations and bit permutations achieving strong avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 296,
+    "totalTokenCount": 18942,
+    "cachedContentTokenCount": 16355,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16355
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:46:02+00:00"
+}

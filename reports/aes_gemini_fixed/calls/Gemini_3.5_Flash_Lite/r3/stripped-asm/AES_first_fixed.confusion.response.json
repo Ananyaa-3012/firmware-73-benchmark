@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"For round i = 0 to"
+          },
+          {
+            "text": " 10: state = mix_sub(state, key); state = add(state, constant); state = substitution"
+          },
+          {
+            "text": "_box(state); return final_mix(state, key);\",\n  \"confusion_score\": 0."
+          },
+          {
+            "text": "85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_"
+          },
+          {
+            "text": "mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      "
+          },
+          {
+            "text": "\"degree\": 2,\n      \"justification\": \"Multiplication-based mixing (mul instruction) over state"
+          },
+          {
+            "text": " and key bytes introduces non-linear algebraic operations.\"\n    },\n    {\n      \"addr\": \"0x001"
+          },
+          {
+            "text": "01760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data"
+          },
+          {
+            "text": "_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"Indexed loads using state byte values as offsets create complex substitution layers equivalent to S-boxes.\"\n    },\n    {\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101164\",\n      \"pattern\": \"modular_arithmetic"
+          },
+          {
+            "text": "\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \""
+          },
+          {
+            "text": "degree\": 1,\n      \"justification\": \"Vector addition (paddb) with constant round keys provides linear"
+          },
+          {
+            "text": " shift/add operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON"
+          },
+          {
+            "text": "-LINEAR\",\n    \"analysis\": \"The function executes multiple rounds combining iterative multiplication mixing steps, non-linear index"
+          },
+          {
+            "text": "-based substitutions, and constant additions. The key is heavily mixed throughout the round functions, showing strong structural dependency and high"
+          },
+          {
+            "text": " confusion.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T3Gri/ZYynFW+u3F/aLLxYDF1poNM58grR08NYRd7N7styLhm+ecvEyVY8X4I4ddMC7dhgG7YBMkjKX7VYmJlQFGnxg707zalQdDmouJVgMrCYhlF6XsK+dQ="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 433,
+    "totalTokenCount": 16485,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "ecLiavqZLpv0694P-7jf4Ac"
+}

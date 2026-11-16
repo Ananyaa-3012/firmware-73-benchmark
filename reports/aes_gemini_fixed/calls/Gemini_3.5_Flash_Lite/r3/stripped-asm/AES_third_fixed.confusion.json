@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6abb5024dcb0c835bef26bb8c73fb95b2d08a3e1ce4ce7eb6ee4f61f626e8e94",
+  "prompt_chars": 51357,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 / Equivalent Custom Block Cipher state transformation (SubBytes, ShiftRows, MixColumns, AddRoundKey)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101563\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"SubBytes S-box substitution table lookup operating on state bytes.\"\n    },\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"ShiftRows permutation step relocating state bytes.\"\n    },\n    {\n      \"addr\": \"0x00101290\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns Galois Field multiplication using conditional XOR and doubling operations.\"\n    },\n    {\n      \"addr\": \"0x001017f0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AddRoundKey / Subkey mixing layer XORing or multiplying pre-expanded round keys with the cipher state.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-like rounds combining S-box substitutions, GF(2^8) MixColumns, and AddRoundKey operations. High structural confusion stems from heavy non-linear substitutions and bit-mixing. Key dependence is INDIRECT due to the use of pre-expanded round keys embedded in memory.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES-like rounds combining S-box substitutions, GF(2^8) MixColumns, and AddRoundKey operations. High structural confusion stems from heavy non-linear substitutions and bit-mixing. Key dependence is INDIRECT due to the use of pre-expanded round keys embedded in memory.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 29365,
+    "candidatesTokenCount": 503,
+    "totalTokenCount": 29868,
+    "cachedContentTokenCount": 26595,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29365
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26595
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:50:54+00:00"
+}

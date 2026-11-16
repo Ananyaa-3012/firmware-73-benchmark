@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"what\": \""
+          },
+          {
+            "text": "16-byte vector arithmetic, shifts, and conditional selects\",\n      \"spread\": \"Single input byte propagates across multiple output bytes via"
+          },
+          {
+            "text": " MixColumns.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\","
+          },
+          {
+            "text": "\n      \"what\": \"SubBytes, S-box table lookups, and XOR operations\",\n      \"spread\": \""
+          },
+          {
+            "text": "Iterative round key scheduling diffuses key bits across entire state.\"\n    }\n  ],\n  \"metrics\": {"
+          },
+          {
+            "text": "\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full"
+          },
+          {
+            "text": " AES round structure exhibits strong structural diffusion with extensive multi-byte mixing and avalanche propagation.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T/uyGJF9GpGMDTYQxJHtlHIWriV0Xtnjqqxaylpj22dL4lqMfKX0pYrCGMppD4EOcm/zw/M+365vV5UofICq7MPKiILzQ+K8Xddl9QMtm0TlmC4QTI7stC7A="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 243,
+    "totalTokenCount": 16978,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "pFnfati7JtiPjuMP8t2r6Qw"
+}

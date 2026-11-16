@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"For each round: block = Shift"
+          },
+          {
+            "text": "Rows(block) + constant; block = AddRoundKey(block, key)\",\n  \"confusion_score\": 0.8"
+          },
+          {
+            "text": "5,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x0010115a\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\":"
+          },
+          {
+            "text": " true,\n      \"degree\": 2,\n      \"justification\": \"AES_AddRoundKey mixes block"
+          },
+          {
+            "text": " bytes and key bytes via byte-level multiplication (mul) and additions, creating high diffusion and non-linearity.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x00101760\",\n      \"pattern\": \""
+          },
+          {
+            "text": "data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\":"
+          },
+          {
+            "text": " true,\n      \"degree\": 1,\n      \"justification\": \"AES_ShiftRows uses index manipulation"
+          },
+          {
+            "text": " and data-dependent masking to shuffle bytes within the state vector.\"\n    }\n  ],\n  \"justification\": {\n    \""
+          },
+          {
+            "text": "linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The program implements a heavy round-based transformation combining"
+          },
+          {
+            "text": " pseudo-AES operations, byte-level multiplications, and key integration via `AES_AddRoundKey`. Although the key pointer"
+          },
+          {
+            "text": " is passed explicitly, the extensive internal mixing and multiplication steps yield high non-linearity and strong structural confusion.\"\n  }\n}"
+          },
+          {
+            "text": "\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T79Rr5Hx8NlN8tgvbv0gIPVNalraqh5J0TxZZXGAYTVn6PzXJl+/4YZEd5g0GbwLMvGYgRu1cBaBijmTh58N7b8vlpoYtpyRJnpdzZmX//R3WC5U20CPnBug="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15536,
+    "candidatesTokenCount": 350,
+    "totalTokenCount": 15886,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15536
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "BsPiauvCN-7y3LUPtf2i8Qk"
+}

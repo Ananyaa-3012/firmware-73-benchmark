@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"%235 through %342\",\n      \"what\": \"State"
+          },
+          {
+            "text": " bytes mixed via Galois field multiplications and XORs\",\n      \"spread\": \"A single input bit propagates to entire state columns and rows"
+          },
+          {
+            "text": "\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"AES"
+          },
+          {
+            "text": "_ShiftRows\",\n      \"what\": \"State bytes shifted across rows\",\n      \"spread\": \"Disperses"
+          },
+          {
+            "text": " bytes across different column positions for subsequent mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"AES_Process\",\n      \"what\": \"Multiple iterative rounds combining S-box substitution and MixColumns\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Full avalanche effect achieved across all 128 output bits over 10 rounds\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Standard AES block cipher implementation exhibiting strong avalanche effect and wide bit-dependency diffusion across multiple rounds.\"\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tb0QnJV+RYF3hXlLE6TXT85imV21FIZ3UDxG5F5dNVZLFhmIKSZOfr+83lfHOEve2fv0JkJkzggAz94F0NcEQhc9IKLQONSBrp8V62VceUS7/yMOVodoJL5g="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 38178,
+    "candidatesTokenCount": 303,
+    "totalTokenCount": 38481,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38178
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "NrbharC9MK2K694P8MH06Qs"
+}

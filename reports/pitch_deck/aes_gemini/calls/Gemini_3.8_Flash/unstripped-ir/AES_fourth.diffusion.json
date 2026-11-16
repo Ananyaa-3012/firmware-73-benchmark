@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6b2370f2d565dd74464c4be8cd3023247e6fa8f1cecd9fce958da57d6e2f5fbb",
+  "prompt_chars": 33670,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%118\",\n      \"what\": \"Extracted state bytes combined via xtime shifts and sequential additions\",\n      \"spread\": \"Mixes four column/diagonal bytes together into each resulting state byte\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%242\",\n      \"what\": \"Shufflevector permuting state bytes matching AES ShiftRows layout\",\n      \"spread\": \"Distributes diffused bytes across distinct columns for subsequent round mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%AES_GetRoundKey.exit\",\n      \"what\": \"Round output %237 recursively fed into next round mixing\",\n      \"spread\": \"Iteratively amplifies byte dependencies across 10 sequential rounds achieving full avalanche\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Block cipher architecture featuring MixColumns-style byte mixing, ShiftRows permutation, and 10 cascading rounds provides wide, full-block avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Block cipher architecture featuring MixColumns-style byte mixing, ShiftRows permutation, and 10 cascading rounds provides wide, full-block avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 321,
+    "totalTokenCount": 18103,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "thoughtsTokenCount": 1047,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 176.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-27T01:27:11+00:00"
+}

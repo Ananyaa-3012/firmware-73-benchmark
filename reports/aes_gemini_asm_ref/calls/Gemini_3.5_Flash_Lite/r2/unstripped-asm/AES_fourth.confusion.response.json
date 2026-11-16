@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Process(data, key"
+          },
+          {
+            "text": ") -> Ciphertext using expanded round keys derived from key schedule with S-box substitutions and linear/non-linear mixing layers.\","
+          },
+          {
+            "text": "\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"IN"
+          },
+          {
+            "text": "DIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001"
+          },
+          {
+            "text": "01190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false"
+          },
+          {
+            "text": ",\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\":"
+          },
+          {
+            "text": " \"Key schedule expansion routine operating via linear combinations and S-box lookups.\"\n    },\n    {\n      \"addr\": \"0"
+          },
+          {
+            "text": "x00101240\",\n      \"pattern\": \"non_linear\",\n      \"is_data_dependent\":"
+          },
+          {
+            "text": " true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification"
+          },
+          {
+            "text": "\": \"Custom obfuscated round transformations involving conditional bit-tests, shifts, vector adds, and complex bit-level inter"
+          },
+          {
+            "text": "mixings.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \""
+          },
+          {
+            "text": "NON-LINEAR\",\n    \"analysis\": \"The code implements an AES-like cipher augmented with heavy non-linear mixing,"
+          },
+          {
+            "text": " conditional bit manipulation, and S-box substitutions. Key dependence is INDIRECT due to the usage of pre-expanded round keys residing"
+          },
+          {
+            "text": " in memory buffers.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tvp21QsECllgpejDfxf9ixkPSJ1wyj8rkpAspnLwQ+TkiU3B2F4ZfLVvlQTqo1hx+tXIXgUUsyYjdDEGV36GeJoM0QmIzlBj+5XiO3XDLd5iWUuC/UMzLBxU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 15494,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "nRzjasCVH_7v694P563UGA"
+}

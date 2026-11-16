@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f4d24480248a653c752da60f1b26540dc033fdf5ff8794344ff85c61aea129b9",
+  "prompt_chars": 64798,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 / Rijndael cipher implementation consisting of SubBytes, ShiftRows, MixColumns (or inverse equivalents depending on mode flag @0), and AddRoundKey operating iteratively over a 16-byte block state with pre-loaded S-boxes (@10) and round key schedules.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@10\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Substitution-box (S-box) implemented as a 256-byte constant lookup table providing cryptographic non-linearity.\"\n    },\n    {\n      \"location\": \"define internal void @15\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Multi-round iterative cipher block transformation mixing state bytes via XOR, Galois field multiplications, and shift operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements AES block cipher rounds utilizing data-dependent S-box lookups and Galois field arithmetic. Key material and subkeys are mixed via round operations, warranting an INDIRECT key dependence classification due to structural round functions operating on embedded states.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements AES block cipher rounds utilizing data-dependent S-box lookups and Galois field arithmetic. Key material and subkeys are mixed via round operations, warranting an INDIRECT key dependence classification due to structural round functions operating on embedded states.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 33901,
+    "candidatesTokenCount": 368,
+    "totalTokenCount": 34269,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33901
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:11:08+00:00"
+}

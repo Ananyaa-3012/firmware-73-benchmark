@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "80bfa88cfcfc7ea38d83488215ea375cd8dd3c7410f27dd82e82cafec545edfe",
+  "prompt_chars": 40314,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key): AES-128 encryption consisting of KeyExpansion(Original_Key) generating 11 round keys, followed by Initial AddRoundKey, 9 rounds of SubBytes(S_box) -> ShiftRows -> MixColumns -> AddRoundKey, and a final round of SubBytes -> ShiftRows -> AddRoundKey.\",\n  \"confusion_score\": 1.0,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%24\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Key schedule uses non-linear Rijndael S-box substitution on rotated key words.\"\n    },\n    {\n      \"location\": \"%102\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"State bytes undergo non-linear inversion and affine transformation via AES S-box lookup.\"\n    },\n    {\n      \"location\": \"%167\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns xtime multiplication over GF(2^8) modulo the irreducible polynomial x^8 + x^4 + x^3 + x + 1 (0x11B).\"\n    },\n    {\n      \"location\": \"%AES_GetRoundKey.exit\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Loop executing 9 iterative AES SPN rounds combining SubBytes, ShiftRows, MixColumns, and AddRoundKey.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) implements AES-128 encryption. It exhibits STRONG key dependence: the explicit key undergoes a non-linear key schedule with S-box substitutions, and the resulting expanded round keys are iteratively XORed into the evolving state across multiple rounds.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(x) implements AES-128 encryption. It exhibits STRONG key dependence: the explicit key undergoes a non-linear key schedule with S-box substitutions, and the resulting expanded round keys are iteratively XORed into the evolving state across multiple rounds.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20356,
+    "candidatesTokenCount": 558,
+    "totalTokenCount": 22155,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20356
+      }
+    ],
+    "thoughtsTokenCount": 1241,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 177.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:24:13+00:00"
+}

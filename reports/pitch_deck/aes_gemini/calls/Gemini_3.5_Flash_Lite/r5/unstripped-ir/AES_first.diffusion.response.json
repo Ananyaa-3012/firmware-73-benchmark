@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_"
+          },
+          {
+            "text": "level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_"
+          },
+          {
+            "text": "mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Multiplies and"
+          },
+          {
+            "text": " accumulates multiple state and key bytes\",\n      \"spread\": \"Single input byte propagates across multiple output elements\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\":"
+          },
+          {
+            "text": " \"Repeated round applications combining key addition and vector shuffles\",\n      \"spread\": \"Bit dependencies cascade across multiple"
+          },
+          {
+            "text": " iterative execution rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 11\n  },\n  \"summary\": \"Multi-stage block cipher routine achieves strong structural diffusion and avalanche potential through iterative"
+          },
+          {
+            "text": " linear mixing.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TAK7tD/LvDO+5s5ktlti2V/Rsj0iziKhO5S13/ObM+oU/tl4FloGnT9NPZvsbVdUXps1V3VHjKZAyGAfLkmcCMcbowS0MoPYaEKofT14nou38lChajb/gYEU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 225,
+    "totalTokenCount": 16731,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "-HHfapypAZCj694PupzysAc"
+}

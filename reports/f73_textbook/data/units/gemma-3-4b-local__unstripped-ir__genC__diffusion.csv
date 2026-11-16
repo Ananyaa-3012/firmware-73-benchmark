@@ -1,0 +1,6 @@
+algo,mean,std,min,max,count,cls
+nbody,0.75,0.0,0.75,0.75,4,other
+nsichneu,0.65,0.0,0.65,0.65,4,other
+pc4,0.75,0.0,0.75,0.75,4,block
+picojpeg,0.75,0.0,0.75,0.75,4,other
+wikisort,0.75,0.0,0.75,0.75,4,other

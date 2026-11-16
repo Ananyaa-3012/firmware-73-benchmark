@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_encrypt_round_"
+          },
+          {
+            "text": "or_similar_block_cipher(input_state, key_schedule)\",\n  \"confusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_"
+          },
+          {
+            "text": "mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      "
+          },
+          {
+            "text": "\"degree\": 1,\n      \"justification\": \"Key schedule expansion / linear mixing operations.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear"
+          },
+          {
+            "text": "\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box lookups (Sub"
+          },
+          {
+            "text": "Bytes/MixColumns equivalent) implementing non-linear diffusion.\"\n    },\n    {\n      \"addr\": \"0"
+          },
+          {
+            "text": "x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data"
+          },
+          {
+            "text": "_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\":"
+          },
+          {
+            "text": " \"Byte-wise additions and arithmetic rounds providing diffusion.\"\n    },\n    {\n      \"addr\": \"0x0"
+          },
+          {
+            "text": "0101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent"
+          },
+          {
+            "text": "\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"just"
+          },
+          {
+            "text": "ification\": \"Complex bit-shuffling, packing, and masking using SIMD instructions.\"\n    }\n  ],\n  \"just"
+          },
+          {
+            "text": "ification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements"
+          },
+          {
+            "text": " a block cipher structure featuring S-box lookups, bit permutations, and non-linear algebraic mixing layers. Key dependence is INDIRECT"
+          },
+          {
+            "text": " due to pre-expanded key schedules and table-driven transformations.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TbWxlWSDsj2TS5I+nE2bhsoetd7inEDoDCt6Pgen0cLjZN3Y0+hzznSvi84dae+WDmtg09ADdVrZWy3Qe2dZKK4NLeUSGAfJtXnmlSxNRM54pUUroPbQqHqU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 474,
+    "totalTokenCount": 16127,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "5R3javTEKPnv694P1MjM-QI"
+}

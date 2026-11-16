@@ -1,0 +1,12 @@
+algo,mean,std,min,max,count,cls
+cast128,0.95,0.0,0.95,0.95,2,block
+mcrypton_96keys_64plaintext,0.9167,0.0289,0.9,0.95,3,block
+salsa20,0.95,0.0,0.95,0.95,2,stream
+simon128_128,0.875,0.0354,0.85,0.9,2,block
+st,0.1,,0.1,0.1,1,other
+tarfind,0.0,0.0,0.0,0.0,2,other
+tea,0.0,,0.0,0.0,1,block
+treyfer,0.95,,0.95,0.95,1,block
+twofish,0.95,,0.95,0.95,1,block
+whirlpool,0.94,0.0566,0.9,0.98,2,hash
+xtea,0.75,,0.75,0.75,1,block

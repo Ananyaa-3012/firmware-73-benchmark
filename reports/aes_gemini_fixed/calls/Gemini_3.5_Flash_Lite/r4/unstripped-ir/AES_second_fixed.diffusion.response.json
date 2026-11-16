@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location"
+          },
+          {
+            "text": "\": \"%AES_Process_aes\",\n      \"what\": \"S-box lookups and extensive XOR chains\",\n      \""
+          },
+          {
+            "text": "spread\": \"Single input byte propagates across multiple columns per round\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"location\": \"%AES_Process\",\n      \"what\": \"Multi-round arithmetic, shift rows, and add round"
+          },
+          {
+            "text": " key\",\n      \"spread\": \"Full avalanche effect across all 128 output bits\"\n    },\n    {"
+          },
+          {
+            "text": "\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%AES_AddRoundKey\",\n      "
+          },
+          {
+            "text": "\"what\": \"Multiplication and addition combining key and state bytes\",\n      \"spread\": \"Intense local and"
+          },
+          {
+            "text": " wide spreading of individual bit modifications\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_"
+          },
+          {
+            "text": "per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"AES implementation featuring multi-stage S-box substitution"
+          },
+          {
+            "text": ", shift rows, and linear mixing providing full avalanche diffusion.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TmeoBi7UG/vMiBnHbnYMIdw5nAWMr6C4Oki6G8f917Xury8qpY7xxBXykcj6dz1obMh4HLxOV7pH4E2mu0fjzJ8uz3nPwmau6Y1eh8yW7ONa3muJVkSlRvYU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 295,
+    "totalTokenCount": 37750,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "xLXhasLbM6Wz694P08fEmAg"
+}

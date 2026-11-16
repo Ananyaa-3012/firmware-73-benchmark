@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_key": "gemini-3.8-flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "run_num": 1,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements standard AES-128. High non-linearity is established by repeated S-box substitutions (GF(2^8) inversion), while strong key dependence is evidenced by inline key expansion of Original_Key into round keys XORed across every iterative round transformation.\"}",
+      "confusion_raw_output": "{\n  \"f_x\": \"AES128(x, K): W = KeyExpansion(K); s = x ^ W[0..15]; for r = 1 to 9 { s = MixColumns(ShiftRows(SubBytes(s))) ^ W[16*r .. 16*r+15] }; s = ShiftRows(SubBytes(s)) ^ W[160..175]; return s\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001014a0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Key schedule byte substitution using non-linear Rijndael S-box lookup\"\n    },\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"SubBytes transformation using state byte indexing into S_box table\"\n    },\n    {\n      \"addr\": \"0x0010159b\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"xtime multiplication by 2 in GF(2^8) with conditional reduction modulo 0x11b\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Iterative SPN round structure repeating SubBytes, ShiftRows, MixColumns, and AddRoundKey\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements standard AES-128. High non-linearity is established by repeated S-box substitutions (GF(2^8) inversion), while strong key dependence is evidenced by inline key expansion of Original_Key into round keys XORed across every iterative round transformation.\"\n  }\n}",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "3de564c46b208a251193144c8964a207ced5324a914bd08a51b116acc40ebda6",
+      "diffusion_score": 1.0,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Full AES-128 cipher where iterative MixColumns and ShiftRows cascade single-bit changes across all 128 output bits.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001015a2\",\n      \"what\": \"GF(2^8) xtime doublings and XOR additions across column bytes\",\n      \"spread\": \"Single byte change spreads across all four bytes of a column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101934\",\n      \"what\": \"ShiftRows byte transposition rearranging column elements into different columns\",\n      \"spread\": \"Disperses single-column changes into four separate columns in subsequent round\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101843\",\n      \"what\": \"10-round iterated loop combining SubBytes, ShiftRows, MixColumns, and AddRoundKey\",\n      \"spread\": \"Avalanche effect propagates single input bit flip across entire 128-bit block\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 cipher where iterative MixColumns and ShiftRows cascade single-bit changes across all 128 output bits.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "2486fa7f1e1e09f54b184e07e0e99bcda05f6df7d8a6574bf524f93ab93baeef"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.52,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function processes input data through an explicit 10-round key-dependent SPN derivative. Although S-boxes are replaced in encryption rounds by affine modular arithmetic, sign-bit-dependent conditional reductions (cmove 0xe5) and carries break GF(2) linearity, while input key expands directly into round additions.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"state = (x + W[0]) mod 256; for r in 1..9: { t = (3*state + 7) mod 256; u = 2*t + (t >= 128 ? 0xe5 : 0) mod 256; state = (MixAdd(t, u) + W[r]) mod 256 }; state = (ByteShuffle(3*state + 7) + W[10]) mod 256\",\n  \"confusion_score\": 0.52,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101169\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"AES key schedule uses non-linear S-box lookups and Rcon XORs to expand input key into g_W_key.\"\n    },\n    {\n      \"addr\": \"0x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"SIMD byte additions (paddb) compute affine scaling 3*x + 7 over Z_256.\"\n    },\n    {\n      \"addr\": \"0x00101263\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"pmovmskb sign-bit extraction followed by cmove with constant 0xe5 implements piecewise non-linear reduction.\"\n    },\n    {\n      \"addr\": \"0x001012a9\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"9-round iterative MixColumns analogue mixing state columns via modular additions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function processes input data through an explicit 10-round key-dependent SPN derivative. Although S-boxes are replaced in encryption rounds by affine modular arithmetic, sign-bit-dependent conditional reductions (cmove 0xe5) and carries break GF(2) linearity, while input key expands directly into round additions.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "5aada2626c439bf6a741f83b697a3759b0625bba217940feb17cdd679b4dfb89",
+      "diffusion_score": 1.0,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Iterated substitution, linear column mixing, and row shifting achieve complete 128-bit avalanche diffusion.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012a5\",\n      \"what\": \"Column bytes combined via conditional xtime doublings and additions\",\n      \"spread\": \"Single input byte propagates across four output bytes in each column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"pshufd, pshuflw, and pshufhw permuting quadwords and bytes\",\n      \"spread\": \"Transposes bytes across column positions to distribute dependencies across state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101544\",\n      \"what\": \"Nine iterative rounds repeating non-linear mapping, column mixing, and transposition\",\n      \"spread\": \"Bit differences propagate globally across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Iterated substitution, linear column mixing, and row shifting achieve complete 128-bit avalanche diffusion.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "299efdd2a7d9e006aa3492cc9a691b70e806217f7c4a09545d55007bf75adf18"
+    }
+  ]
+}

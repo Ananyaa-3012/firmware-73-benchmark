@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "5aada2626c439bf6a741f83b697a3759b0625bba217940feb17cdd679b4dfb89",
+  "prompt_chars": 25875,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) -> applies an AES-like key expansion into g_W_key, initial whitening via paddb, multiple custom non-linear mixing rounds using bit shifts, conditional moves (cmove), additions, and a bit-interleaving shuffle network (using unpack/pand/por/pshuf), followed by a final round key addition.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule expansion utilizing S-box lookups and XOR operations.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Complex round function featuring conditional branches (cmove) based on bitmasks and bit-shuffling operations.\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIMD unpacking and shuffle instructions (punpckhbw, pshufd, etc.) providing diffusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a structurally complex cipher combining S-box key expansion with heavy SIMD mixing rounds, conditional arithmetic, and bit shuffling. Key dependence is INDIRECT due to pre-expanded round keys stored in `g_W_key` and used across iterative transformation rounds.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a structurally complex cipher combining S-box key expansion with heavy SIMD mixing rounds, conditional arithmetic, and bit shuffling. Key dependence is INDIRECT due to pre-expanded round keys stored in `g_W_key` and used across iterative transformation rounds.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 478,
+    "totalTokenCount": 15636,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:19:38+00:00"
+}

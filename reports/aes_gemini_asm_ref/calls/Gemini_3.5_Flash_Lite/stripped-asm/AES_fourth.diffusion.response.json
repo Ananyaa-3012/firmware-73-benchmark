@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"addr\": \"0x00101190\",\n      \""
+          },
+          {
+            "text": "what\": \"Byte xor cascading in loop (rcx, r11b, r15b, r8b,"
+          },
+          {
+            "text": " r9b)\",\n      \"spread\": \"Single input bit changes intermediate byte xor chains across multiple rows.\"\n"
+          },
+          {
+            "text": "    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101245\",\n      \"what\": \"Vector add and conditional branches over xmm1/x"
+          },
+          {
+            "text": "mm2\",\n      \"spread\": \"Adds and shifts cause single input byte variations to saturate entire state block.\"\n    },\n    {"
+          },
+          {
+            "text": "\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x001015"
+          },
+          {
+            "text": "8e\",\n      \"what\": \"Shuffle (pshuflw, pshufhw, pshufd)"
+          },
+          {
+            "text": " and unpack operations\",\n      \"spread\": \"Bit shuffling redistributes input bit changes across all vector lanes.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    "
+          },
+          {
+            "text": "\"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },"
+          },
+          {
+            "text": "\n  \"summary\": \"Heavy cryptographic mixing (AES-like rounds) combining S-box lookups, xor cascades"
+          },
+          {
+            "text": ", vector additions, and shuffles yields near-complete avalanche diffusion.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TRuHZ9gVA0IQ+kk2aEM+gaJQpdQzmEBdTC1CCO1Lp8HUD1Vyf2rv9MzOY2bTQfTRD5jN9YOo2rQnG+PddFE/7AFxHUaQGmCEtpFUW1ckZJXsCyhRa+26vWTM="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 366,
+    "totalTokenCount": 15967,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "fRzjapugI9Dt694P5Lrs-Ac"
+}

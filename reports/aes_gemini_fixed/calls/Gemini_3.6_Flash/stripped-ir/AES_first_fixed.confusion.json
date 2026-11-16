@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+  "prompt_chars": 36567,
+  "answer": "```json\n{\n  \"f_x\": \"State S (16 bytes) initialized from @1, Key K (16 bytes) from @0. Round transformation (repeated 8 times): S = Permute_Data_Dependent(Mix_Key_MulAdd(S, K) + Const_Vector).\",\n  \"confusion_score\": 0.88,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies key elements with state elements (%20 * %18) and cascades updates across state byte array.\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Calculates byte offset dynamically from current state values using bit shifts and masks (%4, %5) to access state bytes.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Applies 16-element byte SIMD vector additions (+3 / -3) to intermediate state.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) exhibits non-linearity via 8 rounds of byte mixing, vector offsets, and state-dependent indexing. Key dependence is STRONG as explicit key K (%1 in @8) is directly multiplied and accumulated into state bytes.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.88,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(x) exhibits non-linearity via 8 rounds of byte mixing, vector offsets, and state-dependent indexing. Key dependence is STRONG as explicit key K (%1 in @8) is directly multiplied and accumulated into state bytes.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18731,
+    "candidatesTokenCount": 437,
+    "totalTokenCount": 20657,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18731
+      }
+    ],
+    "thoughtsTokenCount": 1489,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 26.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:45:02+00:00"
+}

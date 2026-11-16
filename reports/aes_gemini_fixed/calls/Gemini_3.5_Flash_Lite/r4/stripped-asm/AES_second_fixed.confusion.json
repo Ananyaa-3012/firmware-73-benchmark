@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "34ef609615541f5283a7f9ddeff8bdcb1880967677c4fc29e97a372e93818a2f",
+  "prompt_chars": 57825,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Encrypt(State, Key)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplication-based MixColumns equivalent operations mixing state bytes non-linearly.\"\n    },\n    {\n      \"addr\": \"0x00101370\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"SubBytes operation utilizing standard AES S-box located at DAT_00105040.\"\n    },\n    {\n      \"addr\": \"0x00102030\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"ShiftRows/Permutation structure rearranging state bytes non-linearly.\"\n    },\n    {\n      \"addr\": \"0x00101200\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule expansion routine generating round keys from initial cipher key.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a full AES encryption structure featuring S-box substitutions, MixColumns, ShiftRows, and a key schedule routine. High structural diffusion and confusion are achieved through iterative S-box lookups and polynomial multiplications, exhibiting indirect key dependence via pre-expanded round keys.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a full AES encryption structure featuring S-box substitutions, MixColumns, ShiftRows, and a key schedule routine. High structural diffusion and confusion are achieved through iterative S-box lookups and polynomial multiplications, exhibiting indirect key dependence via pre-expanded round keys.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 33336,
+    "candidatesTokenCount": 486,
+    "totalTokenCount": 33822,
+    "cachedContentTokenCount": 30690,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33336
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30690
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:52:12+00:00"
+}

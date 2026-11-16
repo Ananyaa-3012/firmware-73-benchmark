@@ -1,0 +1,41 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "257ea1bd4bc0bc9202ae9d22af91303705dfe77d3dde06ff91c7f046005473d1",
+  "prompt_chars": 57180,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x101c69\",\n      \"what\": \"Multiplication and accumulation of state bytes with key bytes\",\n      \"spread\": \"Combines multiple state and key bytes into single output state byte\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x102036\",\n      \"what\": \"Byte-level indexing and permutation across state matrix\",\n      \"spread\": \"Reorders state bytes across positions to spread inter-byte bit dependencies\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x101a44\",\n      \"what\": \"Iterative round execution combining AddRoundKey, byte additions, and ShiftRows\",\n      \"spread\": \"Propagates single-bit changes throughout entire 128-bit state over 10 rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round cipher combining byte multiplication, accumulation, vector addition, and byte shuffling to achieve strong bit diffusion across the 128-bit state.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round cipher combining byte multiplication, accumulation, vector addition, and byte shuffling to achieve strong bit diffusion across the 128-bit state."
+  },
+  "usage": {
+    "promptTokenCount": 32636,
+    "candidatesTokenCount": 340,
+    "totalTokenCount": 35155,
+    "cachedContentTokenCount": 30588,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32636
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30588
+      }
+    ],
+    "thoughtsTokenCount": 2179,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 59.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:48:48+00:00"
+}

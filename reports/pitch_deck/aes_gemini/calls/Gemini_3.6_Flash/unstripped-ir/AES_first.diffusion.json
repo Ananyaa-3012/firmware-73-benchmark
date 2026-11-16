@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "93ff68dbff68063f3252007fcfbaaae304dc9048cd7e3598ccc01528dc94e6de",
+  "prompt_chars": 32483,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.85,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%26\",\n      \"what\": \"Data and key bytes combined via multiply and add instructions\",\n      \"spread\": \"Combines multiple data bytes into a single byte result\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%56\",\n      \"what\": \"Shufflevector instruction replicating 4-byte vector across 16 bytes\",\n      \"spread\": \"Spreads lower 4 bytes across the entire 16-byte state buffer\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"main\",\n      \"what\": \"Ten sequential rounds of arithmetic mixing and vector permutation\",\n      \"spread\": \"Propagates bit changes transitively across all bytes over multiple rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Chained arithmetic byte mixing and vector shuffles across 10 rounds create wide bit dependencies and high diffusion capability.\"\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "Chained arithmetic byte mixing and vector shuffles across 10 rounds create wide bit dependencies and high diffusion capability."
+  },
+  "usage": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 305,
+    "totalTokenCount": 18718,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "thoughtsTokenCount": 1907,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 78.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:48:02+00:00"
+}

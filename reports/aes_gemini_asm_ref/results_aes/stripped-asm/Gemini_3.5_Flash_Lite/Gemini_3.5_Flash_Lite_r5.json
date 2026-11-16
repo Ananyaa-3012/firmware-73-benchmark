@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_key": "gemini-3.5-flash-lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "run_num": 5,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES-128 encryption with explicit S-box lookups, MixColumns Galois field arithmetic, and key expansion. This provides a high structural confusion score and indirect key dependence due to pre-expanded round keys.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-128 Encryption / Key Expansion on string 'nguyenvanminh107' using standard S-Box (DAT_00104040)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101400\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"AES rounds implementing SubBytes, ShiftRows, MixColumns, and AddRoundKey transformations.\"\n    },\n    {\n      \"addr\": \"0x00101440\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"AES S-Box substitutions via `byte ptr [rsi + r13]` providing high intrinsic non-linearity.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-128 encryption with explicit S-box lookups, MixColumns Galois field arithmetic, and key expansion. This provides a high structural confusion score and indirect key dependence due to pre-expanded round keys.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Standard AES implementation demonstrating strong cryptographic diffusion with complete avalanche effect across multiple rounds.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101440\",\n      \"what\": \"AES SubBytes, ShiftRows-equivalent XOR mixing steps\",\n      \"spread\": \"Single input bit propagates through S-box non-linear substitution and cascading XORs across state.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010159b\",\n      \"what\": \"AES MixColumns matrix multiplication steps using conditional Galois field shifts\",\n      \"spread\": \"Linear combinations of column bytes spread input bit differences across all four bytes in a column.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101834\",\n      \"what\": \"Round key addition via xorps combined with iterative round transformations\",\n      \"spread\": \"Full avalanche effect achieved over 10 repeated rounds where every output bit depends on every input bit.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Standard AES implementation demonstrating strong cryptographic diffusion with complete avalanche effect across multiple rounds.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a block cipher structure featuring S-box lookups, bit permutations, and non-linear algebraic mixing layers. Key dependence is INDIRECT due to pre-expanded key schedules and table-driven transformations.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES_encrypt_round_or_similar_block_cipher(input_state, key_schedule)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Key schedule expansion / linear mixing operations.\"\n    },\n    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box lookups (SubBytes/MixColumns equivalent) implementing non-linear diffusion.\"\n    },\n    {\n      \"addr\": \"0x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte-wise additions and arithmetic rounds providing diffusion.\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Complex bit-shuffling, packing, and masking using SIMD instructions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a block cipher structure featuring S-box lookups, bit permutations, and non-linear algebraic mixing layers. Key dependence is INDIRECT due to pre-expanded key schedules and table-driven transformations.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Strong cryptographic-grade diffusion via substitution, xor cascades, arithmetic additions, and bit shuffles achieving full avalanche effect.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101190\",\n      \"what\": \"Byte xor cascading across 16-byte state array\",\n      \"spread\": \"Single input bit affects multiple bytes through iterative xor combinations.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101245\",\n      \"what\": \"Vector additions and constant additions on xmm registers\",\n      \"spread\": \"Propagates bit changes across 128-bit blocks via repeated vector addition.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"Shuffle and blend operations via pshuflw, pshufhw, pshufd\",\n      \"spread\": \"Scatters input bit dependencies across entire vector lanes non-linearly.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 4\n  },\n  \"summary\": \"Strong cryptographic-grade diffusion via substitution, xor cascades, arithmetic additions, and bit shuffles achieving full avalanche effect.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00"
+    }
+  ]
+}

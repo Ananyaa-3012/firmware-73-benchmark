@@ -1,0 +1,15 @@
+algo,mean,std,min,max,count,cls
+sglib-combined,0.0,,0.0,0.0,1,other
+slre,0.0,,0.0,0.0,1,other
+sm4,1.0,0.0,1.0,1.0,2,block
+st,0.9,,0.9,0.9,1,other
+statemate,0.0,,0.0,0.0,1,other
+tarfind,0.1,,0.1,0.1,1,other
+tea,1.0,0.0,1.0,1.0,2,block
+threefish,1.0,,1.0,1.0,1,block
+treyfer,0.95,,0.95,0.95,1,block
+ud,0.925,0.0354,0.9,0.95,2,other
+whirlpool,1.0,,1.0,1.0,1,hash
+xor_cipher,0.2,,0.2,0.2,1,stream
+xtea,0.95,,0.95,0.95,1,block
+zlib,0.975,0.0354,0.95,1.0,2,other

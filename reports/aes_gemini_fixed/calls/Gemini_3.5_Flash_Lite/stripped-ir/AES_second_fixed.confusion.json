@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption algorithm implementation containing SubBytes (using standard AES S-box at @7), ShiftRows, MixColumns, and AddRoundKey operations operating on a 16-byte state, accompanied by a key schedule routine.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Substitution-box (S-box) table lookup operating as a non-linear byte transformation.\"\n    },\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Multi-round iterative mixing loops featuring ShiftRows, MixColumns (xtime Galois field multiplications), and round key XOR additions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cipher structure featuring high-complexity S-box lookups and Galois field mixing. Classified as INDIRECT because key material is pre-expanded and embedded in internal state rather than appearing as an explicit argument.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cipher structure featuring high-complexity S-box lookups and Galois field mixing. Classified as INDIRECT because key material is pre-expanded and embedded in internal state rather than appearing as an explicit argument.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 37453,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:39:43+00:00"
+}

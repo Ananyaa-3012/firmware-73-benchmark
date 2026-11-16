@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "257ea1bd4bc0bc9202ae9d22af91303705dfe77d3dde06ff91c7f046005473d1",
+  "prompt_chars": 57180,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101c50\",\n      \"what\": \"rdi, rsi matrix multiplier\",\n      \"spread\": \"Multiplies byte states and accumulates values via additions across rows.\"\n    },\n    {\n      \"type\": \"non_linear_mixing\",\n      \"addr\": \"0x00101370\",\n      \"what\": \"S_box substitution, xor, shifts\",\n      \"spread\": \"Substitutes bytes through S-box and mixes bits via XOR and Galois field multiplication.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101a20\",\n      \"what\": \"Round iterations via AES_Process\",\n      \"spread\": \"Repeatedly applies round keys, additions, and shift rows over multiple rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting strong avalanche effect and bit dependency spread across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES cipher implementation exhibiting strong avalanche effect and bit dependency spread across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 32636,
+    "candidatesTokenCount": 318,
+    "totalTokenCount": 32954,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32636
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:46:54+00:00"
+}

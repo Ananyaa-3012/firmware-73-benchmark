@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6abb5024dcb0c835bef26bb8c73fb95b2d08a3e1ce4ce7eb6ee4f61f626e8e94",
+  "prompt_chars": 51357,
+  "answer": "```json\n{\n  \"f_x\": \"AES_128_Encrypt(x, key='nguyenvanminh107') [mode=1] | Custom_NonLinear_Transform(x) [mode=0]\",\n  \"confusion_score\": 0.90,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x11b0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AES key expansion loop generating 11 round keys using S-box substitution and RCON XORs.\"\n    },\n    {\n      \"addr\": \"0x12cd\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Galois Field GF(2^8) xtime multiplication with conditional XOR 0x1b reduction for MixColumns.\"\n    },\n    {\n      \"addr\": \"0x1573\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"AES SubBytes step performing S-box non-linear byte table substitution from DAT_00105050.\"\n    },\n    {\n      \"addr\": \"0x1868\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Fallback non-linear mode performing byte-level multiplication, increments, and accumulated additions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The program implements full 10-round AES-128 encryption including key expansion, non-linear S-box lookup, GF(2^8) MixColumns, and round key XORs. Key dependence is strong as the 16-byte key ('nguyenvanminh107') is explicitly passed and expanded into 11 round keys applied throughout the state transformation.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The program implements full 10-round AES-128 encryption including key expansion, non-linear S-box lookup, GF(2^8) MixColumns, and round key XORs. Key dependence is strong as the 16-byte key ('nguyenvanminh107') is explicitly passed and expanded into 11 round keys applied throughout the state transformation.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 29365,
+    "candidatesTokenCount": 551,
+    "totalTokenCount": 31794,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29365
+      }
+    ],
+    "thoughtsTokenCount": 1878,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 13.5,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:52:25+00:00"
+}

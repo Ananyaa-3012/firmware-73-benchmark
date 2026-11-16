@@ -1,0 +1,94 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing IR Structure**\n\nI'm currently focused on dissecting the provided LLVM IR, specifically centering on structural diffusion. My initial analysis pinpoints the entry point as `main` and has identified the global variables: `@0` and `@1`. The code seems to call `printf` initially, and subsequently calls function `@8`. My immediate next step is to examine `@8` for more specific functionality.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Investigating Repeated Operations**\n\nI've observed a clear pattern: the code repeatedly shuffles and stores a vector to `@1`, then calls `@8`. This loop occurs ten times. The function `@8` appears crucial, taking `@1` and `@0` as arguments. Within `@8`, a byte-wise arithmetic mixing is executed, using loaded bytes from both inputs. The bytes of `@1` are modified, with dependencies propagating through sequential arithmetic operations. This suggests a transformation or encryption-like process.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Assessing Avalanche Effect**\n\nI've been evaluating the avalanche effect, and things are looking quite strong.  I've observed recursive mixing via multiplication and addition using state and key variables. Shufflevector further propagates changes, spreading the bit changes across bytes in the state. Sequential updates with 240+ IR instructions per loop, and 10 iterations creates an extremely strong avalanche effect. My assessment leans towards a 0.90 to 0.95 score, indicating STRONG structural diffusion.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Defining Mixing Operations**\n\nI'm now characterizing the fundamental mixing operations. I see chained byte multiplications and additions within function `@8` and bit permutation via `shufflevector`. The main function has a 10-stage iterative pipeline that also broadcasts the state. The score looks like 0.92, very strong diffusion.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Characterizing State Broadcasting**\n\nI'm now focusing on the effect of `shufflevector`. It broadcasts the initial four modified bytes across the entire 16-byte state vector, creating rapid data spread. The iterative rounds in the main function combine arithmetic mixing and shuffle steps. Each round combines functions and shuffles, thus spreading the change. My current estimate is diffusion is very strong, at 0.93.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.92,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\","
+          },
+          {
+            "text": "\n      \"location\": \"@8\",\n      \"what\": \"Byte loads from state and key combined via sequential add"
+          },
+          {
+            "text": " and mul instructions\",\n      \"spread\": \"Multiplication and chained addition propagate bit changes across adjacent byte positions\"\n"
+          },
+          {
+            "text": "    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%56\","
+          },
+          {
+            "text": "\n      \"what\": \"shufflevector broadcasting first 4 bytes across all 16 byte elements\",\n      \""
+          },
+          {
+            "text": "spread\": \"Distributes 4 modified bytes to entire 16-byte state vector\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"main\",\n      \"what\": \"Iter"
+          },
+          {
+            "text": "ative round execution combining arithmetic mixing functions and state vector shuffle steps\",\n      \"spread\": \"Multi-round iterations ensure"
+          },
+          {
+            "text": " single-bit changes ripple transitively across all output bytes\"\n    }\n  ],\n  \"metrics\": {"
+          },
+          {
+            "text": "\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi"
+          },
+          {
+            "text": "-round pipeline mixing state via chained arithmetic operations and shuffle broadcasts produces strong avalanche diffusion across output bits.\"\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EqExCp4xAWkUfRMiJj+3ac0fXmlWw0bcaKCDgqlRVUw9apEy+VL5X7GnWJg2k9y6YalfFWJHbYC7tJAeZoh4hVUNmoGef8vq04bd5yYkNAQMMZV/EhWx16UG5emtxumS5xKWZqasmxVYwHSwulOcBTrlRXZmBYt3rVjZXNqq5X61I+GQhmJs+5DP2meStD90l1jgQQLFqzYXZrSVfNDDfE2/S6fIwepSCrnVHoZuVGcvo+2498Bx0ibIL7oiNF59LEYHYztmzlzrbMw8XsOuZVVJgheFjZ/rCGy9dSTdIDSfWK7YfpGhbPVbanBAJioy5ea1iZnOjZFJIN1mn4VlyIEt8Bgk28rmb3AYlmaQhQwfAfe/7mW40hSmn/vtKBbpugrIyLQvHxXQ6K2R21IfRm1cBdqYSt8ylPyIiEj59UihWmQ7LXVJd07fBWVUcJyM9Ga1I9nmCIu9v2ITD+lC1sQA96XKg8okwd+ZrIZqPTouRJ3x+egzDh1xe2yzpsceJOdkxunNaIvxXwj20TCKcCA2xq1xTnNhO6TOl+oMPJ4nCWw2A1EHEETAv1KRadRiNJ/zZvZgi+qgdyLbuRwnk4aWXIvQLDeYv4qQk/OLPsYLLcLYwc8Qp25fpdh9YFRrvOBlMNa82EINf0w9jeLEYXccXYNS6n+XINkmmk4KCb4rsj9rYrPfzNe+ycwAL2+WIZWSX+FdfdRtI+aTviBbneJIYTohyWdGp3dXmDo6lVllENkgCBiWpKmJmWQfTuyh10LULB2X7mJ29YGDbuRAWNfr3KKkv/UAWK/PT5M1H2r9kSIZsaAQr+NhOVvpgmyF8yB2cpsztXUXh1dJMOkQyaK4/1VHYOGkKTcr842spA0TtqBaZqxUz8UkfG6SfwwA7rjoIfYlzJDO+a3Clyq06ztATNFGRdCtU5pSelfpUYbFfUbRaxMZXWjMH5FZVD1dWsThQe/yC/eY9Zj0Gj11PhL6uWr60kOeS381b9fUVz0F7m1RdGY9L9UwG+t+XTK1Nqg6rZNoAd+qrCakdFkm5Rnztk+CHDazCZ2cceDQVjk084UvN5/bkqNyWtCzz68IDYWjMRceasi/VNY+x+xIKDMJvoxVLNxUCxHBVbmnkzhysEo2cOW8VoB0nKgSX6TffZGry7imcHNpWqR0Hp8xQLq5Jj5yS2rjDLBQ+1gpWJK7P2bxQxwvFSPh3u+lu5MuJhHAaLHK3Hylwg5B5EtyJ/qFFxE2qxRAEK+isWw4rhfWFk6Azw7UHqQhYz655CFeMNwOOD7hl05XQVN1vRJpfrjuzi+g/jb14kex0j5pk2mQovhzJ1LNVz/puQpgXtXWY8KvA8u7tRtnFJQvn4pzCgecBLfpGwLWZI6i9+ISVesO2Gl0yG8x39xO/B6aExcEm3B5jgM05wnluaB+vsLKfVNLH00ebejg0aLVFHw/76w8b3nnYtMdFguKVw3bZtTtMp1A+dKk60cm58Y/xC+pfOyiwMD+a2kO/k6S9dW/mD+lqdvOL1K47GSwwycvwK6h+I1Q5MMdCDNRV8PJuz89FcS7vDHfmZ4bQzF3z4yjAS0qi0607xzOPZJSG9MS9Tsxstuh2ktjJ2JW4KGyzqgftSJ42GiPWWDoYcovwGiJJmDd9jr2FpFG4pIa9chiYaJeSlDQjKzaFJ9gT6y72T0qt5WZtz6RIFIW717yIySLkTHoKgZiH11kQ785Dbw+boGt/+EOvTSgKTvZl+MnCgVWUYqthWZ1ukQsD2ic9XaxXEMZbie9xudN1xMObxAK86q+B1HsLIdTtFa2FteA/eEXUntYLgXZPhBzmmlrEukqseRXJ7+wz6DzHBJEHv2wcpgs96+KfALFftREE1wB/sSYp7ifuPIQFPh1o0Cfl+PQQFx5Vs/2KRVu3BL3kI+3qSip+LMkK/SjPa/d4ZeFVYMZWSwK0xaDMadD2HuKLmZnT47Nu6YJlALh160sr5pvfs7Q2eWVQaqZvBsiwUU5jfgXiiw95AvbqP4IygZFfaLKwtq2HlLMJWCj/e3vWjjhlYf1MQPfjU0EnYDWEBIYlbCfS6gGmLtPX/5evUxeRbtfh11reZfdEMkT6log4Y9foT4kvDN7dDWEznRHsOAdoHCoi7upu22lBoZAe18uzWQC4UYFQVP71ak8EMYynpNGW291wgvTNGRBi0wJH6uSNWy5J3q8NKIbfT6eHP/Q//2vmOalammCGcyfbF3vGK8JOgCSyzdtQzSULnD5IbkVfzair0JBDo4NgsvP2H43OgOM21s4OXUW980pAzqvTz4bQZU5TPzqmR0h7fo0uDM5Z/Z9kydasOR0HXqXODy65fhq36vGNdKr4V2S6PCEedwveaozzK2sPMIzkoGrxPC6FctONdT+ySC00dM3dmcTPaa5fc31iinamcWRWZJZGPJEbNzIpuLZQYRpzdrLY2dApn4b9pHFOR8iF+KiO1+VxD8OeSRTUbJtYSDeMfwVqOMYURphVTJ2BXJ8okhOw2iW+e+R3DWP6/GqF4NkhJOAwfNuNyjNOp+u2LpP1wqc9cAjYpnh6npC2pzg6wCVgguAm8zAV7LAFifg/t4o3erQeFBAox8SWbjBLvI6kMaGtgp8/nsMDaeWQUD8Uu7WsrVO7MYB5Iqt+OuZBHkLeIGK6LhAOnZmrtI1RLRSuyYiu86/nbmEIKePWrYN70VSdULYaNRUvQiS/P45Lfqs74U/KnmhZQMesNH7COPTTq/NPmjuIkHYwZmTHdpZT9JhOn5ZOjpUePtDbOS0myqYtbwQ5OwekOqUTd4YQLI2fviroGC0fKUVvN52Mb5lUk4NmRFmiOKsM3oNkH/lb0lzXhd26due+Nma7uHpIW3FqWHGfr6p+mUU/j8SZzbOAkkbCcVnbIWzhB/aUgIqqQXbjt+d1ovZI5AkPErtmVQpVt5v8xopkTtWF+s2OoGIGHcenMaQ2flu1wxuuOwOZy1HoltN+l/UFG3g/0mUk4fNmIVq6HpmdiL1bRRx5YDCqo22nwsw9J841W3Yf8bFqjYeFgPdanKLa3rKzTG3xWbcF3qthG2qb7fn/Fjs81Fe/MkobdN7Iowmd9JoRmFepGa5T9lcec1/ZAY7Jyn2P8ILQH8GCjtwq6dVMvSSi7345mepk2pLyKBbhZqyQARUU94mMRyYRNlTNPgpMDJXxc21r8t8kiGOP4oT0RTbmFDOIBoaN5TxAJ/eWoAD7VSmcMf6r/PBvoOFjf/dt5pmPzIXo7PqSaQpBry+GEmz1QKQD8gmheMbmZXp2LdZrPblfASlUgS66UYeOQ5zG3iJOdRhwKTNYW7qnqYGvJIideVgy4YbI4sKt8EI6xzwjgi76Ws8yGYLjvzHkOcvNwCZ/KnWxejSJgaqzqIr28oQMnmOmdU92E3gtGz05+GUViWCqDOrGPlo5knrng1H+vyYnRu53+xsKz8XZ+CvIGDk9ODNRGw8cdn06pW0sZrdFIqBDsSWeLwdSoU1CudMdB7yJteu0uh911lRhdt6hfGbyspDicQ7oV0YD9BB/ewKm8RK8hgAm9LwluSJ5ve4/Nx854zUzneB/kECh6N7WJYPalarM5KmEAHT333fialP3/UpfeugZmGFhUS0rmy2YcJdOW+BWfFuTTY9qcI/wPCjvJI6xtVwhX0vyFKiI2cNfhRTKQ0h3xB3OYRTTnQ+4h4TBfWGVkcjv1gX+EPlush4T/ex9Svs6EM4R1/u5Qa5VgnhxxjvieBCX8Bu1XAOySSHFOeFZhvJRoGdHEGERMKNz8e1iUDhBn41dH0ZQEG+zjNP8tnFk8bf0xr9ECS9tbibqgJDTap6piDPLDNUUyTtcI77y1dkir5LhYJe7hB9HDvJ859d/0lgQTr8y3gJAGZvdWIiDUe5n1sUJaIckI0UVRb9MmtnJsP5c2/7ImLy/HiQ1K1Lf7xH2PhNJ+w7+s5VQAkb+FGN0Cmy8eqARmu32qFVfxzZN5UPKs1e0WAcfjaOhFgO2SC04x9awmfpzmi9ydF5HOIjat7MWjQKfp6jACv1fnxZgOz59UmY5UK2Z7BCRLjMRIHYzG5XSLLpETsa1jXfolwWMXOTvmeH4WPnyqmLXxhvmwLvS75/ZF32xFmEcvbxMy4BpDzNhmNVq2eFmUVA6uePAQhddGZLnxoMSX6OdmdmqlkbrXXoD6Zz7ICmWgBTQfpyWQ+eKqAGJEifzTlmfGBGSTWd0rDi8Lsrj0mPt8JVIzzi24UfWh8HIlQqZwIhix43q5HbHl60cmNtgWUYo0nL8DEu8ctUMPc+anzK6Xl8I0q4tbbXIA2aYanzTUA4Ccx2oaT0AiwnZ8pbPnP4dzJhEgUHcwsrYr/u/NMd3Z0kKYPIXMzuUC2GZ4EdFWXzWhAVqfOXQ4twZ3F6DRIWlCAI3v873DQ0brWVg5X5IEabjkSXPStowxG8W5IkAfSmGhMFY8KrPBJzkZBQTvbtxFQvbgcPprIFHTZFspNEMHz0lBBQ2U5Medu7GOndn7U7ibf/5+Y8Unjtvx2REpKoiadCl1bnapgEgEkXftZoqzuKicvai0BVFryV77DGVrpxGKFvM4r8Is0l5XJxKsfGSAml4iI7sxcLqlbMiQX0V8YFTUAtJW+L001n7ZVna4cxMzD5PDJWpf0BKXL07Q/YROHptlV2UwDsFkJQNdkzEJtknWHddFbszXgbLJDL5oJx4G4edus8zCMm+IvLS8uEDa19CofMzR9sIjiBuo1DdrLmqx3bONYgtYQCkRarOm9u8Ub4Z0PSJD5JH2dg5jmPxBHGiPsqj7XbeoNrIv9dr2TdLYDU06t/bkapNIsKIohFWlopl9A7z6mP0nXCxAvoQ65ZeaTvm5x9kDlupz52qnSq56mDtGquJ0P2uYhGAM9xJCv8Rb6FgOr6ZUUkB8awlfZwPWQGjkoSfXuIV4tbS3zmBbncelhR9WIJ3fgn2zKVrVRfd2yw9zl91q2I6kefXqEpU334zfpIgH/iPB1P6R4Jhri+FFYQay29yVfPJUB8rRTGMobvuTv+9QfO9WoUvUmWvdEieYXPvl9Evs+pbvR/4eDZWUncBuDHEAwNf3enGKjSxhYGBzvQ2MoszpWRX8FTQ14XVKwE7Bq20A48/en+fhFEaqbB+4BQCtfhm6KvsLmDd3/DHxFI1YylgrPcMsQZ6UAm/ekYqMBmeL2b61LSI9jmUOe46DbGf+ZDrUheaMFYBakR476pRyTpL7IHfTNn8QU6FE6EoZlWI1pwzDiIxxRvzKkvZAkPvajjrLhtZ3EoivnCEWeoXcrS9PUE9XpAnN3fGQfR8327ASHMZA6Xl9yC5YrbXj5XUMmb7T9diKXcTFz6QmbbgKP9IgbAOxUTKfUbAVSNHj/vpOvRe22RF8kXUdqX8lJIkUNK3jNG26GmzK/yZlwCO+6iD7YTKmg9UVDZTiFI6nT812HV0lVyQevQSMeErXGw3imii6fml/oAc6ukQttYfKUeYBIioDFLTufK4ueJvA3Tr53VMa2Qeiik82qUxOW50cwy6oHilPR/fDIvC0UupJwszXFER5k3CFauC0LkbBfdzP4b9/M1kcRcVPMmxhEXxp8+sFy6Y6vWL6NmK4gjqb7Kt2yKqAgYr44YlEDmlmOgx5109S2yc99FuImbKbRQbEGtFDUzOsiwsVc3Fr06DRUxMD9+jCMz7uPVuBxZvauMwnMx0YhOtG9DRXk4j5SROs7OtqNZhGZFYUb/YKManAzj2xySuhEiIw6Qc7+4Fy3ax8tRvd3tyMckOKRkoM/yot1p+RLH/o6bYHUG5K9FUeg01wsSPEW41Iq2F877Mv0kZwPa17/JKetwL2w2rbGu+1tFEbjRTFgVC7bh5GNoufOZe5faSeu4ZStK2gzIKvOlbTRM5/UX72HrUJvGnbWR4yrKEl5ps/ILMJECZZG5CF+2Vmq5iL7gdrTcUt5ASlbUcGZCsqpOvlGShfsid/EOckJXu+yYyz25eALUJuwnMlZFTRqASrGIk1ip4i/yYSIY9PGYj7eQITp6JwyCQ8DYKNaW5Wonu7RzjMTwdbCgs3xiM3xchnP7mMNZM9oz7ic9EJE4874TOHbVKOMBgpQS2u1KSTfsy73G55nxwbe3FTlxEByhhWmRXEeF+msOHx0MFAGq3Nd1H0ViFMhRd/5vF7h6glrgYk+1c2qZk6zAg5WaXGU3Q7oRs95Z+93IM5d/p2LFUWSOFoeHSgfu4vDvC2o1srQ6qcKGwBWyr2vkMh8y0Wj8lMAA4JWLg2g2KfXMCCAWbehb1H0f/ejBCANtfJqoXFT4AvBqJ9ZnK8XO9BMRUSXzVu5a72dlMXvmC5Uo1jOxX3D7t6a9GJKkltGF3SdMy6Vi/nuiukovyYLMFVjLyQXM98bVWSHbvywgdSJBVJJgDMwxCoWNIMPrUh4y/Y25t1hN3DxWXdVEu0efNVcEnSQ9tB7OymdoULSq7E06dXszSpSm0xBgm88BsvdX7fHm6J0SEw3dln6r2hRFAuShGGjN6A8bZSf4+mUvA8f7xf7/VeW054cfu56G8khVGLG97i3C70stXpJVGMongdVNq+PS6Xi9NMRz5fMdWWYRCDMEioA+SvlfcJQtNCmOD9m7z0iEkOfuwr+tKCecAa9auQitQxJ8lgfB/yz4jrtThVNLLQrchZAzMfPwkKsVcy1HOTYs4mAFSkTnvRszt8UhWc33jN+UFV9inwXfv1maZm2yLkPwS/Tlt2sMGufPeTc2fdg4BLFrS2p6AkCef9GgYIAlUy8PTXYUYU17zQTE6AczJnUQZV4JMeFf1Q5pormhr3w3Qn/PD/IT7Jtanu2TLxj9QMWdJ1YdizFTWXqB+DZu7ssTovKH32r0sdVlweiAf2KGpldJAWqLwqprHJXpGtIOGoWK9KDOv7IwXURQXQOfL/aNRgmiuqzAdU1g8hEcBsWrfYOyNQ+KF+YNKvUhQ+A1BaR7NApYvhWRBc9Yb4HdzgI+VelwlAr67xScsUXzomnAt3R4cvvr+1IVQG7iQpxQ51dcyylPzhDiM5HDx31r98e3as6SfCXI45pPc8YEFpl3W3aakZ+Ae7PjpC7Fu2xRmWA05ei9fNEuZ9+4JtSkTjptzkqNZqnF+5m4Jqyk4Cq2jCyFxyHAXHMHrf+m7IGvqyBoW3vovOZkLf75qcFfvjhbLYaxkxiMi8rrvmQnbY5p9RTB96PuUlao2XKci3H61O38pNvqJh+6Mysh2cCyYPv8vP/8f+Fom6+jQUg8J4JnNaEGcV4LfDQrYx3NUw82NCxFTHazeQPYoewdTjAD7hSazF+b1Xm0b216eEvhmXexlBTTaQ83KWUzUPvTJyi/Q783O/ucpolcV2yNpFD0cDLNQw2AxhulPORkovXsScBfVlvoznCGdegBuXQm/KFQyXII/S3UBvT269xRYCJEmvANnEm7SUJwCAhmvIfy4oHNQGe0BO7LtEXV4ZoXpYIVopC/d8RdB0ynCspoXloY1teMoViexTyJJixMMJ9PU19a2TMgV9lSG4cxO+vtVwg4xNw9KYUeGAMzDXIE+++zcmMeby5m3poyLj+G6FgIMUTgAFN3zBErPXbSJo3LgPiAXQVWEjR+PMVeSNDRaYVWW7Udx2q+BIzzzHnAdexk9yIyXrfaABqVc3lmQUv+rWLBVYi8VBqfCkR3dfvDOnb01YqFN/TCQ29oQqV0c1Viat8xThSpD7yzebzX0P8mJulPmob8ijn41+r0MIiOJIsHiJICNyn7yDFCuF0DoXTbZBRY5+Aao0+0hmmIxpennaU00vTSO78OcY+NbeW77Vix1bMQDy/w6ZP2F9+NCo2/UqH0lz/ok+l9Ltcl3OUoPAtA24exvgF/Vpebo4z7ddVwOzbukcSc2wJu+ZiZE3QseeXRSklvrwwRo1b8WQOyAlWmDUPYfxu/nQ3vc9yPBBhToCZNfJhrHkhc7ktC7kmHTkxVzfujuhXeKhdtaDKTpLZEFHDu57JotWTmHetJjUM2O6ChO3MiV/781EdTSVzZekpkH7u6G6aYXXiwEew31brxKteOqQwQUdkEMylfnkwub/Go5vbRiKcc+d27pGoxFbjVBoaOXs5fSsQ5fWA9t2LrFVdzJ82yReWxwCkwtROc+lubslCsa+LycFeSMG4eaQoFztrHGTIMXeewrJ/eMK1gHXVjaOgIQWq56Pov7+Ds4TKPTmSWgXHsEZbqPa+ozmwejWwMqcJO4VG4bE2b3CQbMvfZE1vJEa1I0Igcj7EOu39lE2jRiuP2/UusG0YDCMzdVCxGQRD4w0+/M+3mJukwhKURNkT9cuttK+B+w2+X3Aqj6TmUbh+jvGOqXLEzHy0cTdHWqkNEbmyw/7CzaTqr4tvdP9RKKuwdLSMlNxYfAt1q172QyLbiUu+sBFM="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 313,
+    "totalTokenCount": 18142,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "thoughtsTokenCount": 1576,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "u1vfapvvIMX1694Put3SqAY"
+}

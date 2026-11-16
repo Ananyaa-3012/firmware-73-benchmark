@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6abb5024dcb0c835bef26bb8c73fb95b2d08a3e1ce4ce7eb6ee4f61f626e8e94",
+  "prompt_chars": 51357,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption/decryption round structure incorporating SubBytes, ShiftRows, MixColumns (or inverse MixColumns via GF(2^8) multiplication emulation in `FUN_001017f0`), and AddRoundKey.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011b0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Key schedule expansion / linear round key generation loop using XOR operations.\"\n    },\n    {\n      \"addr\": \"0x00101290\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns matrix multiplication in GF(2^8) featuring conditional branches and table/constant shifts.\"\n    },\n    {\n      \"addr\": \"0x00101563\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SubBytes transformation utilizing the AES S-box located at DAT_00105050.\"\n    },\n    {\n      \"addr\": \"0x00101868\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"GF(2^8) multiplication emulation loop for inverse MixColumns transformations.\"\n    },\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"ShiftRows / Inverse ShiftRows byte-permutation operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-128 block cipher rounds combining S-box substitutions, ShiftRows, and GF(2^8) MixColumns. High confusion stems from intrinsic non-linear S-boxes and finite field operations. Key dependence is INDIRECT via pre-expanded round keys and derived state buffers.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES-128 block cipher rounds combining S-box substitutions, ShiftRows, and GF(2^8) MixColumns. High confusion stems from intrinsic non-linear S-boxes and finite field operations. Key dependence is INDIRECT via pre-expanded round keys and derived state buffers.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 29365,
+    "candidatesTokenCount": 623,
+    "totalTokenCount": 29988,
+    "cachedContentTokenCount": 26595,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29365
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26595
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:53:54+00:00"
+}

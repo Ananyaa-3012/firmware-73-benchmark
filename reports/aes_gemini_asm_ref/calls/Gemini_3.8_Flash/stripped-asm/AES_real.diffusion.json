@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9",
+  "prompt_chars": 29108,
+  "answer": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010160a\",\n      \"what\": \"Four state bytes combined via GF(2^8) xtime doubling and multi-way XORs\",\n      \"spread\": \"One input byte affects all four output bytes within the column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101934\",\n      \"what\": \"Cyclic row shifts reordering state bytes across distinct columns\",\n      \"spread\": \"Spreads column-mixed bit dependencies across the entire 128-bit state in subsequent rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001014ef\",\n      \"what\": \"Non-linear S-box substitution table lookup at DAT_00104040\",\n      \"spread\": \"Single bit change in an input byte propagates non-linearly across multiple output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 implementation achieving complete avalanche diffusion via repeated S-box substitution, ShiftRows transposition, and GF(2^8) MixColumns linear mixing across 10 rounds.\"\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Full AES-128 implementation achieving complete avalanche diffusion via repeated S-box substitution, ShiftRows transposition, and GF(2^8) MixColumns linear mixing across 10 rounds."
+  },
+  "usage": {
+    "promptTokenCount": 16978,
+    "candidatesTokenCount": 369,
+    "totalTokenCount": 18729,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16978
+      }
+    ],
+    "thoughtsTokenCount": 1382,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 3,
+  "wall_s": 573.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:39:08+00:00"
+}

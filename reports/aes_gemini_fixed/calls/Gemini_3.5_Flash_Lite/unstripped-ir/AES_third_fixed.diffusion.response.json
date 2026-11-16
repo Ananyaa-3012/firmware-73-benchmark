@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes"
+          },
+          {
+            "text": " combined with round keys via XOR and matrix multiplication\",\n      \"spread\": \"Single input bit influences all 12"
+          },
+          {
+            "text": "8 block bits across rounds\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\":"
+          },
+          {
+            "text": " \"AES_ShiftRows\",\n      \"what\": \"Matrix rows shifted and permuted across state slots\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Distributes byte-level modifications across different columns\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"location\": \"AES_Process\",\n      \"what\": \"Multi-round S-box substitution combined with linear mixing\","
+          },
+          {
+            "text": "\n      \"spread\": \"Cascades non-linear avalanche effects throughout 10 encryption iterations\"\n    }\n"
+          },
+          {
+            "text": "  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"AES implementation demonstrating full avalanche potential with high bit-dependency spread across 10 rounds.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T6JUsVAurOvGNE1nr8/pexWkUzgC55MEwdoiEIC5D9+6nd+WU82pLReYMKb4QfcBUnt1lF7gFGxuK0UInoam84pm3ignm//Z6bSQ7vz8Xsn/tyX0PHJZg4kw="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 38178,
+    "candidatesTokenCount": 300,
+    "totalTokenCount": 38478,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38178
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "trThav_AB7Hl694PyK288QY"
+}

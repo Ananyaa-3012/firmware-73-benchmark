@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "80bfa88cfcfc7ea38d83488215ea375cd8dd3c7410f27dd82e82cafec545edfe",
+  "prompt_chars": 40314,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption Core: AES_Process(data, key) implementing key expansion via S_box/Rcon, initial AddRoundKey, 9 rounds of SubBytes, ShiftRows, MixColumns, AddRoundKey, and a final round without MixColumns.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"key_schedule.exit\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicit key material (@Original_Key) is expanded into round keys via non-linear S-box lookups and XOR mixing.\"\n    },\n    {\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"SubBytes transformations perform non-linear substitutions using a 256-byte S-box on state bytes.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the standard AES-128 block cipher algorithm. It features intensive round-based mixing, S-box non-linear substitutions, ShiftRows permutations, and MixColumns Galois field arithmetic. Explicit secret key material is directly passed and non-linearly mixed into the state via visible key scheduling and round key XOR operations.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the standard AES-128 block cipher algorithm. It features intensive round-based mixing, S-box non-linear substitutions, ShiftRows permutations, and MixColumns Galois field arithmetic. Explicit secret key material is directly passed and non-linearly mixed into the state via visible key scheduling and round key XOR operations.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20356,
+    "candidatesTokenCount": 384,
+    "totalTokenCount": 20740,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 104.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:19:26+00:00"
+}

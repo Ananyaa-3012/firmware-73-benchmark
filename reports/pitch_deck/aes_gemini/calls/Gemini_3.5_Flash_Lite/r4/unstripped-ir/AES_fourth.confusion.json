@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6d9fc987cae8a4e15277c67586cd4cfcf09bc52f955200a2d9a1be956a022140",
+  "prompt_chars": 33990,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption: takes plaintext @data and key @Original_Key, performs key expansion into @g_W_key via SubBytes (using @S_box) and Rcon mixing, then executes initial round key addition, 9 rounds of SubBytes/ShiftRows/MixColumns-equivalent vector transformations, and a final round.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%8 through %47\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule expansion uses non-linear S-box lookups (@S_box) combined with Rcon constants and XOR operations.\"\n    },\n    {\n      \"location\": \"%100 through %232\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Vectorized Galois field multiplication (multiplication by 3, conditional subtraction of 27) and complex state permutations simulating AES mixing layers.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cipher execution including key schedule generation and round transformations. Explicit secret key material (@Original_Key) and data inputs are heavily non-linearly mixed via S-boxes and finite field operations, yielding a high structural confusion score and strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cipher execution including key schedule generation and round transformations. Explicit secret key material (@Original_Key) and data inputs are heavily non-linearly mixed via S-boxes and finite field operations, yielding a high structural confusion score and strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 397,
+    "totalTokenCount": 17217,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 31.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:05:52+00:00"
+}

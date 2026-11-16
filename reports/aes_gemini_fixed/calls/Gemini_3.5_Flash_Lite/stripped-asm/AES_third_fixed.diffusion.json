@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "869feeca89229cf224ca4643e370805213a956ba92ba12787df8f76738bf1df4",
+  "prompt_chars": 51065,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001011b0\",\n      \"what\": \"AES SubBytes, ShiftRows, MixColumns rounds\",\n      \"spread\": \"Each input bit influences all output state bits across rounds\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101868\",\n      \"what\": \"Multiplications and additions in state transformation\",\n      \"spread\": \"Multiplication products combine byte bits into accumulator registers\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101c50\",\n      \"what\": \"Row shifting and bitwise matrix index masking\",\n      \"spread\": \"Non-linear indexing spreads bit positions across state bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-like cipher implementation providing exceptional avalanche effect and high structural diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES-like cipher implementation providing exceptional avalanche effect and high structural diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 29313,
+    "candidatesTokenCount": 304,
+    "totalTokenCount": 29617,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29313
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:47:54+00:00"
+}

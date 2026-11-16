@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "a96e167a83937c2348b70a5be16d699c4613ae4bd8bd676d5368c90628fed20a",
+  "prompt_chars": 57472,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) operating over multiple rounds of S-box substitutions, MixColumns-like arithmetic (`mul`, `add`), ShiftRows permutations, and key schedule rounds referencing `g_W_key` and `S_box`\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule round generation implementing non-linear S-box lookups combined with XOR operations.\"\n    },\n    {\n      \"addr\": \"0x00101370\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SubBytes and MixColumns transformation using non-linear S-box array indexing (`S_box`).\"\n    },\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplication instructions (`mul`) emulating finite field arithmetic for round transformation.\"\n    },\n    {\n      \"addr\": \"0x00102030\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"ShiftRows operation performing linear byte permutations via indexing.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The binary implements a complete AES-like cipher utilizing S-box lookups, custom MixColumns arithmetic, and iterative round key schedules. Key dependence is classified as INDIRECT because keys are pre-expanded into `g_W_key` and consumed across multi-round transformations.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The binary implements a complete AES-like cipher utilizing S-box lookups, custom MixColumns arithmetic, and iterative round key schedules. Key dependence is classified as INDIRECT because keys are pre-expanded into `g_W_key` and consumed across multi-round transformations.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 32688,
+    "candidatesTokenCount": 530,
+    "totalTokenCount": 33218,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32688
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:46:46+00:00"
+}

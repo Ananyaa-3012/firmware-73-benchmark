@@ -1,0 +1,7 @@
+algo,mean,std,min,max,count,cls
+cast128,0.93,,0.93,0.93,1,block
+clefia,0.91,,0.91,0.91,1,block
+cubic,0.16,,0.16,0.16,1,other
+sha1,0.86,,0.86,0.86,1,hash
+sm4,0.95,,0.95,0.95,1,block
+tea,0.15,,0.15,0.15,1,block

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "8346c85a6c1c68f2b115caafbae277cade0b08412ec6719c69a2f3b25d89b34d",
+  "prompt_chars": 50889,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 round transformations with key schedule expansion, incorporating S-box substitutions, MixColumns / ShiftRows implementations, and AddRoundKey operations.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011b0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Key schedule expansion core performing S-box lookups and XOR combinations to derive round keys.\"\n    },\n    {\n      \"addr\": \"0x00101290\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Custom MixColumns-like implementation utilizing conditional Galois field multiplication paths over state bytes.\"\n    },\n    {\n      \"addr\": \"0x00101563\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SubBytes transformation stage indexing into the S-box array dynamically based on state data.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a robust AES-128 cipher structure featuring S-box non-linear substitutions, MixColumns, and round key mixing. Despite the round keys being derived and accessed from global buffers rather than immediate parameters, the strong cryptographic primitives establish clear INDIRECT key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a robust AES-128 cipher structure featuring S-box non-linear substitutions, MixColumns, and round key mixing. Despite the round keys being derived and accessed from global buffers rather than immediate parameters, the strong cryptographic primitives establish clear INDIRECT key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 28735,
+    "candidatesTokenCount": 426,
+    "totalTokenCount": 29161,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28735
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:51:41+00:00"
+}

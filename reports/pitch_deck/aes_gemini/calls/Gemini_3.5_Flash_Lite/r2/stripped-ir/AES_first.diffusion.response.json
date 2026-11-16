@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \""
+          },
+          {
+            "text": "Multiplications and additions combining bytes across array buffers\",\n      \"spread\": \"Single byte change cascades through multiple matrix-"
+          },
+          {
+            "text": "like additions\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7"
+          },
+          {
+            "text": "\",\n      \"what\": \"Iterative recursive calls to mixing function combined with vector shuffles\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Multiple sequential stages spread input bits across entire 16-byte state\"\n    }\n  ],\n  \"metrics"
+          },
+          {
+            "text": "\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Multi-stage iterative mixing function exhibits"
+          },
+          {
+            "text": " strong avalanche effect, spreading single input bits across wide output ranges.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Toa1cClfoKkDuvxuSwHYtEU2yiHMLFFEIoQjFQ85g09+cBoA4erIkGMmKmgD/olDQTg+iwz+5BPnSVfLZD5qy4f+ptxuvY42G6mPhfxoNVx9tQWXr2LJsevI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 235,
+    "totalTokenCount": 16488,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "-F7fasySHq_n694PmsCmMQ"
+}

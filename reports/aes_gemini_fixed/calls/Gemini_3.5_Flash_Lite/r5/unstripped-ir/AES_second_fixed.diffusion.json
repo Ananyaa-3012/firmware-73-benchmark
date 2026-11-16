@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c40bbda04a5bfda0e4b6d8b0039f43ba72b3f7d6570068d57733385f39b5a59a",
+  "prompt_chars": 70732,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%AES_Process\",\n      \"what\": \"S_box lookups and extensive XOR chains across state bytes\",\n      \"spread\": \"Single input bit affects entire state array over rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%AES_Process_aes\",\n      \"what\": \"Multi-round ShiftRows and MixColumns operations\",\n      \"spread\": \"Exponential bit-dependency spread via repeated mixing stages\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%AES_AddRoundKey\",\n      \"what\": \"Multiplication and addition combinations on data bytes\",\n      \"spread\": \"Linear diffusion spreading byte changes across positions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES implementation with strong cryptographic diffusion, utilizing S-boxes, shift rows, and mix columns across multiple rounds.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES implementation with strong cryptographic diffusion, utilizing S-boxes, shift rows, and mix columns across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 290,
+    "totalTokenCount": 37745,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:45:29+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c44b220f05ee507502076c7609021b6e7e87ce6deab9bd4ef9c90ab77884ab93",
+  "prompt_chars": 28648,
+  "answer": "```json\n{\n  \"f_x\": \"For round i from 1 to 11: apply mixing function FUN_00101380 using key bytes from rsi (with multiplication, additions, and increments), add round constant via paddb, and apply non-linear permutation lookup table via FUN_00101760.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplications (`mul`) between state bytes and key bytes introduce strong non-linearity and direct data/key mixing.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"State-derived indices (`and`, `lea`, `shl`, `xor`) used for byte gathering mimic S-box substitution layers.\"\n    },\n    {\n      \"addr\": \"0x0010115c\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector additions (`paddb`) with constant round keys from `.rodata` (`DAT_00102010`, `DAT_00102020`).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function executes an iterative SP-network-like structure combining arithmetic mixing via byte multiplications with the key (rsi), constant additions, and data-dependent table permutations (FUN_00101760). High non-linearity and explicit key byte indexing yield a strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function executes an iterative SP-network-like structure combining arithmetic mixing via byte multiplications with the key (rsi), constant additions, and data-dependent table permutations (FUN_00101760). High non-linearity and explicit key byte indexing yield a strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 505,
+    "totalTokenCount": 16557,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:47:16+00:00"
+}

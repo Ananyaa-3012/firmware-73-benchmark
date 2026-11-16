@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "80bfa88cfcfc7ea38d83488215ea375cd8dd3c7410f27dd82e82cafec545edfe",
+  "prompt_chars": 40314,
+  "answer": "```json\n{\n  \"f_x\": \"AES_128_Encrypt(data, Original_Key) = AddRoundKey(SubBytes(ShiftRows(data)), K_10) after 9 rounds of AddRoundKey(MixColumns(ShiftRows(SubBytes(State))), K_i), where K_i are derived via KeyExpansion(Original_Key) using S_box and Rcon\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%102\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes step performs non-linear byte substitution using 256-byte @S_box lookup driven by intermediate state.\"\n    },\n    {\n      \"location\": \"%166\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns step evaluates GF(2^8) multiplication (xtime) using bit-shifts, testing sign bits, and conditional XOR with irreducible polynomial constant 0x1B (27).\"\n    },\n    {\n      \"location\": \"%AES_GetRoundKey.exit\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterative 10-round AES execution loop chaining SubBytes, ShiftRows, MixColumns, and AddRoundKey transformations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements standard AES-128 block cipher encryption. The secret key is explicitly loaded, expanded non-linearly via S-box key schedule into g_W_key, and mixed into state across 10 rounds containing S-box table lookups and MixColumns GF(2^8) operations.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements standard AES-128 block cipher encryption. The secret key is explicitly loaded, expanded non-linearly via S-box key schedule into g_W_key, and mixed into state across 10 rounds containing S-box table lookups and MixColumns GF(2^8) operations.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20356,
+    "candidatesTokenCount": 505,
+    "totalTokenCount": 22166,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20356
+      }
+    ],
+    "thoughtsTokenCount": 1305,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 22.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:40:41+00:00"
+}

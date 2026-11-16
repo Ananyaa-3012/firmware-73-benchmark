@@ -1,0 +1,44 @@
+% The five programs step by step: blue = real AES step, orange = replaced, grey = absent / never runs.
+\begin{tikzpicture}[
+  c/.style={draw=white, line width=1.2pt, minimum width=24mm, minimum height=7.5mm, align=center, font=\scriptsize,
+            inner sep=1pt},
+  aes/.style={c, fill=blue!22},
+  rep/.style={c, fill=orange!30},
+  off/.style={c, fill=black!8, text=black!55},
+  hdr/.style={font=\scriptsize\bfseries, minimum width=24mm, align=center},
+  row/.style={font=\small\bfseries, anchor=east}]
+\def\dx{2.45}
+\foreach \h [count=\j from 0] in {SubBytes, ShiftRows, MixColumns, AddRoundKey, Key schedule}
+  \node[hdr] at (\j*\dx, 0.65) {\h};
+% real
+\node[row] at (-1.4, 0) {real};
+\node[aes] at (0*\dx, 0) {S-box lookup}; \node[aes] at (1*\dx, 0) {rotate rows};
+\node[aes] at (2*\dx, 0) {GF($2^8$) mix};  \node[aes] at (3*\dx, 0) {XOR key};
+\node[aes] at (4*\dx, 0) {AES schedule};
+% first
+\node[row] at (-1.4, -0.85) {first};
+\node[rep] at (0*\dx, -0.85) {$x-3$}; \node[rep] at (1*\dx, -0.85) {data-dependent\\shuffle};
+\node[rep] at (2*\dx, -0.85) {$x+3$}; \node[rep] at (3*\dx, -0.85) {multiply by\\key matrix};
+\node[off] at (4*\dx, -0.85) {none};
+% second
+\node[row] at (-1.4, -1.7) {second};
+\node[rep, minimum width=4*\dx cm - 0.1cm] at (1.5*\dx, -1.7) {runs exactly like \textbf{first}};
+\node[off, draw=black!40, dashed, line width=0.6pt] at (4*\dx, -1.7) {+ full real AES\\(never called)};
+% third
+\node[row] at (-1.4, -2.55) {third};
+\node[aes, minimum width=2*\dx cm - 0.1cm] at (0.5*\dx, -2.55) {mode 1: real AES};
+\node[rep, minimum width=2*\dx cm - 0.1cm] at (2.5*\dx, -2.55) {mode 0: like first};
+\node[off] at (4*\dx, -2.55) {mode 0: key\\never used};
+% fourth
+\node[row] at (-1.4, -3.4) {fourth};
+\node[rep] at (0*\dx, -3.4) {$3x+7$\\(no S-box)}; \node[aes] at (1*\dx, -3.4) {rotate rows};
+\node[rep] at (2*\dx, -3.4) {same matrix,\\$+$ not XOR}; \node[rep] at (3*\dx, -3.4) {$+$ key};
+\node[aes] at (4*\dx, -3.4) {AES schedule\\(uses S-box)};
+% legend
+\node[aes, minimum width=6mm, minimum height=3.5mm] at (0, -4.2) {};
+\node[anchor=west, font=\scriptsize] at (0.35, -4.2) {real AES step};
+\node[rep, minimum width=6mm, minimum height=3.5mm] at (2.6, -4.2) {};
+\node[anchor=west, font=\scriptsize] at (2.95, -4.2) {replaced};
+\node[off, minimum width=6mm, minimum height=3.5mm] at (4.9, -4.2) {};
+\node[anchor=west, font=\scriptsize] at (5.25, -4.2) {absent / never runs};
+\end{tikzpicture}

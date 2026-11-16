@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "3de564c46b208a251193144c8964a207ced5324a914bd08a51b116acc40ebda6",
+  "prompt_chars": 29002,
+  "answer": "```json\n{\n  \"f_x\": \"g_W_key = KeyExpansion(Original_Key); State = data ^ g_W_key[0..15]; for r = 1..9: State = AddRoundKey(MixColumns(ShiftRows(SubBytes(State))), g_W_key[16*r .. 16*r+15]); State = AddRoundKey(ShiftRows(SubBytes(State)), g_W_key[160..175])\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x101482\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box substitution table lookup during AES key expansion loop.\"\n    },\n    {\n      \"addr\": \"0x1014e0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterative round loop performing 9 main rounds of AES substitution and permutation.\"\n    },\n    {\n      \"addr\": \"0x1014ea\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes step performing non-linear S-box substitution over state bytes.\"\n    },\n    {\n      \"addr\": \"0x10159b\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Galois field GF(2^8) multiplication (xtime polynomial reduction by 0x1B) for MixColumns.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements standard AES-128 encryption. Non-linearity is driven by non-linear S-box lookups in SubBytes and KeyExpansion, combined with iterative GF(2^8) MixColumns mixing across 10 rounds. Original_Key is explicitly passed and expanded directly, establishing STRONG key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements standard AES-128 encryption. Non-linearity is driven by non-linear S-box lookups in SubBytes and KeyExpansion, combined with iterative GF(2^8) MixColumns mixing across 10 rounds. Original_Key is explicitly passed and expanded directly, establishing STRONG key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16528,
+    "candidatesTokenCount": 584,
+    "totalTokenCount": 18458,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16528
+      }
+    ],
+    "thoughtsTokenCount": 1346,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 11.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:13:14+00:00"
+}

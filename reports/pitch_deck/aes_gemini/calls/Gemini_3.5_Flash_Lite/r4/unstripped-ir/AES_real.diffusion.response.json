@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S-box look"
+          },
+          {
+            "text": "ups and multiple XOR operations\",\n      \"spread\": \"Single input byte propagates across multiple columns via MixColumns.\"\n    },\n    {"
+          },
+          {
+            "text": "\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\": \""
+          },
+          {
+            "text": "10 rounds of iterative substitution and mixing\",\n      \"spread\": \"Achieves full avalanche effect across the entire "
+          },
+          {
+            "text": "128-bit state block.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6"
+          },
+          {
+            "text": "+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES block cipher implementation exhibiting"
+          },
+          {
+            "text": " strong avalanche potential and wide bit-dependency spread across multiple stages.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T93XIbo5D4p4V0yRrP1BmY/WFs9SaooqhdkfWrgAdC6EiCsseQv2rxr5KED8Vukb16wWCuuCRAJg6+ayEZKVV+lA7X0J7JhQDMl0R6myfuCKZTrWgBDfEIUg="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 234,
+    "totalTokenCount": 20505,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "n2nfaqP3CtKK694PhurRoQ0"
+}

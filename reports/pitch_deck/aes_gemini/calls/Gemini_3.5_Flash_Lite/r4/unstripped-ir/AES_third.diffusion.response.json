@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes"
+          },
+          {
+            "text": " and key bytes XORed\",\n      \"spread\": \"Single byte change affects entire state block through rounds\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"AES_Process\",\n      "
+          },
+          {
+            "text": "\"what\": \"S-box substitutions and Galois field multiplications\",\n      \"spread\": \"Avalanche effect spreads bit"
+          },
+          {
+            "text": " dependencies across multiple state columns\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Get"
+          },
+          {
+            "text": "RoundKey.exit\",\n      \"what\": \"Multi-round iterative sub-key application\",\n      \"spread\": \""
+          },
+          {
+            "text": "Transitive dependency propagation ensures every output bit depends on all inputs\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6"
+          },
+          {
+            "text": "+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation exhibiting strong structural"
+          },
+          {
+            "text": " diffusion with full-block avalanche and multi-stage mixing.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TE9KIfjhI3Y8YxIbH1L8u0xa3GnIS958xvzc9AnxPU4p5BRR6eDPFhOh8mXFrs/slM8vgJtP48LjXEKhWwbqZlfRWKW6asvIuodriYY7AvLHc2uKUjNVOvnk="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 34225,
+    "candidatesTokenCount": 291,
+    "totalTokenCount": 34516,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34225
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "DmzfaoHwH5jH694Pi7DtyAg"
+}

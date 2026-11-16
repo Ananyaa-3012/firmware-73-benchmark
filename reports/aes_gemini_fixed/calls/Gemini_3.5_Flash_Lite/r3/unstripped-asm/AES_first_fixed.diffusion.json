@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "56bde52b19441b7dd554346a76cb7be6bfeb13813dcade6e2a8cb1db67f48c6f",
+  "prompt_chars": 28102,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101383\",\n      \"what\": \"multiplications and accumulated additions over state bytes\",\n      \"spread\": \"one input bit cascades through arithmetic operations to affect entire block\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010115a\",\n      \"what\": \"repeated rounds of AddRoundKey and ShiftRows\",\n      \"spread\": \"10 mixing rounds ensure full avalanche across all state bits\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101760\",\n      \"what\": \"nonlinear index-based byte shuffling in ShiftRows\",\n      \"spread\": \"disperses localized input dependencies across different block positions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Strong multi-round arithmetic and permutation mixing yields complete bit-dependency spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong multi-round arithmetic and permutation mixing yields complete bit-dependency spread."
+  },
+  "usage": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 302,
+    "totalTokenCount": 15786,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 1.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:49:39+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "ad88f9cac8876bc824ab66ef2262e784e13b3591a76b59809543a1486ebbd83b",
+  "prompt_chars": 69468,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"input state and subkeys multiplied and accumulated\",\n      \"spread\": \"multiplication spreads single input bits across entire word\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@13\",\n      \"what\": \"substitution box lookups and xor cascades\",\n      \"spread\": \"s-box outputs and xor operations ensure full avalanche effect\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@14\",\n      \"what\": \"multiple rounds of mixing functions\",\n      \"spread\": \"iterated rounds propagate bit changes to all output bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round block cipher structure achieving full avalanche and strong bit dependency spread.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round block cipher structure achieving full avalanche and strong bit dependency spread."
+  },
+  "usage": {
+    "promptTokenCount": 37023,
+    "candidatesTokenCount": 278,
+    "totalTokenCount": 37301,
+    "cachedContentTokenCount": 34785,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37023
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34785
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:41:31+00:00"
+}

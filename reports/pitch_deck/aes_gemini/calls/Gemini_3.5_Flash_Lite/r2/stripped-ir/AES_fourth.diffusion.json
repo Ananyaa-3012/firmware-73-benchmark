@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "816150c7ff50372303b1440d849fc309ad7ccfe7df38ae2d9da13137bd178317",
+  "prompt_chars": 32922,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@12\",\n      \"what\": \"State array bytes and @7 substitution box via xor\",\n      \"spread\": \"Single byte modification cascades into multiple state words over 44 rounds.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@12\",\n      \"what\": \"Vector multiplies, adds, and conditional shifts\",\n      \"spread\": \"Multiplication by constants and rotations spread bit changes across 16-byte vector.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@12\",\n      \"what\": \"Iterative loop stages (10 rounds)\",\n      \"spread\": \"Repeated mixing stages achieve full avalanche effect across all 128 bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round substitution-permutation and linear mixing network exhibiting strong avalanche diffusion across all bits.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round substitution-permutation and linear mixing network exhibiting strong avalanche diffusion across all bits."
+  },
+  "usage": {
+    "promptTokenCount": 16454,
+    "candidatesTokenCount": 300,
+    "totalTokenCount": 16754,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 84.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:17:36+00:00"
+}

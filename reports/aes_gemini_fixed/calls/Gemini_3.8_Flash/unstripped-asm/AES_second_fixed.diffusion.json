@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "257ea1bd4bc0bc9202ae9d22af91303705dfe77d3dde06ff91c7f046005473d1",
+  "prompt_chars": 57180,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101c55\",\n      \"what\": \"MUL and ADD combine column bytes and key state in AES_AddRoundKey\",\n      \"spread\": \"Modular multiplication and addition carry bits propagate changes across column outputs\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101c6e\",\n      \"what\": \"Sequential accumulation of dot-product terms into column state bytes\",\n      \"spread\": \"Single input bit changes cascade into subsequent state byte calculations in column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00102030\",\n      \"what\": \"Byte-level permutation and shifting across state grid in AES_ShiftRows\",\n      \"spread\": \"Distributes column-mixed bits across different columns for inter-column diffusion\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Ten iterative rounds of arithmetic matrix mixing and row permutations achieve complete avalanche effect across all 128 state bits.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Ten iterative rounds of arithmetic matrix mixing and row permutations achieve complete avalanche effect across all 128 state bits."
+  },
+  "usage": {
+    "promptTokenCount": 32636,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 34498,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32636
+      }
+    ],
+    "thoughtsTokenCount": 1527,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 254.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T04:03:52+00:00"
+}

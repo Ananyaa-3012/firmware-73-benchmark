@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "8b0b827a1069e83b684a3710f997f35e12685cd430a92e466f82fc13d1735fb2",
+  "prompt_chars": 37236,
+  "answer": "```json\n{\n  \"f_x\": \"State vector S (16 bytes) initialized with data, processed via 10 rounds of iterative transformations. Each round applies @AES_AddRoundKey (multiplying and accumulating state bytes using bytes from key pointer %1), vector additions, and @AES_ShiftRows (index-calculated byte permutations based on state values).\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@AES_AddRoundKey\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicit multiplication of state bytes and key-derived bytes performs non-linear mixing of the secret key into the state.\"\n    },\n    {\n      \"location\": \"@AES_ShiftRows\",\n      \"pattern\": \"permutations\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Dynamic index calculation using zero-extension, bitwise shifts, and bitwise AND/XOR operations on state bytes to permute state locations.\"\n    },\n    {\n      \"location\": \"@AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Chained round structure executing 10 repeated application passes of round keys and diffusion steps.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a block-cipher-like structure featuring 10 rounds of non-linear byte multiplications (@AES_AddRoundKey) combining the explicit @Original_Key bytes with the state, coupled with data-dependent index permutations (@AES_ShiftRows). This yields high structural confusion and strong explicit key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a block-cipher-like structure featuring 10 rounds of non-linear byte multiplications (@AES_AddRoundKey) combining the explicit @Original_Key bytes with the state, coupled with data-dependent index permutations (@AES_ShiftRows). This yields high structural confusion and strong explicit key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18955,
+    "candidatesTokenCount": 468,
+    "totalTokenCount": 19423,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18955
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:38:37+00:00"
+}

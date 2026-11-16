@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x001012ef\",\n      \"what\": \"Mixes state"
+          },
+          {
+            "text": " bytes r15, r8, r12, cl, al via Galois field multiplication and XOR\",\n      \"spread"
+          },
+          {
+            "text": "\": \"One input bit affects multiple output bytes across MixColumns\"\n    },\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"addr\": \"0x0010157a\",\n      \"what\":"
+          },
+          {
+            "text": " \"SubBytes transformation using S_box lookup\",\n      \"spread\": \"Non-linear substitution diffuses single input bits across entire output byte"
+          },
+          {
+            "text": "\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101c"
+          },
+          {
+            "text": "59\",\n      \"what\": \"ShiftRows permuting bytes across state rows\",\n      \"spread\": \"Distributes column"
+          },
+          {
+            "text": "-mixed bits into different rows for subsequent rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"AES implementation featuring robust non-linear substitution, Galois"
+          },
+          {
+            "text": " field arithmetic, and linear mixing providing strong avalanche effect and bit diffusion.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TncuMraMIhLFfCXla/ZGksEdbam3xb91cd7v33KlEK09dkQN4gluDuJekD/mREDqX62Egph1YEDtF4w3m79JQrc0hU38LTYBLCsR/QWmY/onEOmDb0BQthc0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 28683,
+    "candidatesTokenCount": 328,
+    "totalTokenCount": 29011,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28683
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "FsLiauLpApWEz7sP3OPjOQ"
+}

@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.85,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "arithmetic_mixing\",\n      \"addr\": \"0x00101380\",\n      "
+          },
+          {
+            "text": "\"what\": \"Multiplication, byte additions, and index updates across state buffer\",\n      \"spread\": \"A"
+          },
+          {
+            "text": " single input byte multiplies and accumulates across multiple state bytes iteratively.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101164\",\n      \"what\": \"SIMD parallel"
+          },
+          {
+            "text": " byte additions (`paddb`) with round constants\",\n      \"spread\": \"Constant additions shift all state bytes simultaneously in each"
+          },
+          {
+            "text": " round.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \""
+          },
+          {
+            "text": "0x00101760\",\n      \"what\": \"Non-linear byte indexing and masking ("
+          },
+          {
+            "text": "`and`, `lea`, `shl`, `xor`)\",\n      \"spread\": \"Shuffles and substitutes bytes based"
+          },
+          {
+            "text": " on intermediate values, spreading bit dependencies.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6"
+          },
+          {
+            "text": "+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Iterative multi-stage mixing via"
+          },
+          {
+            "text": " arithmetic multiplications, constant additions, and non-linear byte permutations achieves strong avalanche diffusion.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TaZ6UB/MDzLY8lFoDbpe9iIUzg+Ae3fbHSTZaOsLBNMshnIBk23rIARrBLR3CS06asHuQnC9QEFYnuin3Ldyr3rtKCHxa0iSp2Ie12v+eIZVpkGd2PH6nYO0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 341,
+    "totalTokenCount": 16341,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "48LiatfJM8ay694P6uKh-Qk"
+}

@@ -1,0 +1,7 @@
+algo,mean,std,min,max,count,cls
+crc32,0.92,,0.92,0.92,1,other
+huffbench,0.95,,0.95,0.95,1,other
+nsichneu,0.96,0.0141,0.95,0.97,2,other
+pc4,0.94,0.0141,0.93,0.95,2,block
+primecount,0.92,,0.92,0.92,1,other
+redpike2,0.92,,0.92,0.92,1,block

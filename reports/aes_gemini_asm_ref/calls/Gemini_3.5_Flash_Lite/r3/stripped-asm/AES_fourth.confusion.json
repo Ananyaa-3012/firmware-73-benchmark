@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+  "prompt_chars": 26266,
+  "answer": "```json\n{\n  \"f_x\": \"AES-like SubBytes/ShiftRows/MixColumns round transformation combined with custom non-linear mixing and bit-permutation structures operating on 16-byte state blocks.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Key schedule expansion / cipher round logic mixing state bytes via XOR and S-box lookups (DAT_00104040).\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Complex conditional operations (cmove) and byte rotations driven by bitmask extractions (pmovmskb).\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIMD bit-interleaving using unpack, blend (pandn/por), and shuffle instructions (pshufb equivalents).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"High non-linearity due to AES S-box lookups, conditional branches based on bitmasks, and complex SIMD bit shuffles. Key schedule and state expansion are handled indirectly via memory buffers, demonstrating strong structural cryptographic properties without exposing raw keys.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"High non-linearity due to AES S-box lookups, conditional branches based on bitmasks, and complex SIMD bit shuffles. Key schedule and state expansion are handled indirectly via memory buffers, demonstrating strong structural cryptographic properties without exposing raw keys.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 452,
+    "totalTokenCount": 16105,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:17:38+00:00"
+}

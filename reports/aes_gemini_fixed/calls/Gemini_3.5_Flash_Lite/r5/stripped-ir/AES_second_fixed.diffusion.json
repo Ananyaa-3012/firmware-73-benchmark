@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "ad88f9cac8876bc824ab66ef2262e784e13b3591a76b59809543a1486ebbd83b",
+  "prompt_chars": 69468,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"16-byte state combined via matrix multiplication\",\n      \"spread\": \"Each input byte multiplies and accumulates across all output positions.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@13\",\n      \"what\": \"State array mixed via S-box table lookups and XOR chains\",\n      \"spread\": \"Feedback loop propagates changes across bytes through multiple rounds.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@16\",\n      \"what\": \"Indexed byte substitutions and shift operations\",\n      \"spread\": \"Nibble and bit positions are thoroughly redistributed across indices.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round substitution-permutation network with extensive mixing, providing avalanche-style diffusion across all bits.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round substitution-permutation network with extensive mixing, providing avalanche-style diffusion across all bits."
+  },
+  "usage": {
+    "promptTokenCount": 37023,
+    "candidatesTokenCount": 282,
+    "totalTokenCount": 37305,
+    "cachedContentTokenCount": 34785,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37023
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34785
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:46:20+00:00"
+}

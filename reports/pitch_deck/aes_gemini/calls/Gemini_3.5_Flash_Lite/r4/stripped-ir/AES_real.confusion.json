@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "e81738ba5b6829d95950179159a8c9c95c2955a98353dd493a661859b0a04af1",
+  "prompt_chars": 39453,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption routine implemented via function @12, utilizing a 256-byte S-box (@7), iterative round-key additions (key schedule expansion starting from @0), SubBytes, ShiftRows, and MixColumns transformations operating over a 16-byte state vector across 10 rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 255,\n      \"justification\": \"Constant 256-byte table acting as an AES SubBytes S-box substitution layer.\"\n    },\n    {\n      \"location\": \"basic block @100\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Multi-round loop executing SubBytes, ShiftRows equivalents, MixColumns polynomial arithmetic over GF(2^8), and round key XOR mixing.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"PRIMITIVE-ONLY\",\n    \"analysis\": \"The code implements a standard AES encryption kernel with high algebraic complexity, S-box substitutions, and diffusion layers. Key material is passed via parameters and expanded into round keys, classifying key dependence as INDIRECT.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"PRIMITIVE-ONLY\", \"analysis\": \"The code implements a standard AES encryption kernel with high algebraic complexity, S-box substitutions, and diffusion layers. Key material is passed via parameters and expanded into round keys, classifying key dependence as INDIRECT.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20026,
+    "candidatesTokenCount": 368,
+    "totalTokenCount": 20394,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20026
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 41.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:07:24+00:00"
+}

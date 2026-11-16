@@ -1,0 +1,12 @@
+algo,mean,std,min,max,count,cls
+3des,0.8,,0.8,0.8,1,block
+RC2,0.8,,0.8,0.8,1,block
+RC5,0.8,,0.8,0.8,1,block
+RC6,0.7,,0.7,0.7,1,block
+a51,0.8,,0.8,0.8,1,stream
+adler32,0.6,,0.6,0.6,1,other
+aes_one_round,0.8,,0.8,0.8,1,block
+aha-mont64,0.8,,0.8,0.8,1,other
+autokey,0.8,,0.8,0.8,1,stream
+blowfish,0.7,,0.7,0.7,1,block
+bzip2,0.8,,0.8,0.8,1,other

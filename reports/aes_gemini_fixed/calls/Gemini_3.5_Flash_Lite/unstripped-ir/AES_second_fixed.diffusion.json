@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c40bbda04a5bfda0e4b6d8b0039f43ba72b3f7d6570068d57733385f39b5a59a",
+  "prompt_chars": 70732,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S-box lookups and MixColumns xor matrices\",\n      \"spread\": \"Single byte change spreads across entire state block.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\": \"10 rounds of iterative shift rows and sub bytes\",\n      \"spread\": \"Avalanche effect covers all 128 output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation demonstrating strong cryptographic diffusion with extensive multi-stage mixing across all bits.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES implementation demonstrating strong cryptographic diffusion with extensive multi-stage mixing across all bits."
+  },
+  "usage": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 224,
+    "totalTokenCount": 37679,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:39:01+00:00"
+}

@@ -1,0 +1,4 @@
+algo,mean,std,min,max,count,cls
+sha1,0.82,,0.82,0.82,1,hash
+sm4,0.94,,0.94,0.94,1,block
+tea,0.12,,0.12,0.12,1,block

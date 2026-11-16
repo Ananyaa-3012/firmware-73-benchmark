@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 encryption"
+          },
+          {
+            "text": " routine comprising KeyExpansion (in @12), initial AddRoundKey, 9 rounds of SubBytes, ShiftRows"
+          },
+          {
+            "text": ", MixColumns, and AddRoundKey, followed by a final round without MixColumns.\",\n  \"confusion_score"
+          },
+          {
+            "text": "\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed"
+          },
+          {
+            "text": "_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 8,\n      \"justification\": \"Uses standard AES S-box table (@7) for non-"
+          },
+          {
+            "text": "linear SubBytes substitutions.\"\n    },\n    {\n      \"location\": \"main\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\":"
+          },
+          {
+            "text": " true,\n      \"degree\": 4,\n      \"justification\": \"Multi-round block cipher structure (MixColumns,"
+          },
+          {
+            "text": " ShiftRows, and round key XORs) executing 10 iterations.\"\n    }\n  ],\n  \"justification\":"
+          },
+          {
+            "text": " {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-128"
+          },
+          {
+            "text": " encryption using S-box lookups, MixColumns polynomial operations, and round key additions. It exhibits high structural confusion and"
+          },
+          {
+            "text": " complexity. Key material is applied indirectly via pre-expanded round keys stored in global state.\"\n  }\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TA9Mvflp3AnogJPoIa20x+Nmop+FdB9NgbEdsNp53wwOnWd84L0DRvT5Rcc1Oyj83V1ehkj+H1bMLYiH3JoV75JIPMYQLp7H/F3NTPnDLzK6r1hEopoiWTzU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 20026,
+    "candidatesTokenCount": 344,
+    "totalTokenCount": 20370,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20026
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "vV3favW3KOnL694PvfuSIQ"
+}

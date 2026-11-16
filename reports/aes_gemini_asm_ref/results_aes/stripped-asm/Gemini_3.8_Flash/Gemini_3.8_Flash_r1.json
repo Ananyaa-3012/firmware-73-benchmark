@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_key": "gemini-3.8-flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "run_num": 1,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"FUN_00101400 implements standard AES-128 encryption. The 128-bit key is directly supplied from DAT_00104020, expanded into 11 round keys via non-linear Rcon/S-box scheduling, and applied iteratively across 10 rounds, exhibiting strong key dependence and high structural confusion.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-128-Encrypt(P, K): W = KeyExpansion(K); S = P ^ W[0]; for r = 1 to 9 { S = AddRoundKey(MixColumns(ShiftRows(SubBytes(S))), W[r]); } S = AddRoundKey(ShiftRows(SubBytes(S)), W[10]); return S\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Byte substitution via Rijndael S-box table lookup at DAT_00104040 (inversion in GF(2^8) with affine mapping).\"\n    },\n    {\n      \"addr\": \"0x001015a5\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns field multiplication by 2 (xtime) modulo irreducible polynomial x^8 + x^4 + x^3 + x + 1 (reduction constant 0x1b).\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"9-round iterative loop combining non-linear SubBytes, ShiftRows permutation, MixColumns diffusion, and AddRoundKey.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"FUN_00101400 implements standard AES-128 encryption. The 128-bit key is directly supplied from DAT_00104020, expanded into 11 round keys via non-linear Rcon/S-box scheduling, and applied iteratively across 10 rounds, exhibiting strong key dependence and high structural confusion.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+      "diffusion_score": 1.0,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Full AES-128 implementation achieving complete avalanche diffusion via repeated S-box substitution, ShiftRows transposition, and GF(2^8) MixColumns linear mixing across 10 rounds.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010160a\",\n      \"what\": \"Four state bytes combined via GF(2^8) xtime doubling and multi-way XORs\",\n      \"spread\": \"One input byte affects all four output bytes within the column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101934\",\n      \"what\": \"Cyclic row shifts reordering state bytes across distinct columns\",\n      \"spread\": \"Spreads column-mixed bit dependencies across the entire 128-bit state in subsequent rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001014ef\",\n      \"what\": \"Non-linear S-box substitution table lookup at DAT_00104040\",\n      \"spread\": \"Single bit change in an input byte propagates non-linearly across multiple output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 implementation achieving complete avalanche diffusion via repeated S-box substitution, ShiftRows transposition, and GF(2^8) MixColumns linear mixing across 10 rounds.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.75,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm implements a 10-round block cipher with a full AES-128 key schedule, non-linear carry chains via modular addition mod 256, conditional reduction steps, and direct mixing of round keys derived from the master key.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-like custom block cipher: State = P + K_0; for round = 1 to 9: State = MixColumns_mod256(Affine_mod256(State)) + K_round; State = BytePermute(Affine_mod256(State)) + K_10\",\n  \"confusion_score\": 0.75,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"AES S-box lookup (DAT_00104040) during Rijndael key expansion introduces high GF(2^8) non-linearity.\"\n    },\n    {\n      \"addr\": \"0x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte-wise addition modulo 256 (paddb) computing 3*x + 7 introduces carry propagation non-linear over GF(2).\"\n    },\n    {\n      \"addr\": \"0x00101270\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Conditional modular reduction (cmov based on MSB) simulating xtime over Z_256 introduces non-linear step behavior.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"10-round iterative substitution-permutation loop mixing state columns and round keys.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm implements a 10-round block cipher with a full AES-128 key schedule, non-linear carry chains via modular addition mod 256, conditional reduction steps, and direct mixing of round keys derived from the master key.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Multi-round block cipher structure combines arithmetic addition, field doublings, and column-wide mixing to achieve full-block bit diffusion.",
+      "diffusion_raw_output": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101249\",\n      \"what\": \"SIMD byte addition combining input state with scaled variants\",\n      \"spread\": \"Arithmetic carries propagate single-bit changes into higher-order bit positions\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012a5\",\n      \"what\": \"MixColumns linear combination summing modular-doubled and raw state bytes\",\n      \"spread\": \"A single byte difference diffuses across all four bytes in the column\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010153e\",\n      \"what\": \"Nine-round iterative loop reapplying column mixing and round additions\",\n      \"spread\": \"Localized column diffusions avalanche across the entire 128-bit block\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 9\n  },\n  \"summary\": \"Multi-round block cipher structure combines arithmetic addition, field doublings, and column-wide mixing to achieve full-block bit diffusion.\"\n}",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00"
+    }
+  ]
+}

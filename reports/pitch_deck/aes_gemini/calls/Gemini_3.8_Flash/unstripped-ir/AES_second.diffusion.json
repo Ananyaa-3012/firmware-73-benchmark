@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_second",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "dcb058629fe3102eb6a43806fed223fe9bbd987e85aac358c7740a6e016bb5cc",
+  "prompt_chars": 66299,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.80,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Sequential byte-wise multiplications and additions combining four input state bytes with round keys\",\n      \"spread\": \"Carries from multiplication and triangular additions propagate low-order bit changes across four bytes\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%56\",\n      \"what\": \"Vector shufflevector broadcasting four mixed state bytes across the entire 16-byte buffer\",\n      \"spread\": \"Replicates every mixed bit across four distinct 4-byte words in parallel state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"main\",\n      \"what\": \"Ten iterative rounds alternating arithmetic state mixing with broadcast vector shuffles\",\n      \"spread\": \"Repeated multi-round feedback cascades bit dependencies thoroughly across all sixteen output bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"several(3-5)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Ten rounds of triangular arithmetic mixing and state-wide broadcasting produce strong avalanche effects across all output bytes.\"\n}\n```",
+  "parsed": {
+    "score": 0.8,
+    "level": "STRONG",
+    "text": "Ten rounds of triangular arithmetic mixing and state-wide broadcasting produce strong avalanche effects across all output bytes."
+  },
+  "usage": {
+    "promptTokenCount": 35091,
+    "candidatesTokenCount": 325,
+    "totalTokenCount": 37861,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35091
+      }
+    ],
+    "thoughtsTokenCount": 2445,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 3,
+  "wall_s": 1514.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:29:04+00:00"
+}

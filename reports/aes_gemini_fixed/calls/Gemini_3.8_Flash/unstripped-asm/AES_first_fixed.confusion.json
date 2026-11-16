@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "af472d6f4afc56555e51979e360335cb42883da4a82d671fe253a0f2d00946a2",
+  "prompt_chars": 28394,
+  "answer": "{\n  \"f_x\": \"S = S_0; S = AddRoundKey(S, K); S = (S + 0xFD) mod 256; S = ShiftRows(S); for round in 1..9: { S = AddRoundKey(S, K); S = (S + 0xFD) mod 256; S = ShiftRows(S); S = (S + 0x03) mod 256 }; S = AddRoundKey(S, K)\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterates 10 rounds of sequential modular arithmetic, constant byte addition, and data-dependent permutations over the 16-byte state.\"\n    },\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies key-derived multipliers by state bytes modulo 256 with feedback accumulation across columns.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Computes state array load indices dynamically using bitmasked state byte values (e.g., S[i] & 3).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm exhibits high non-linearity via data-dependent state addressing in ShiftRows and modular multiplications mod 256. Key dependence is STRONG because the raw 16-byte key directly parameterizes modular arithmetic mixing across every round without scheduling.\"\n  }\n}",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm exhibits high non-linearity via data-dependent state addressing in ShiftRows and modular multiplications mod 256. Key dependence is STRONG because the raw 16-byte key directly parameterizes modular arithmetic mixing across every round without scheduling.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15536,
+    "candidatesTokenCount": 517,
+    "totalTokenCount": 18572,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15536
+      }
+    ],
+    "thoughtsTokenCount": 2519,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 266.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:50:51+00:00"
+}

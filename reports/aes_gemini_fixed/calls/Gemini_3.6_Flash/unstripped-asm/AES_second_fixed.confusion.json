@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "a96e167a83937c2348b70a5be16d699c4613ae4bd8bd676d5368c90628fed20a",
+  "prompt_chars": 57472,
+  "answer": "{\n  \"f_x\": \"f(x) = Iterative_Rounds(State_Transform(x, Original_Key), SBox, Custom_AddRoundKey_Mul, Custom_ShiftRows_Indexed)\",\n  \"confusion_score\": 0.88,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x101c55\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Non-linear 8-bit multiplication between key-derived operand and state byte.\"\n    },\n    {\n      \"addr\": \"0x102036\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"State memory byte lookup indexed dynamically by masked state value (data-dependent shift/permutation).\"\n    },\n    {\n      \"addr\": \"0x1012a0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear AES S-box substitution table lookup indexed by state byte.\"\n    },\n    {\n      \"addr\": \"0x101370\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterative round loop combining non-linear substitution, Galois Field polynomial arithmetic, and key mixing.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements iterative non-linear round transformations using S-box lookups, data-dependent array indexing, and byte-level multiplications. Key dependence is strong as Original_Key is explicitly passed and directly mixed with state bytes during round execution.\"\n  }\n}",
+  "parsed": {
+    "score": 0.88,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements iterative non-linear round transformations using S-box lookups, data-dependent array indexing, and byte-level multiplications. Key dependence is strong as Original_Key is explicitly passed and directly mixed with state bytes during round execution.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 32688,
+    "candidatesTokenCount": 502,
+    "totalTokenCount": 35600,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32688
+      }
+    ],
+    "thoughtsTokenCount": 2410,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 16.6,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:47:36+00:00"
+}

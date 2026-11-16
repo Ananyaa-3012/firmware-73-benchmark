@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6d9fc987cae8a4e15277c67586cd4cfcf09bc52f955200a2d9a1be956a022140",
+  "prompt_chars": 33990,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption / Key Schedule core: processes state arrays using SubBytes via @S_box table lookups, ShiftRows/MixColumns-equivalent vector shift/arithmetic operations, and iterative key expansion (@key_schedule, @AES_Process) mixing @Original_Key into @data over 10 rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%8 through %47\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear byte substitution using the AES S-box (@S_box) loaded via zero-extended byte indices from key/state buffers.\"\n    },\n    {\n      \"location\": \"%AES_GetRoundKey.exit through %238\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Iterative round-based mixing combining state vectors with expanded round keys using polynomial multiplication in GF(2^8) and XOR operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a full AES-128 cipher featuring round-based iterative mixing, S-box table lookups, and explicit key scheduling. Key material (@Original_Key) is non-linearly mixed into the state throughout the rounds, providing strong key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a full AES-128 cipher featuring round-based iterative mixing, S-box table lookups, and explicit key scheduling. Key material (@Original_Key) is non-linearly mixed into the state throughout the rounds, providing strong key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 399,
+    "totalTokenCount": 17219,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 3,
+  "wall_s": 214.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:38:12+00:00"
+}

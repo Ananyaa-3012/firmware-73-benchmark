@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb",
+  "prompt_chars": 36247,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.92,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Loaded byte state and key bytes combined via byte-level multiplication and addition\",\n      \"spread\": \"Arithmetic carry and multiplication spread input bits across adjacent byte locations\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Byte values shifted and masked to compute dynamic memory offset indices\",\n      \"spread\": \"Data-dependent permutation routes bytes across distinct 16-byte buffer positions\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Multi-round iteration chaining arithmetic mixing, vector addition, and byte permutations\",\n      \"spread\": \"Sequential round execution diffuses single-bit changes across all output bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Iterative multi-round cipher structure combining byte-level arithmetic mixing, dynamic permutations, and vector additions achieves strong avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.92,
+    "level": "STRONG",
+    "text": "Iterative multi-round cipher structure combining byte-level arithmetic mixing, dynamic permutations, and vector additions achieves strong avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 311,
+    "totalTokenCount": 20065,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "thoughtsTokenCount": 1108,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 60.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:46:16+00:00"
+}

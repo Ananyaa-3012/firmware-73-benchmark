@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "816150c7ff50372303b1440d849fc309ad7ccfe7df38ae2d9da13137bd178317",
+  "prompt_chars": 32922,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@12\",\n      \"what\": \"State array bytes and S-box @7 via XOR\",\n      \"spread\": \"Single input bit cascades across multiple state bytes via loops\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@12\",\n      \"what\": \"Vector multiplication, shifts, and adds across 10 rounds\",\n      \"spread\": \"Avalanche effect propagates changes across all 128 output bits\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"shufflevector\",\n      \"what\": \"Vector elements shuffled and combined\",\n      \"spread\": \"Disperses localized byte changes across entire block output\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round mixing with extensive XOR, arithmetic, and vector shuffles provides high avalanche diffusion across all bits.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round mixing with extensive XOR, arithmetic, and vector shuffles provides high avalanche diffusion across all bits."
+  },
+  "usage": {
+    "promptTokenCount": 16454,
+    "candidatesTokenCount": 293,
+    "totalTokenCount": 16747,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-27T01:16:16+00:00"
+}

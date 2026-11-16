@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_second",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "f73fd066a508b68ef5eaed646d6f8c1d9e062e62943d57d848a02b150692f848",
+  "prompt_chars": 64822,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.88,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"Multiplication and addition combining multiple byte variables from input buffers\",\n      \"spread\": \"Carry bits propagate within bytes and across array elements sequentially\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%56 in main\",\n      \"what\": \"Vector shuffle broadcasting first four bytes across all sixteen byte positions\",\n      \"spread\": \"Spreads four modified bytes across entire output vector before next round\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"main\",\n      \"what\": \"Repeated calls to @15 interspersed with arithmetic vector additions\",\n      \"spread\": \"Combines dependencies across 10 sequential rounds of byte-level mixing\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Strong structural diffusion driven by ten sequential rounds of inter-variable arithmetic mixing and vector byte broadcasting.\"\n}\n```",
+  "parsed": {
+    "score": 0.88,
+    "level": "STRONG",
+    "text": "Strong structural diffusion driven by ten sequential rounds of inter-variable arithmetic mixing and vector byte broadcasting."
+  },
+  "usage": {
+    "promptTokenCount": 34629,
+    "candidatesTokenCount": 301,
+    "totalTokenCount": 36507,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34629
+      }
+    ],
+    "thoughtsTokenCount": 1577,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 20.0,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-26T13:57:07+00:00"
+}

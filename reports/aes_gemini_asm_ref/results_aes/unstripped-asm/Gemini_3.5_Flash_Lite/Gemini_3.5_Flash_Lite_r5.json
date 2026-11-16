@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_key": "gemini-3.5-flash-lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "run_num": 5,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES encryption routine featuring key expansion, S-box substitutions, MixColumns, and AddRoundKey operations. The structural non-linearity is high, and the key dependence is classified as INDIRECT due to the usage of a derived key schedule.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) -> SubBytes(ShiftRows(MixColumns(AddRoundKey(State, KeySchedule(Original_Key)))))\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101400\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Key schedule generation and state expansion using S-box non-linear permutations and Rcon constants.\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 255,\n      \"justification\": \"SubBytes and MixColumns round transformations utilizing the S-box array for high diffusion and confusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES encryption routine featuring key expansion, S-box substitutions, MixColumns, and AddRoundKey operations. The structural non-linearity is high, and the key dependence is classified as INDIRECT due to the usage of a derived key schedule.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "3de564c46b208a251193144c8964a207ced5324a914bd08a51b116acc40ebda6",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Standard AES implementation exhibiting full structural diffusion across 10 rounds of non-linear substitution and linear mixing.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001014e0\",\n      \"what\": \"xmm0 and S_box substitute states\",\n      \"spread\": \"SubBytes introduces non-linear S-box transformations providing strict avalanche effect across all bytes.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010159b\",\n      \"what\": \"MixColumns matrix operations on state bytes\",\n      \"spread\": \"Linear combination via Galois field multiplication spreads single-byte changes across entire columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101440\",\n      \"what\": \"Key schedule XOR and S-box expansion\",\n      \"spread\": \"Key expansion propagates initial key bit changes into all round keys used in cipher rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Standard AES implementation exhibiting full structural diffusion across 10 rounds of non-linear substitution and linear mixing.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "2486fa7f1e1e09f54b184e07e0e99bcda05f6df7d8a6574bf524f93ab93baeef"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.85,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a structurally complex cipher combining S-box key expansion with heavy SIMD mixing rounds, conditional arithmetic, and bit shuffling. Key dependence is INDIRECT due to pre-expanded round keys stored in `g_W_key` and used across iterative transformation rounds.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) -> applies an AES-like key expansion into g_W_key, initial whitening via paddb, multiple custom non-linear mixing rounds using bit shifts, conditional moves (cmove), additions, and a bit-interleaving shuffle network (using unpack/pand/por/pshuf), followed by a final round key addition.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule expansion utilizing S-box lookups and XOR operations.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Complex round function featuring conditional branches (cmove) based on bitmasks and bit-shuffling operations.\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIMD unpacking and shuffle instructions (punpckhbw, pshufd, etc.) providing diffusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a structurally complex cipher combining S-box key expansion with heavy SIMD mixing rounds, conditional arithmetic, and bit shuffling. Key dependence is INDIRECT due to pre-expanded round keys stored in `g_W_key` and used across iterative transformation rounds.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "5aada2626c439bf6a741f83b697a3759b0625bba217940feb17cdd679b4dfb89",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "AES cipher implementation exhibiting strong structural diffusion through iterative S-box substitution, linear mixing, and SIMD shuffles.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \"what\": \"S_box substitution combined via xor across state bytes\",\n      \"spread\": \"single input bit spreads to multiple byte columns via S-box non-linearity\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101249\",\n      \"what\": \"Repeated paddb and conditional adds across 10 rounds\",\n      \"spread\": \"avalanche effect propagates changes across entire 128-bit state matrix\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"SIMD pack, unpack, and shuffle instructions (pshuflw, pshufhw, pshufd)\",\n      \"spread\": \"scrambles bits across vector elements for maximal diffusion\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibiting strong structural diffusion through iterative S-box substitution, linear mixing, and SIMD shuffles.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "299efdd2a7d9e006aa3492cc9a691b70e806217f7c4a09545d55007bf75adf18"
+    }
+  ]
+}

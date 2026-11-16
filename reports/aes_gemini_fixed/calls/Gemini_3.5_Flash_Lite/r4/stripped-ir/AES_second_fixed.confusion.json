@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption Routine: takes a 16-byte plaintext block and a 16-byte key (passed via global state/buffers), performs an initial AddRoundKey, executes 9 full rounds consisting of SubBytes (using the 256-byte AES S-box table @7), ShiftRows, MixColumns (GF(2^8) arithmetic), and AddRoundKey, followed by a final round without MixColumns.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Substitution-box (S-box) implemented as a 256-byte constant lookup table providing non-linear byte mapping.\"\n    },\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AES key expansion schedule taking the initial 16-byte key and expanding it into 176 bytes of round keys using S-box lookups and rcon constants (@9).\"\n    },\n    {\n      \"location\": \"@14\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Multi-round encryption loop executing 10 iterations of SubBytes, ShiftRows, MixColumns, and AddRoundKey.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 encryption algorithm containing standard non-linear primitives like S-box lookups, ShiftRows, and MixColumns. Key material is expanded via a key schedule and mixed into the state per round, matching the INDIRECT key dependence criteria.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 encryption algorithm containing standard non-linear primitives like S-box lookups, ShiftRows, and MixColumns. Key material is expanded via a key schedule and mixed into the state per round, matching the INDIRECT key dependence criteria.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 504,
+    "totalTokenCount": 37612,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:44:31+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+  "prompt_chars": 36567,
+  "answer": "```json\n{\n  \"f_x\": \"Iterative application of 10 rounds on a 16-byte state. Each round consists of a matrix-like multiplication/mixing step (@8) using a 16-byte external buffer (@0, serving as the key), followed by vector-like additions/subtractions of constants, and a data-dependent permutation/substitution step (@9) using bit shifts and masked indices.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Function @8 performs repeated multiplications and additions between the evolving state bytes and key bytes from @0, creating second-degree non-linear mixing.\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Function @9 extracts nibble-like values from state bytes to compute dynamic pointer offsets, causing data-dependent permutations.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Applies constant additions and alternates calls to @8 and @9 over 10 explicit rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm exhibits high structural confusion through 10 rounds of mixing, non-linear multiplication with external buffer data (@0), and data-dependent index calculations. Explicit secret inputs are directly mixed into the state, warranting a STRONG key dependence classification.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm exhibits high structural confusion through 10 rounds of mixing, non-linear multiplication with external buffer data (@0), and data-dependent index calculations. Explicit secret inputs are directly mixed into the state, warranting a STRONG key dependence classification.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18731,
+    "candidatesTokenCount": 465,
+    "totalTokenCount": 19196,
+    "cachedContentTokenCount": 16356,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18731
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:45:53+00:00"
+}

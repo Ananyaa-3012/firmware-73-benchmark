@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9",
+  "prompt_chars": 29108,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101440\",\n      \"what\": \"AES SubBytes, ShiftRows-equivalent XOR mixing steps\",\n      \"spread\": \"Single input bit propagates through S-box non-linear substitution and cascading XORs across state.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010159b\",\n      \"what\": \"AES MixColumns matrix multiplication steps using conditional Galois field shifts\",\n      \"spread\": \"Linear combinations of column bytes spread input bit differences across all four bytes in a column.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101834\",\n      \"what\": \"Round key addition via xorps combined with iterative round transformations\",\n      \"spread\": \"Full avalanche effect achieved over 10 repeated rounds where every output bit depends on every input bit.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Standard AES implementation demonstrating strong cryptographic diffusion with complete avalanche effect across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Standard AES implementation demonstrating strong cryptographic diffusion with complete avalanche effect across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 16978,
+    "candidatesTokenCount": 334,
+    "totalTokenCount": 17312,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16978
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:20:16+00:00"
+}

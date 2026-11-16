@@ -1,0 +1,5 @@
+algo,mean,std,min,max,count,cls
+nbody,0.25,,0.25,0.25,1,other
+pc4,0.92,,0.92,0.92,1,block
+picojpeg,0.35,,0.35,0.35,1,other
+redpike2,0.875,0.0354,0.85,0.9,2,block

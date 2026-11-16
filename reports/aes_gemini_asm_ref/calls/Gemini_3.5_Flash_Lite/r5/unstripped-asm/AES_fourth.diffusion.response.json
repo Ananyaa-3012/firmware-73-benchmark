@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \""
+          },
+          {
+            "text": "what\": \"S_box substitution combined via xor across state bytes\",\n      \"spread\": \"single input bit spreads"
+          },
+          {
+            "text": " to multiple byte columns via S-box non-linearity\"\n    },\n    {\n      \"type\": \"cascade\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101249\",\n      \"what\": \"Repeated paddb"
+          },
+          {
+            "text": " and conditional adds across 10 rounds\",\n      \"spread\": \"avalanche effect propagates changes across entire "
+          },
+          {
+            "text": "128-bit state matrix\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x0010158e\",\n      \"what\": \"SIMD"
+          },
+          {
+            "text": " pack, unpack, and shuffle instructions (pshuflw, pshufhw, pshufd)\",\n"
+          },
+          {
+            "text": "      \"spread\": \"scrambles bits across vector elements for maximal diffusion\"\n    }\n  ],\n  \"metrics"
+          },
+          {
+            "text": "\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_"
+          },
+          {
+            "text": "input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\":"
+          },
+          {
+            "text": " \"AES cipher implementation exhibiting strong structural diffusion through iterative S-box substitution, linear mixing, and SIMD shuffles.\"\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TciejpdEuhJuJ4KGqQoR7II6Jdmf6BusqXzX2H2lv3WQzVAOnc0YfmjNQDTKMRKK1IecvuV9Jgp7FiCboP+SR/7pVCbbtDign73k3YDJyIsZhP9PriNgAZ5E="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 15451,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "wB3javPBDrXu694PkeHt2Q4"
+}

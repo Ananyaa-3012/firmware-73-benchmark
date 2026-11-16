@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "3de564c46b208a251193144c8964a207ced5324a914bd08a51b116acc40ebda6",
+  "prompt_chars": 29002,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) -> SubBytes(ShiftRows(MixColumns(AddRoundKey(state, W[i]))))\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"Byte substitution via S_box array indexing [rax + r13], creating cryptographic confusion.\"\n    },\n    {\n      \"addr\": \"0x0010159b\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns matrix multiplication combining finite field arithmetic (GF(2^8)) and XOR operations.\"\n    },\n    {\n      \"addr\": \"0x001014d1\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"AddRoundKey operations utilizing xorps to mix the expanded key state into the data.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements standard AES encryption with S-box substitutions and MixColumns transformations, producing high structural confusion. Key dependence is INDIRECT due to the use of a key schedule generating expanded round keys stored in `g_W_key`.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements standard AES encryption with S-box substitutions and MixColumns transformations, producing high structural confusion. Key dependence is INDIRECT due to the use of a key schedule generating expanded round keys stored in `g_W_key`.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16528,
+    "candidatesTokenCount": 426,
+    "totalTokenCount": 16954,
+    "cachedContentTokenCount": 14308,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16528
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14308
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 6.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:14:37+00:00"
+}

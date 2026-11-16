@@ -1,0 +1,94 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES rounds featuring S-box substitutions, Mix"
+          },
+          {
+            "text": "Columns (or custom finite field matrix mult), ShiftRows, and AddRoundKey derived from an expanded key schedule (g_W_key)."
+          },
+          {
+            "text": "\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \""
+          },
+          {
+            "text": "INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011"
+          },
+          {
+            "text": "b0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\":"
+          },
+          {
+            "text": " \"Key schedule generation routine incorporating S-box nonlinear transformations and round constants (Rcon).\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101290\",\n      \"pattern\": \"data_dependent"
+          },
+          {
+            "text": "_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n"
+          },
+          {
+            "text": "      \"degree\": 3,\n      \"justification\": \"Custom implementation of MixColumns with conditional branches, table"
+          },
+          {
+            "text": "-less GF(2^8) multiplications, and XOR diffusion.\"\n    },\n    {\n      \"addr\":"
+          },
+          {
+            "text": " \"0x00101563\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_"
+          },
+          {
+            "text": "data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification"
+          },
+          {
+            "text": "\": \"Substitution layer utilizing the standard AES S-box (S_box) dependent on the state bytes.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x001017f0\",\n      \"pattern\": \""
+          },
+          {
+            "text": "linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,"
+          },
+          {
+            "text": "\n      \"degree\": 1,\n      \"justification\": \"AddRoundKey mixing state bytes with pre-expanded"
+          },
+          {
+            "text": " key material via XOR.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR"
+          },
+          {
+            "text": "\",\n    \"analysis\": \"High structural confusion achieved through iterative S-box non-linear substitutions and complex mixing layers. Key dependence is INDIRECT"
+          },
+          {
+            "text": " due to reliance on the AES key expansion schedule (g_W_key).\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TNhvBEEha6G4FZG4v+Vw2tdWHW8IMnLzQR863HnPfmUv6Q/5fg1+CtRBXipqYU82wO99m12rwa6wOKBQCXF5pXbJxK/Itx/RqrhiZKxGDeOWQPNtA+Qc5pLg="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 28735,
+    "candidatesTokenCount": 511,
+    "totalTokenCount": 29246,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "s8Hiaq-tO6_l694PzMWO2Ac"
+}

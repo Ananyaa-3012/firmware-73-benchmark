@@ -1,0 +1,107 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-like round transformations involving Sub"
+          },
+          {
+            "text": "Bytes (S-box at DAT_00104040), ShiftRows/MixColumns-like bit"
+          },
+          {
+            "text": " permutations, and key addition (AddRoundKey)\",\n  \"confusion_score\": 0.95,\n  \"key"
+          },
+          {
+            "text": "_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is"
+          },
+          {
+            "text": "_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,"
+          },
+          {
+            "text": "\n      \"justification\": \"Key schedule expansion loops performing XOR operations and linear combinations.\"\n    },\n    {"
+          },
+          {
+            "text": "\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data"
+          },
+          {
+            "text": "_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true"
+          },
+          {
+            "text": ",\n      \"degree\": 255,\n      \"justification\": \"S-box lookups using state"
+          },
+          {
+            "text": " bytes as indices into DAT_00104040 providing high non-linearity.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x00101240\",\n      \"pattern\": \""
+          },
+          {
+            "text": "iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true"
+          },
+          {
+            "text": ",\n      \"degree\": 3,\n      \"justification\": \"Complex conditional branching, bit rotations, and byte"
+          },
+          {
+            "text": "-wise additions mixing state across multiple rounds.\"\n    },\n    {\n      \"addr\": \"0x0"
+          },
+          {
+            "text": "0101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_"
+          },
+          {
+            "text": "data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \""
+          },
+          {
+            "text": "justification\": \"SIMD-based shuffling and mixing using unpack and shuffle instructions (pshuflw, pshufhw"
+          },
+          {
+            "text": ").\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \""
+          },
+          {
+            "text": "analysis\": \"The function executes an AES-like block cipher featuring S-box substitutions, bit shifts, and round key"
+          },
+          {
+            "text": " additions. High non-linearity stems from S-box table lookups. Key dependence is INDIRECT due to pre-expanded round"
+          },
+          {
+            "text": " keys used in iterative mixing rounds.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Td+VZfdUhI5NdU4q7Ozz5BylJ2rE8lohe+jaDXJKA9pMP7yldwgQ9xS0GqNK95PDu8RgsgsiU18p72cvuWqPWj95ggV9r2LIzOpk/cWeyIr7Et9RGdulAKKM="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 534,
+    "totalTokenCount": 16187,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "1hzjauHzFfuRz7sPysfm4Qs"
+}

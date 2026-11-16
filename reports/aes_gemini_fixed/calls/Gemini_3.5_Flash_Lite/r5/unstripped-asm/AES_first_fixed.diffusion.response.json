@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.85,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "arithmetic_mixing\",\n      \"addr\": \"0x00101385\",\n      "
+          },
+          {
+            "text": "\"what\": \"MUL and ADD operations on state bytes and key bytes\",\n      \"spread\": \"Multiplies and"
+          },
+          {
+            "text": " accumulates input bytes into accumulator registers, distributing state bits across multiple outputs.\"\n    },\n    {\n      \"type\": \"linear"
+          },
+          {
+            "text": "_mixing\",\n      \"addr\": \"0x00101760\",\n      \"what"
+          },
+          {
+            "text": "\": \"Bitwise AND, shifts, and indexing for row shifting\",\n      \"spread\": \"Reindexes and combines"
+          },
+          {
+            "text": " state bytes non-linearly across the 16-byte block.\"\n    },\n    {\n      \"type"
+          },
+          {
+            "text": "\": \"cascade\",\n      \"addr\": \"0x0010115a\",\n      \"what\":"
+          },
+          {
+            "text": " \"Iterative application of AES_AddRoundKey and AES_ShiftRows\",\n      \"spread\": \"Repeated"
+          },
+          {
+            "text": " rounds cause single input bits to avalanche across the entire 128-bit state block.\"\n    }\n  ],"
+          },
+          {
+            "text": "\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n"
+          },
+          {
+            "text": "  \"summary\": \"Multi-round arithmetic mixing and state permutations achieve strong bit-dependency spread and high avalanche potential.\"\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TseuE/Lx4tzCh5mUnkznmuLplLr/70xkK05K80sgwRp4h/S4b/AhW0V84hVsCr7Tl0ndtrDZxctKJa+DDRZexQgHbzzc+FKtZ6eMJMwki0BNAhzPe3n648LI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 344,
+    "totalTokenCount": 15828,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "DcPiaqHsMdXu694P-ffqqAc"
+}

@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "869feeca89229cf224ca4643e370805213a956ba92ba12787df8f76738bf1df4",
+  "prompt_chars": 51065,
+  "answer": "{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012cd\",\n      \"what\": \"MixColumns GF(2^8) modular doubling and XOR across four column bytes\",\n      \"spread\": \"Single bit change in a byte spreads to all four column output bytes\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101c59\",\n      \"what\": \"ShiftRows cyclical byte transposition across the 4x4 block state\",\n      \"spread\": \"Transfers bytes across distinct columns to enable inter-column diffusion across rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101868\",\n      \"what\": \"Sequential 8-bit multiplications and additions accumulating across state registers\",\n      \"spread\": \"Carries and product bits propagate sequentially through multiple dependent destination bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round AES operations and alternate arithmetic cascades ensure complete avalanche diffusion across the entire 128-bit block.\"\n}",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Multi-round AES operations and alternate arithmetic cascades ensure complete avalanche diffusion across the entire 128-bit block."
+  },
+  "usage": {
+    "promptTokenCount": 29313,
+    "candidatesTokenCount": 331,
+    "totalTokenCount": 31170,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29313
+      }
+    ],
+    "thoughtsTokenCount": 1526,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 247.0,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T04:26:54+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6b2370f2d565dd74464c4be8cd3023247e6fa8f1cecd9fce958da57d6e2f5fbb",
+  "prompt_chars": 33670,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"what\": \"Vector multiplication, addition, and conditional shifts\",\n      \"spread\": \"Single input bit influences multiple byte lanes across the state matrix.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S-box lookups combined with XOR operations\",\n      \"spread\": \"Non-linear byte substitution and mixing spread bit changes across key schedule.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_GetRoundKey.exit loop\",\n      \"what\": \"Multi-round iterative state additions and polynomial mixing\",\n      \"spread\": \"Cascading rounds achieve full avalanche effect over 10 iterations.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibits strong structural diffusion via multi-stage S-box substitution, linear mixing, and iterative cascading rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES cipher implementation exhibits strong structural diffusion via multi-stage S-box substitution, linear mixing, and iterative cascading rounds."
+  },
+  "usage": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 309,
+    "totalTokenCount": 17044,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 40.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:06:37+00:00"
+}

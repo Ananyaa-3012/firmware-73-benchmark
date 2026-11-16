@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 / Rij"
+          },
+          {
+            "text": "ndael-like block cipher encryption and decryption routines involving SubBytes (256-byte substitution table @10), Shift"
+          },
+          {
+            "text": "Rows, MixColumns (xtime multiplication), and AddRoundKey (XOR with expanded key schedule @11).\",\n"
+          },
+          {
+            "text": "  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \""
+          },
+          {
+            "text": "observed_patterns\": [\n    {\n      \"location\": \"@10\",\n      \"pattern\": \"data_dependent_lookup\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 1,\n      \"justification\": \"Substitution table lookups implementing AES S-box functionality provide high non-linearity.\"\n"
+          },
+          {
+            "text": "    },\n    {\n      \"location\": \"function @15 / loop @11\",\n      \"pattern\": \""
+          },
+          {
+            "text": "iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true"
+          },
+          {
+            "text": ",\n      \"degree\": 10,\n      \"justification\": \"Multi-round iterative block cipher structure featuring SubBytes, Shift"
+          },
+          {
+            "text": "Rows, MixColumns, and round key mixing.\"\n    }\n  ],\n  \"justification\": {\n    "
+          },
+          {
+            "text": "\"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128"
+          },
+          {
+            "text": " cryptographic algorithm using explicit S-box substitution tables, MixColumns Galois field multiplication, and round-key mixing via pre-expanded"
+          },
+          {
+            "text": " key material stored in global buffers.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T9wQyzTxO/D9vtBQuY8XDBkOZ2zpCvj141so3bv/FP6Ugk8KgKItK/eFGCCWIoL/8T4GpC19GMQ4PxshecPhe5HF8JXhlY+bj9EI3cSpx10PVC3szzP7y6B0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33901,
+    "candidatesTokenCount": 349,
+    "totalTokenCount": 34250,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33901
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "cnffaqD4Dt-q694P36WQkA0"
+}

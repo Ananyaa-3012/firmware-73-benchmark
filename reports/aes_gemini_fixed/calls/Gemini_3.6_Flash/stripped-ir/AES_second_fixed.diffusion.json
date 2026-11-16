@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "ad88f9cac8876bc824ab66ef2262e784e13b3591a76b59809543a1486ebbd83b",
+  "prompt_chars": 69468,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.90,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"Multiplies and adds state bytes with key bytes across multiple vector positions.\",\n      \"spread\": \"Each byte accumulates contributions from multiple state bytes, spreading dependencies widely.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@16\",\n      \"what\": \"Extracts byte bits using shifts and masks to permute buffer positions.\",\n      \"spread\": \"Bit values determine table index offsets, diffusing position dependencies across bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@14\",\n      \"what\": \"Sequentially invokes mixing and permutation stages with intermediate vector additions.\",\n      \"spread\": \"Repeated rounds amplify bit influence, creating full block avalanche diffusion.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 9\n  },\n  \"summary\": \"Repeated multi-round arithmetic mixing, permutation, and vector arithmetic create strong bit-level cascade depth and wide output dependency.\"\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "Repeated multi-round arithmetic mixing, permutation, and vector arithmetic create strong bit-level cascade depth and wide output dependency."
+  },
+  "usage": {
+    "promptTokenCount": 37023,
+    "candidatesTokenCount": 309,
+    "totalTokenCount": 38745,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37023
+      }
+    ],
+    "thoughtsTokenCount": 1413,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 55.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:48:13+00:00"
+}

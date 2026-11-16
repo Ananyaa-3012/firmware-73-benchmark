@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "869feeca89229cf224ca4643e370805213a956ba92ba12787df8f76738bf1df4",
+  "prompt_chars": 51065,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001011b0\",\n      \"what\": \"AES SubBytes and ShiftRows equivalents via iterative XOR operations\",\n      \"spread\": \"Single input byte cascades through multiple state matrix columns via XOR accumulation\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101868\",\n      \"what\": \"Multiplication-based Galois field operations mixed with matrix state bytes\",\n      \"spread\": \"Multiplication instruction (MUL) expands single-bit inputs across entire 8-bit output bytes\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012d0\",\n      \"what\": \"Conditional arithmetic shifts and bitwise XORs (MixColumns)\",\n      \"spread\": \"Feedback loops combine multiple bytes into single output bits producing avalanche effect\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES-like block cipher implementation with robust S-box, ShiftRows, and MixColumns providing maximal avalanche spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES-like block cipher implementation with robust S-box, ShiftRows, and MixColumns providing maximal avalanche spread."
+  },
+  "usage": {
+    "promptTokenCount": 29313,
+    "candidatesTokenCount": 330,
+    "totalTokenCount": 29643,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29313
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:51:01+00:00"
+}

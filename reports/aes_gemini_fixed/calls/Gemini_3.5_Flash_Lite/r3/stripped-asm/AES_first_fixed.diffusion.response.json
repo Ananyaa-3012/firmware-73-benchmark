@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.85,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "arithmetic_mixing\",\n      \"addr\": \"0x00101385\",\n      \"what\":"
+          },
+          {
+            "text": " \"multiplication and addition across state bytes\",\n      \"spread\": \"one input bit multiplies state bytes, spreading influence"
+          },
+          {
+            "text": " via accumulated byte additions\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \""
+          },
+          {
+            "text": "addr\": \"0x00101760\",\n      \"what\": \"bitwise logical operations and table"
+          },
+          {
+            "text": " indexing via shifts/AND\",\n      \"spread\": \"shifts and bit masks route input bits to overlapping bit positions in"
+          },
+          {
+            "text": " output state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x"
+          },
+          {
+            "text": "0010115c\",\n      \"what\": \"iterative rounds of arithmetic mixing and permutation\","
+          },
+          {
+            "text": "\n      \"spread\": \"multi-round mixing ensures full avalanche effect across all state output bits\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Multi-stage arithmetic and permutation loops achieve strong avalanche effect, spreading single input bit changes across the entire state.\""
+          },
+          {
+            "text": "\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TMLthTBE0XVjkwWsoDNLV2K/p0ic0heF2a5LWA+at/+voPVbiGEKBqWC3Uq9V31SxnEZi1qYgYuzabaSagaF8PZ+K1OAp5pLufNnRHZUD7X3mF9l13VEFHkE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 322,
+    "totalTokenCount": 16322,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "gcLiatGoLZP4694PjbnG-AY"
+}

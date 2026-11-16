@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00",
+  "prompt_chars": 25974,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101249\",\n      \"what\": \"SIMD byte addition combining input state with scaled variants\",\n      \"spread\": \"Arithmetic carries propagate single-bit changes into higher-order bit positions\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012a5\",\n      \"what\": \"MixColumns linear combination summing modular-doubled and raw state bytes\",\n      \"spread\": \"A single byte difference diffuses across all four bytes in the column\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010153e\",\n      \"what\": \"Nine-round iterative loop reapplying column mixing and round additions\",\n      \"spread\": \"Localized column diffusions avalanche across the entire 128-bit block\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 9\n  },\n  \"summary\": \"Multi-round block cipher structure combines arithmetic addition, field doublings, and column-wide mixing to achieve full-block bit diffusion.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round block cipher structure combines arithmetic addition, field doublings, and column-wide mixing to achieve full-block bit diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 332,
+    "totalTokenCount": 17928,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "thoughtsTokenCount": 1995,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 205.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:47:08+00:00"
+}

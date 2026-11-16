@@ -1,0 +1,13 @@
+algo,mean,std,min,max,count,cls
+aes_one_round,0.9433,0.0208,0.92,0.96,3,block
+blowfish,0.85,0.0436,0.8,0.88,3,block
+chacha20,0.88,0.0361,0.85,0.92,3,stream
+crc32,0.2667,0.1604,0.1,0.42,3,other
+idea,0.74,0.0346,0.7,0.76,3,block
+matmult-int,0.2167,0.193,0.0,0.37,3,other
+picojpeg,0.41,0.2687,0.22,0.6,2,other
+present,0.8533,0.0379,0.81,0.88,3,block
+redpike2,0.68,,0.68,0.68,1,block
+sha1,0.8433,0.0306,0.81,0.87,3,hash
+speck96_96,0.79,0.0854,0.7,0.87,3,block
+zlib,0.4367,0.0981,0.38,0.55,3,other

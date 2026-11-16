@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb",
+  "prompt_chars": 36247,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Nested multiplications and additions combining state and key bytes\",\n      \"spread\": \"Multiplication propagates input bits across adjacent bytes in 16-byte block\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Shift, XOR, and index calculations based on byte values\",\n      \"spread\": \"Value-dependent indexing spreads input bits to disparate byte offsets\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Iterative sequence of 10 mixing rounds combining @8 and @9\",\n      \"spread\": \"Full avalanche effect across all 128 output bits after multiple stages\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round mixing network with value-dependent permutations and linear combinations achieving strong avalanche diffusion.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round mixing network with value-dependent permutations and linear combinations achieving strong avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 295,
+    "totalTokenCount": 18941,
+    "cachedContentTokenCount": 16355,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16355
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:41:14+00:00"
+}

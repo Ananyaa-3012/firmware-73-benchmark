@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "91e40a7b04d7e8ff1ff3a7b6e6193de93156e65ccaf7b676d89c07459a68b9fe",
+  "prompt_chars": 50597,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012f7\",\n      \"what\": \"Mixes state columns via conditional multiplications and xor cascades\",\n      \"spread\": \"One input bit propagates across multiple bytes per column transformation.\"\n    },\n    {\n      \"type\": \"non_linear_mixing\",\n      \"addr\": \"0x0010157a\",\n      \"what\": \"S-box substitution applied across all state bytes\",\n      \"spread\": \"Single-bit flips in input spread non-linearly to multiple output bits within the byte.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101c59\",\n      \"what\": \"ShiftRows permutation matrix shifting bytes across rows\",\n      \"spread\": \"Disperses localized bit changes into different columns for subsequent mixing rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting strong avalanche effect and maximum structural bit diffusion across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES cipher implementation exhibiting strong avalanche effect and maximum structural bit diffusion across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 28683,
+    "candidatesTokenCount": 322,
+    "totalTokenCount": 29005,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28683
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:47:09+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "257ea1bd4bc0bc9202ae9d22af91303705dfe77d3dde06ff91c7f046005473d1",
+  "prompt_chars": 57180,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"non_linear_substitution\",\n      \"addr\": \"0x00101370\",\n      \"what\": \"State bytes combined via S_box lookups and conditional shifts\",\n      \"spread\": \"Single input bit affects multiple S-box output bits via non-linear mapping\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101c50\",\n      \"what\": \"Key bytes and state bytes combined using MUL and ADD operations\",\n      \"spread\": \"Multiplication propagates bit changes across adjacent byte columns\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00102030\",\n      \"what\": \"State elements rearranged and masked via ShiftRows logic\",\n      \"spread\": \"Permutation diffuses localized byte modifications across entire state blocks\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Strong avalanche effect achieved through iterated S-box substitutions, multiplication mixing, and shift permutations across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong avalanche effect achieved through iterated S-box substitutions, multiplication mixing, and shift permutations across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 32636,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 32963,
+    "cachedContentTokenCount": 28643,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32636
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28643
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:53:02+00:00"
+}

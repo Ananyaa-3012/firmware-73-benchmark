@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"state = input_block; key = static_buffer; for round in 1..12: state = mix_transform(state, key); state = state + constant; state = broadcast(state[0..3])\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Function @8 performs repeated multi-operand multiplications and additions combining state bytes with key bytes across multiple chained statements.\"\n    },\n    {\n      \"location\": \"%5 / %7\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector additions and shuffle/broadcast operations interleave the rounds to propagate state across the 16-byte block.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an iterative block cipher structure using 12 rounds of heavy multiplication and addition mixing (function @8) combined with vector shuffles. Secret key material is loaded from static globals (@0, @1) and indirectly integrated into the non-linear state transformation rounds.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an iterative block cipher structure using 12 rounds of heavy multiplication and addition mixing (function @8) combined with vector shuffles. Secret key material is loaded from static globals (@0, @1) and indirectly integrated into the non-linear state transformation rounds.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 353,
+    "totalTokenCount": 16691,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 3,
+  "wall_s": 275.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:14:01+00:00"
+}

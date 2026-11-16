@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6a1e3b7de50938a51da83a83af9ef37360b69025d891fcb04d011a28bad384ef",
+  "prompt_chars": 39994,
+  "answer": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%175\",\n      \"what\": \"%103, %123, %143, %163 combined via shifts and XOR operations\",\n      \"spread\": \"Combines four column bytes to spread input bits across output state\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%282\",\n      \"what\": \"%281 state vector XORed with %280 round key vector\",\n      \"spread\": \"Mixes round key bits into full 128-bit state vector\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%AES_GetRoundKey.exit\",\n      \"what\": \"10-round loop feedback using %282 state updating loop variable %99\",\n      \"spread\": \"Iterative rounds amplify diffusion across all 128 state output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES implementation provides strong structural diffusion and complete bit avalanche across ten iterative transformation rounds.\"\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Full AES implementation provides strong structural diffusion and complete bit avalanche across ten iterative transformation rounds."
+  },
+  "usage": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 331,
+    "totalTokenCount": 22041,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "thoughtsTokenCount": 1439,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 70.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:42:05+00:00"
+}

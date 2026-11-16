@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "91469c822ed3ab8bbee99ddb1e766694d782edd768eba529e65fe7defdc1ce9e",
+  "prompt_chars": 71978,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"xored bytes across state matrix\",\n      \"spread\": \"single input bit propagates to entire state matrix via XOR and S-box lookup\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\",\n      \"what\": \"nested multiplications and additions\",\n      \"spread\": \"mixes state elements across 10 rounds producing full avalanche effect\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@17\",\n      \"what\": \"column and row shifts/shuffles\",\n      \"spread\": \"disperses input bits across different byte positions and rows\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full cryptographic-grade diffusion featuring multi-round AES-like MixColumns, SubBytes, and ShiftRows providing complete avalanche spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full cryptographic-grade diffusion featuring multi-round AES-like MixColumns, SubBytes, and ShiftRows providing complete avalanche spread."
+  },
+  "usage": {
+    "promptTokenCount": 37807,
+    "candidatesTokenCount": 286,
+    "totalTokenCount": 38093,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37807
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:40:08+00:00"
+}

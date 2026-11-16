@@ -1,0 +1,41 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+  "prompt_chars": 29400,
+  "answer": "```json\n{\n  \"f_x\": \"AES_128_Encrypt(State = '1234567891234567', Key = 'nguyenvanminh107')\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101440\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"AES-128 key expansion generating 11 round keys using S-Box substitution and round constants (Rcon).\"\n    },\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"SubBytes step indexing into the 256-byte AES S-Box table (DAT_00104040) for non-linear substitution.\"\n    },\n    {\n      \"addr\": \"0x001015a5\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns linear field multiplication over GF(2^8) via xtime conditional polynomial reduction (XOR 0x1B).\"\n    },\n    {\n      \"addr\": \"0x00101843\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Main round loop repeating SPN transformations across 10 rounds with AddRoundKey XORs.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements full AES-128 encryption. High structural confusion stems from non-linear S-Box substitutions (DAT_00104040) and repeated Galois Field mixing across 10 rounds. Key dependence is STRONG, as the raw 16-byte key ('nguyenvanminh107') is explicitly passed, expanded, and injected into every round.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements full AES-128 encryption. High structural confusion stems from non-linear S-Box substitutions (DAT_00104040) and repeated Galois Field mixing across 10 rounds. Key dependence is STRONG, as the raw 16-byte key ('nguyenvanminh107') is explicitly passed, expanded, and injected into every round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 17030,
+    "candidatesTokenCount": 584,
+    "totalTokenCount": 19451,
+    "cachedContentTokenCount": 14983,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17030
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14983
+      }
+    ],
+    "thoughtsTokenCount": 1837,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 48.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:17:07+00:00"
+}

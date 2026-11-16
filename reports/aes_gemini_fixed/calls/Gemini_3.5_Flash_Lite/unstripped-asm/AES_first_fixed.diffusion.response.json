@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x001013"
+          },
+          {
+            "text": "83\",\n      \"what\": \"mul and add chains across byte elements\",\n      \"spread\": \"Single input"
+          },
+          {
+            "text": " bit multiplies and accumulates into multiple adjacent state bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101760\",\n      \"what\": \"AES_Shift"
+          },
+          {
+            "text": "Rows index-dependent byte permutations\",\n      \"spread\": \"Permutes and scatters input bit dependencies across the entire "
+          },
+          {
+            "text": "16-byte state.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101164\",\n      \"what\": \"paddb"
+          },
+          {
+            "text": " constant vector addition\",\n      \"spread\": \"Introduces constant offsets to propagate changes across packed vector lanes.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Strong avalanche effect achieved via ten rounds of chained byte multiplications, additions, and complex index-based permutations.\"\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0ToNIN3kKJVZLtMPo9merlL6IXTgmtmqI9qKM2/RuDvES+23BBhoNxO5UJaSlg4kknTr68eUKq0BMmVUTvLmkcgSoutcF81b8tPi5ZEu12xUTXJYHUzYz+t90="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 317,
+    "totalTokenCount": 15801,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "msHiarScE_2I694PmKCY-Ac"
+}

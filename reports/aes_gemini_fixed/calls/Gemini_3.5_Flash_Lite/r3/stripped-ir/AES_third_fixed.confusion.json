@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "137f71424f5ce429905437bbdf0276b27ad348c63796e8ad9f2bf3e9f574d8f0",
+  "prompt_chars": 72298,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption/Decryption implementation containing SubBytes (using a 256-byte S-box table @10), ShiftRows (permutation functions), MixColumns (finite field multiplication over GF(2^8) via conditional shifts/XORs), and AddRoundKey (XOR mixing with expanded key schedule stored in @11).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@10\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Non-linear Substitution Box (SubBytes) implemented via array indexing into a 256-byte constant table.\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Multi-round iterative block cipher structure featuring state permutations, MixColumns arithmetic, and round key injection.\"\n    },\n    {\n      \"location\": \"@16\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AddRoundKey step applying bitwise XOR operations between the cipher state and pre-expanded key material.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements AES-128 with high algebraic complexity, utilizing S-box substitutions, MixColumns, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are pre-expanded and loaded from memory structures (@11) rather than injected as explicit parameters.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements AES-128 with high algebraic complexity, utilizing S-box substitutions, MixColumns, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are pre-expanded and loaded from memory structures (@11) rather than injected as explicit parameters.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37892,
+    "candidatesTokenCount": 462,
+    "totalTokenCount": 38354,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37892
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:43:11+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_third",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1260d0a6bb5876b2d0dab08eb6ad5e3b25e8f4ab13fa1b694867f04dec98e321",
+  "prompt_chars": 66074,
+  "answer": "```json\n{\n  \"f_x\": \"AES_128_Encrypt(State, Key) = AddRoundKey(SubBytes(ShiftRows(State)), K_10) \u2218 \u220f_{r=1}^{9} (AddRoundKey(MixColumns(SubBytes(ShiftRows(State))), K_r)) \u2218 AddRoundKey(State, K_0)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%30\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box table lookup substituting state bytes non-linearly using @S_box.\"\n    },\n    {\n      \"location\": \"bb 114 (AES_Process loop)\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"10-round iteration mixing state with generated round keys via SubBytes, ShiftRows, MixColumns, and AddRoundKey.\"\n    },\n    {\n      \"location\": \"%209\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"GF(2^8) reduction by irreducible polynomial 0x1B (27) during MixColumns calculation.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The program implements AES-128 encryption involving non-linear S-box substitutions, Galois field multiplications, and multi-round iterative state permutation. Explicit key material (@Original_Key) is processed via a key schedule and directly XORed into the state, providing STRONG key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The program implements AES-128 encryption involving non-linear S-box substitutions, Galois field multiplications, and multi-round iterative state permutation. Explicit key material (@Original_Key) is processed via a key schedule and directly XORed into the state, providing STRONG key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 34310,
+    "candidatesTokenCount": 476,
+    "totalTokenCount": 35728,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34310
+      }
+    ],
+    "thoughtsTokenCount": 942,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 22.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:49:59+00:00"
+}

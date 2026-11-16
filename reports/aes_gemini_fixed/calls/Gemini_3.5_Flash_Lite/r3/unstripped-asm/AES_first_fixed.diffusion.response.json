@@ -1,0 +1,77 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion"
+          },
+          {
+            "text": "_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"addr\": \"0x00101383\",\n      \"what\":"
+          },
+          {
+            "text": " \"multiplications and accumulated additions over state bytes\",\n      \"spread\": \"one input bit cascades through arithmetic operations to affect"
+          },
+          {
+            "text": " entire block\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0"
+          },
+          {
+            "text": "010115a\",\n      \"what\": \"repeated rounds of AddRoundKey and ShiftRows\",\n      \"spread"
+          },
+          {
+            "text": "\": \"10 mixing rounds ensure full avalanche across all state bits\"\n    },\n    {\n      \"type\": \"bit_permutation"
+          },
+          {
+            "text": "\",\n      \"addr\": \"0x00101760\",\n      \"what\": \""
+          },
+          {
+            "text": "nonlinear index-based byte shuffling in ShiftRows\",\n      \"spread\": \"disperses localized input dependencies across different block"
+          },
+          {
+            "text": " positions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \""
+          },
+          {
+            "text": "many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Strong multi-round arithmetic and permutation mixing yields complete bit-dependency spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TQAWzMJrQCPxri69WVu3a2+EU2QYLa/aOynDfN+YDIaHe2PYlyXcBPWVXQFfftfOMLvfssQP5S1Q18Qjgcg5JcJvS9VX1ilzVkVOwLNN1j+un2oh4qZ8fTLg="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 302,
+    "totalTokenCount": 15786,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "UsLiaqc2mbLr3g_9s6yACg"
+}

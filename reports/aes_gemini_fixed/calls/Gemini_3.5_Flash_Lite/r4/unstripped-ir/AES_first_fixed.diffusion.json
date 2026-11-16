@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "a33afda39b7bd41bd8e09bc72f40a75e8c1a5c2a0509a426619776a3281f9879",
+  "prompt_chars": 36916,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"State bytes and key bytes combined via multiplication and addition\",\n      \"spread\": \"Linear combinations propagate input bits to multiple output bytes\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@AES_ShiftRows\",\n      \"what\": \"State bytes shifted and repositioned using computed offsets\",\n      \"spread\": \"Rearranges bytes across the entire state matrix\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Repeated rounds mixing state and round keys sequentially\",\n      \"spread\": \"Multi-stage cascade achieves full avalanche across all state bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round transformation with heavy matrix mixing and shift operations achieving wide avalanche spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round transformation with heavy matrix mixing and shift operations achieving wide avalanche spread."
+  },
+  "usage": {
+    "promptTokenCount": 18870,
+    "candidatesTokenCount": 283,
+    "totalTokenCount": 19153,
+    "cachedContentTokenCount": 16356,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18870
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:43:35+00:00"
+}

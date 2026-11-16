@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c40bbda04a5bfda0e4b6d8b0039f43ba72b3f7d6570068d57733385f39b5a59a",
+  "prompt_chars": 70732,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%AES_Process_aes\",\n      \"what\": \"S-box lookups and extensive XOR chains\",\n      \"spread\": \"Single input byte propagates across multiple columns per round\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%AES_Process\",\n      \"what\": \"Multi-round arithmetic, shift rows, and add round key\",\n      \"spread\": \"Full avalanche effect across all 128 output bits\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%AES_AddRoundKey\",\n      \"what\": \"Multiplication and addition combining key and state bytes\",\n      \"spread\": \"Intense local and wide spreading of individual bit modifications\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation featuring multi-stage S-box substitution, shift rows, and linear mixing providing full avalanche diffusion.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES implementation featuring multi-stage S-box substitution, shift rows, and linear mixing providing full avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 295,
+    "totalTokenCount": 37750,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:43:50+00:00"
+}

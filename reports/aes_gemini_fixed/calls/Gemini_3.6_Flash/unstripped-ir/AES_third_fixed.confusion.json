@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c8a1f8ea27fe34ca8a3dc942e395bae55680f1224bb90508d8add6a1e7fc8deb",
+  "prompt_chars": 73410,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(State, Key): Executes AES-128 substitution-permutation network (SPN) encryption on a 16-byte state using key material expanded into @g_W_key via iterative SubBytes (@S_box), ShiftRows, MixColumns (GF(2^8) math), and AddRoundKey (XOR) operations over 10 rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%30\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear byte substitution performed via table lookup into S_box using state/key bytes as indices.\"\n    },\n    {\n      \"location\": \"%230\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Galois Field GF(2^8) multiplication by 2 with conditional polynomial reduction (0x1B) used in MixColumns.\"\n    },\n    {\n      \"location\": \"10\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Rijndael Key Schedule loop expanding 16-byte key into 176-byte round key array using Rcon constants and S-box lookups.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES-128 encryption algorithm. The confusion score (0.95) reflects heavy non-linearity from S-box lookups and GF(2^8) MixColumns arithmetic across 10 rounds. Key dependence is STRONG because explicit key input %1 is directly scheduled and XOR-mixed into the state.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES-128 encryption algorithm. The confusion score (0.95) reflects heavy non-linearity from S-box lookups and GF(2^8) MixColumns arithmetic across 10 rounds. Key dependence is STRONG because explicit key input %1 is directly scheduled and XOR-mixed into the state.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 38263,
+    "candidatesTokenCount": 498,
+    "totalTokenCount": 40009,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38263
+      }
+    ],
+    "thoughtsTokenCount": 1248,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 62.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:43:54+00:00"
+}

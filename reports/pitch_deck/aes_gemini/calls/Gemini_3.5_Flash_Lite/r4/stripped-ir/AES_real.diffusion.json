@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e725244ab9546af8ae9baef7edb80d835d7892325cd84e55c37732fad858a16f",
+  "prompt_chars": 39133,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"function @12, loop 4\",\n      \"what\": \"State bytes combined via XOR and S-box lookups\",\n      \"spread\": \"Single byte change affects entire 16-byte state across rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"function @12, loop 100\",\n      \"what\": \"Multi-round ShiftRows and MixColumns equivalents\",\n      \"spread\": \"Full avalanche effect spreading across multiple recursive stages\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full cryptographic-style AES-like diffusion with multi-round S-box substitution, linear mixing, and heavy bit avalanche.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full cryptographic-style AES-like diffusion with multi-round S-box substitution, linear mixing, and heavy bit avalanche."
+  },
+  "usage": {
+    "promptTokenCount": 19941,
+    "candidatesTokenCount": 246,
+    "totalTokenCount": 20187,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 19941
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 111.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:09:21+00:00"
+}

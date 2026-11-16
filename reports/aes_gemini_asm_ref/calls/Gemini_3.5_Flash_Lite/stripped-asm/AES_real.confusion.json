@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+  "prompt_chars": 29400,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption / Key Expansion routine: f(state, key) applies SubBytes (S-box lookup at DAT_00104040), ShiftRows, MixColumns (GF(2^8) arithmetic via conditional doubling/XOR), and AddRoundKey iteratively over 10 rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101440\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key expansion core mixing bytes using XOR combinations.\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SubBytes transformation using the AES S-box table located at DAT_00104040.\"\n    },\n    {\n      \"addr\": \"0x0010159b\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns GF(2^8) multiplication implementing conditional doubling and 0x1b reduction.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cipher structure featuring S-box non-linear substitutions, GF(2^8) mixing, and key expansion. Although key material is pre-expanded and passed via references, structural evidence mandates an INDIRECT key dependence classification with high confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cipher structure featuring S-box non-linear substitutions, GF(2^8) mixing, and key expansion. Although key material is pre-expanded and passed via references, structural evidence mandates an INDIRECT key dependence classification with high confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 17030,
+    "candidatesTokenCount": 466,
+    "totalTokenCount": 17496,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17030
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 10.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:13:54+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c10aa32836278af4902b0fec772f75e9573188f67f131a75361a24d88259fcdf",
+  "prompt_chars": 71052,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption: State vector undergoes 10 iterative rounds involving SubBytes (S-box non-linear substitution), ShiftRows, MixColumns (Galois field multiplication), and AddRoundKey (XOR with key schedule derived from @Original_Key).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process_aes\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Multi-round block cipher execution comprising 10 iterations of diffusion and confusion steps.\"\n    },\n    {\n      \"location\": \"%134 (S_box lookups)\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Indexed reads from global @S_box array performing non-linear byte substitutions.\"\n    },\n    {\n      \"location\": \"%181 (MixColumns)\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Galois field multiplications and conditional XOR reductions implementing diffusion.\"\n    },\n    {\n      \"location\": \"%328 (AddRoundKey)\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Explicit XOR mixing of expanded round-keys into the working cipher state.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 block cipher with visible key scheduling from @Original_Key, extensive S-box substitutions, and Galois field mixing. It exhibits maximal structural non-linearity, high algorithmic depth, and explicit non-linear key-state integration, justifying a strong key dependence and high confusion score.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 block cipher with visible key scheduling from @Original_Key, extensive S-box substitutions, and Galois field mixing. It exhibits maximal structural non-linearity, high algorithmic depth, and explicit non-linear key-state integration, justifying a strong key dependence and high confusion score.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37540,
+    "candidatesTokenCount": 524,
+    "totalTokenCount": 38064,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37540
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:38:53+00:00"
+}

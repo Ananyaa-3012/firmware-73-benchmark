@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "e81738ba5b6829d95950179159a8c9c95c2955a98353dd493a661859b0a04af1",
+  "prompt_chars": 39453,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption/key schedule core operating on 16-byte state blocks utilizing S-box substitutions (array @7), ShiftRows/MixColumns permutations, and round-key XOR mixing from a key expansion routine.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@12\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Function @12 implements standard AES rounds featuring SubBytes, ShiftRows, MixColumns, and AddRoundKey operations over 10 iterations.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Extensive use of 256-byte substitution table (@7) acting as a cryptographic S-box.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the standard AES-128 block cipher algorithm. It features high structural confusion due to iterative mixing, S-box lookups, and Galois field operations. Key dependence is classified as INDIRECT because the key material is pre-expanded and embedded via internal arrays rather than passed through direct explicit function arguments.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the standard AES-128 block cipher algorithm. It features high structural confusion due to iterative mixing, S-box lookups, and Galois field operations. Key dependence is classified as INDIRECT because the key material is pre-expanded and embedded via internal arrays rather than passed through direct explicit function arguments.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20026,
+    "candidatesTokenCount": 366,
+    "totalTokenCount": 20392,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20026
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 4,
+  "wall_s": 411.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:34:22+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb",
+  "prompt_chars": 36247,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiplications and additions combining state and key bytes\",\n      \"spread\": \"Each input byte influences multiple output bytes across rounds\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Bit-shifts, zext, and bitwise indexing (and/xor)\",\n      \"spread\": \"Bytes index into substituted locations spreading bits widely\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Iterative multi-round calls to @8 and @9\",\n      \"spread\": \"Complete avalanche across all 128 state bits through 10 rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round block cipher structure with strong avalanche potential, achieving widespread bit dependency via iterative mixing and permutations.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round block cipher structure with strong avalanche potential, achieving widespread bit dependency via iterative mixing and permutations."
+  },
+  "usage": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 297,
+    "totalTokenCount": 18943,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:39:36+00:00"
+}

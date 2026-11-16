@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x001012f2\",\n      \"what\": \"r8b"
+          },
+          {
+            "text": ", r12b, r15b, cl combined via xor\",\n      \"spread\": \"Single"
+          },
+          {
+            "text": " input bit affects multiple state bytes via MixColumns matrix multiplication.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\","
+          },
+          {
+            "text": "\n      \"addr\": \"0x0010186d\",\n      \"what\": \"rsi, r"
+          },
+          {
+            "text": "di bytes multiplied and added\",\n      \"spread\": \"Arithmetic multiplication cascades bit changes across output bytes.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010157"
+          },
+          {
+            "text": "a\",\n      \"what\": \"state bytes through S_box lookup\",\n      \"spread\": \"Non-linear substitution spreads input bit"
+          },
+          {
+            "text": " differences across entire state block.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many"
+          },
+          {
+            "text": "(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Full AES implementation with substitution, shift rows, and mix columns providing maximal structural avalanche diffusion"
+          },
+          {
+            "text": ".\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TCCoaKxFIjx8t9TgHLjHDCTDkuq+oD9YdDgs5l64yP8KN9STcc+Za4p+zhu7WN3G0UQfaT2L9g3YU98FHVAphg5yckeduaEjdW4MY0/eUtgyrNmYrRwgy6ew="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 28683,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 28997,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28683
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "K8PiaqulFcDu694PpJqGmAU"
+}

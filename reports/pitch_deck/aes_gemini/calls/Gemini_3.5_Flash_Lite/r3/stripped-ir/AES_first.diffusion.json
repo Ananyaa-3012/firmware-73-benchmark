@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "69a346a5ced9c93e65a6f49fe011c59dd7d40007f8bee9852b3725adedce0001",
+  "prompt_chars": 31602,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiplications and additions (%21, %25, %30, %35) chaining bytes\",\n      \"spread\": \"Multiplication propagates single bit changes to entire byte and carries into neighbors.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@7\",\n      \"what\": \"Vector shufflevector broadcasting values across 16-byte blocks\",\n      \"spread\": \"Broadcasts combined state bytes across entire vector width, ensuring wide avalanche.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7 / @8\",\n      \"what\": \"Iterative multi-round function calls combining state and constant array\",\n      \"spread\": \"Repeated application over multiple rounds spreads dependency to all output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Strong avalanche potential due to multi-round arithmetic mixing and vector broadcasting across bytes.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong avalanche potential due to multi-round arithmetic mixing and vector broadcasting across bytes."
+  },
+  "usage": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 311,
+    "totalTokenCount": 16564,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 39.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:36:40+00:00"
+}

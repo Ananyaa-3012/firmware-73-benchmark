@@ -1,0 +1,112 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing Code Structure**\n\nI'm currently focused on dissecting the LLVM IR code to pinpoint instances of \"STRUCTURAL CONFUSION\" and \"EVIDENCE OF KEY DEPENDENCE.\" My initial assessment suggests that the `main` function calls `@12(ptr @1, ptr @0)`. Global variables like `@0` holding the string \"nguyenvan\" are noted. I'm drilling deeper to understand the relationships and control flow. I'm focusing on these elements to see if any hidden dependencies exist.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Unveiling Key Expansion**\n\nI've made some significant discoveries regarding the key expansion within function `@12`. It's now clear that the function expands a 16-byte key (`@1`) into 44 words (176 bytes), using the AES S-box (`@7`) and Rcon array (`@9`). The round transformations involve Galois field multiplication, additions and XOR operations with the round keys. A detailed examination of the loop logic is key to decoding the encryption. It appears to be AES-128 or a closely related cipher, with possible custom modifications to the linear mixing.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Confirming Key Schedule**\n\nI can now confirm the key schedule is AES-128. The key expansion, implemented in the function, clearly shows the standard operations: RotWord, SubWord, Rcon, and XOR. It expands the 16-byte input key directly into the round keys. Each round in the encryption process then uses these expanded keys, adding a key from `@8` at each step. This establishes a strong key dependency as the key material directly impacts the round key derivation, so this is strong evidence of dependence.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Assessing Confusion and Dependence**\n\nI've quantified the structural confusion; the AES S-box lookups, round key additions, and field operations lead to a high score around 0.95. I've also confirmed the strong key dependence\u2014the key schedule is directly visible in function `@12` as the key block `%1` is expanded there in the loop and mixed into state at each round. My focus is now on constructing the JSON output, paying close attention to the requested fields and their specific requirements. I need to ensure `key_dependence_evidence` and `confusion_score` are accurate.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Evaluating Non-Linearity**\n\nI've determined the observed patterns exhibit clear non-linear behavior. Function `f(x, k)` implements AES-128 operations with key expansion and round transformations.  I've found specific instances of non-linear mappings. These are S-box lookups, XOR mixing during the key schedule, and Galois field arithmetic/conditional bit shifts. All of this confirms the observed non-linearity, and the evidence of key dependence is strong.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n  "
+          },
+          {
+            "text": "\"f_x\": \"f(x, k) = AES_128_Encrypt(State = x, Key = k"
+          },
+          {
+            "text": ") where key k is expanded into 11 round keys (RK_0..RK_10) via S"
+          },
+          {
+            "text": "-box @7 and Rcon @9, followed by 10 iterative rounds of non-linear state transformation and"
+          },
+          {
+            "text": " round-key addition.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence"
+          },
+          {
+            "text": "\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%24\","
+          },
+          {
+            "text": "\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non"
+          },
+          {
+            "text": "-linear byte substitution using 256-byte AES S-box lookup table @7 during key expansion.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"location\": \"%103\",\n      \"pattern\": \"modular_arithmetic\",\n"
+          },
+          {
+            "text": "      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\":"
+          },
+          {
+            "text": " 2,\n      \"justification\": \"SIMD vector multiply-add and GF(2^8)-style conditional"
+          },
+          {
+            "text": " arithmetic during round state mixing.\"\n    },\n    {\n      \"location\": \"%240\",\n      \"pattern"
+          },
+          {
+            "text": "\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear"
+          },
+          {
+            "text": "\": false,\n      \"degree\": 1,\n      \"justification\": \"Iterative addition of expanded round"
+          },
+          {
+            "text": " key (%238 from global buffer @8) into the cipher state.\"\n    }\n  ],\n  \""
+          },
+          {
+            "text": "justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f("
+          },
+          {
+            "text": "x) implements AES-128 encryption. Function @12 explicitly expands secret key %1 via S-box look"
+          },
+          {
+            "text": "ups into 11 round keys and iteratively mixes them into state %0 across 10 rounds. Visible key schedule logic"
+          },
+          {
+            "text": " and round-key additions confirm STRONG key dependence.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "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"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16539,
+    "candidatesTokenCount": 470,
+    "totalTokenCount": 18956,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16539
+      }
+    ],
+    "thoughtsTokenCount": 1947,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "yFzfasvfCPa5694P7OaNsQ0"
+}

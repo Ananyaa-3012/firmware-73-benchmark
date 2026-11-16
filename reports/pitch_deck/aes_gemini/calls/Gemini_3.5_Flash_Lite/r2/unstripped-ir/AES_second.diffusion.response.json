@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_"
+          },
+          {
+            "text": "level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_"
+          },
+          {
+            "text": "mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"Multiplies and"
+          },
+          {
+            "text": " adds state bytes across columns\",\n      \"spread\": \"Single input byte propagates across multiple output bytes via Galois field arithmetic\""
+          },
+          {
+            "text": "\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process_"
+          },
+          {
+            "text": "aes\",\n      \"what\": \"Iterative XOR, S-box substitution, and MixColumns\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Avalanche effect spreads individual input bit changes across the entire 128-bit state\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"AES_Process\",\n      "
+          },
+          {
+            "text": "\"what\": \"Vector addition, shuffle vectors, and round keys\",\n      \"spread\": \"Repeated non-"
+          },
+          {
+            "text": "linear mixing stages ensure full bit-dependency across all states\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_"
+          },
+          {
+            "text": "per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"AES implementation featuring strong structural diffusion through iterative S-box substitution,"
+          },
+          {
+            "text": " MixColumns matrix multiplication, and multi-stage key scheduling.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TtCLx7fwkZGdujb+kELnK0FaQmjzmQ+qEEShgeGMhoaDLiJctEWyuIMebH7owzp49GIrIlJ7b0arILGHIDhEhH6tLrMj+f4vWixlrCFjOdh98cGhjsJK4dSE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 35091,
+    "candidatesTokenCount": 313,
+    "totalTokenCount": 35404,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35091
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "elzfaoa9DqGR694PtN_yyA8"
+}

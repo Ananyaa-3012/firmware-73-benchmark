@@ -1,0 +1,5 @@
+algo,mean,std,min,max,count,cls
+nsichneu,0.2,,0.2,0.2,1,other
+pc4,0.92,,0.92,0.92,1,block
+redpike2,0.885,0.0495,0.85,0.92,2,block
+wikisort,0.15,,0.15,0.15,1,other

@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "non_linear_substitution\",\n      \"addr\": \"0x00101370\",\n      \""
+          },
+          {
+            "text": "what\": \"State bytes combined via S_box lookups and conditional shifts\",\n      \"spread\": \"Single input bit affects"
+          },
+          {
+            "text": " multiple S-box output bits via non-linear mapping\"\n    },\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"addr\": \"0x00101c50\",\n      \""
+          },
+          {
+            "text": "what\": \"Key bytes and state bytes combined using MUL and ADD operations\",\n      \"spread\": \"Multiplication propagates"
+          },
+          {
+            "text": " bit changes across adjacent byte columns\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \""
+          },
+          {
+            "text": "addr\": \"0x00102030\",\n      \"what\": \"State elements rearranged and"
+          },
+          {
+            "text": " masked via ShiftRows logic\",\n      \"spread\": \"Permutation diffuses localized byte modifications across entire state blocks\"\n    }\n"
+          },
+          {
+            "text": "  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Strong avalanche effect achieved through iterated S-box substitutions, multiplication mixing, and shift permutations across multiple rounds.\"\n}"
+          },
+          {
+            "text": "\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TzPlW8+vviDCvi+SfZ8uityAALfBGwADTOsPJvFIKutwedlJAdWRUqUXz9EHvfRuPFdObmmTUmRce9xb+YPqLqMqx7go3VZXuhIiOBLfNg0nVJiWmzCzas1o="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 32636,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 32963,
+    "cachedContentTokenCount": 28643,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32636
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28643
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "HMPiaqDdDaqk694Pq_SiiQs"
+}

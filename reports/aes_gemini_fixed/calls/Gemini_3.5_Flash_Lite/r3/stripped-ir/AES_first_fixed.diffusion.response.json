@@ -1,0 +1,74 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \""
+          },
+          {
+            "text": "Multiplications and additions combining state and key bytes\",\n      \"spread\": \"Each input byte influences multiple output bytes across rounds\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      "
+          },
+          {
+            "text": "\"what\": \"Shift, XOR, and indexed loads for state permutation\",\n      \"spread\": \"Spreads bit values via"
+          },
+          {
+            "text": " data-dependent table/array indexing\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"location\": \"@7\",\n      \"what\": \"Iterative sequence of mixing and permutation functions\",\n      \""
+          },
+          {
+            "text": "spread\": \"Multiple rounds ensure full avalanche across the 128-bit block\"\n    }\n  ],\n"
+          },
+          {
+            "text": "  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs"
+          },
+          {
+            "text": "_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  "
+          },
+          {
+            "text": "\"summary\": \"Multi-round substitution-permutation network achieving strong avalanche across all output bits.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TSlQPWNcTwJ+tacVSoA3oRWanAde2rUaN0Xub7kaMPGvA4vcZTgJ2lrW2i5Clb5eH+UnErTQ+awJfCwM5Bq6ODoWuc+gU6RhyTPWxLJG28SZVLYCFauHhw9A="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 285,
+    "totalTokenCount": 18931,
+    "cachedContentTokenCount": 16355,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16355
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "hrXhatKPOvHh694PkefXqQY"
+}

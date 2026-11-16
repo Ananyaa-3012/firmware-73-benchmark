@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c6a5629fec528f8f5ed56d6624545d9d7ccac62741931477c95c3d056c63cff2",
+  "prompt_chars": 64478,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"S-box table lookups and XOR combinations over data block\",\n      \"spread\": \"Single input byte propagates to multiple output bytes via wide mixing loops\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\",\n      \"what\": \"Multi-round arithmetic mixing, multiplications, and additions\",\n      \"spread\": \"Iterative round application ensures avalanche spread across all 16 bytes\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%116\",\n      \"what\": \"Shuffle vectors and byte remappings across 10 rounds\",\n      \"spread\": \"Ensures complete bit dependency propagation over multi-stage rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-stage iterative mixing routines provide wide bit-dependency spread and avalanche characteristics.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-stage iterative mixing routines provide wide bit-dependency spread and avalanche characteristics."
+  },
+  "usage": {
+    "promptTokenCount": 33816,
+    "candidatesTokenCount": 296,
+    "totalTokenCount": 34112,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 31.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:51:41+00:00"
+}

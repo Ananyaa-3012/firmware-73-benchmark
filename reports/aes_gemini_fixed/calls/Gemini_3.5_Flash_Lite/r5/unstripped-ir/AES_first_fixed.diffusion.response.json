@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      "
+          },
+          {
+            "text": "\"location\": \"@AES_AddRoundKey\",\n      \"what\": \"multiplications and accumulated additions (%20"
+          },
+          {
+            "text": ", %21, %25, %26)\",\n      \"spread\": \"Linear combinations heavily mix bytes across rows and columns.\""
+          },
+          {
+            "text": "\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@AES_"
+          },
+          {
+            "text": "ShiftRows\",\n      \"what\": \"zext, shl, and masked index calculations (%3-%136"
+          },
+          {
+            "text": ")\",\n      \"spread\": \"Rearranges bytes positionally to ensure inter-word spreading.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\":"
+          },
+          {
+            "text": " \"vector adds and repeated round function calls\",\n      \"spread\": \"Multi-stage iterative application achieves complete avalanche effect.\"\n    }"
+          },
+          {
+            "text": "\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\","
+          },
+          {
+            "text": "\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Strong multi-stage diffusion achieved via repeated linear round mixing and structural shifts.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0THyYpiWGKtWfMQqgaaKzdW3eP6bgefrPaO7YRiWyisXwpcveQPuuAzq3B6lF9X/f2M/a1PbnLYdRMPYyvxWoMXTWvH2un2TPSAigoybs0rT2+HAJG6Fuod34="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 18870,
+    "candidatesTokenCount": 299,
+    "totalTokenCount": 19169,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18870
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "E7bhapeHAdWC694P-rLc6QY"
+}

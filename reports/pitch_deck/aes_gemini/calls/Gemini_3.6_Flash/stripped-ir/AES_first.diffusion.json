@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "69a346a5ced9c93e65a6f49fe011c59dd7d40007f8bee9852b3725adedce0001",
+  "prompt_chars": 31602,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.92,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Byte loads from state and key combined via sequential add and mul instructions\",\n      \"spread\": \"Multiplication and chained addition propagate bit changes across adjacent byte positions\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%56\",\n      \"what\": \"shufflevector broadcasting first 4 bytes across all 16 byte elements\",\n      \"spread\": \"Distributes 4 modified bytes to entire 16-byte state vector\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"main\",\n      \"what\": \"Iterative round execution combining arithmetic mixing functions and state vector shuffle steps\",\n      \"spread\": \"Multi-round iterations ensure single-bit changes ripple transitively across all output bytes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round pipeline mixing state via chained arithmetic operations and shuffle broadcasts produces strong avalanche diffusion across output bits.\"\n}\n```",
+  "parsed": {
+    "score": 0.92,
+    "level": "STRONG",
+    "text": "Multi-round pipeline mixing state via chained arithmetic operations and shuffle broadcasts produces strong avalanche diffusion across output bits."
+  },
+  "usage": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 313,
+    "totalTokenCount": 18142,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "thoughtsTokenCount": 1576,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 26.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:55:33+00:00"
+}

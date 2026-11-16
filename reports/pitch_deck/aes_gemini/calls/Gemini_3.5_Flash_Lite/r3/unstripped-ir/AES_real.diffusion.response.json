@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"%175, %182, %190, %192"
+          },
+          {
+            "text": "\",\n      \"what\": \"Mixes S-box output vectors using GF(2^8) shift-row"
+          },
+          {
+            "text": " arithmetic.\",\n      \"spread\": \"Single input bit affects entire state array across multiple rows.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"AES_GetRoundKey.exit\",\n"
+          },
+          {
+            "text": "      \"what\": \"Iterative round transformations with sub-bytes, shift, mix-columns.\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Avalanche propagation reaches saturation through 10 full encryption rounds.\"\n    },\n    {\n      \"type"
+          },
+          {
+            "text": "\": \"linear_mixing\",\n      \"location\": \"%43, %44, %45, %47\",\n"
+          },
+          {
+            "text": "      \"what\": \"XOR operations combined with S-box table lookups in key schedule.\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Expands key bytes into fully dependent round key bit arrays.\"\n    }\n  ],\n  \"metrics\":"
+          },
+          {
+            "text": " {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input"
+          },
+          {
+            "text": "\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \""
+          },
+          {
+            "text": "AES implementation featuring strong cryptographic diffusion with widespread bit dependency across multiple rounds.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TJwPF6SuNae3pP66lt6JCXVZDvh7PGLgUhD/UVmAIPD5p7J0DoXjIm2xYn7Fw8BUounYANahtQD19BnTGmNzuqe9yOP805tMpsHmfG4Yiqr+BMxXctXb055c="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 20607,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "c2HfavqbNrCE4-EPu43pyAo"
+}

@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level"
+          },
+          {
+            "text": "\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \""
+          },
+          {
+            "text": "location\": \"@8\",\n      \"what\": \"mul and add operations combining state bytes and key bytes\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Linear mixing spreads individual byte changes across adjacent bytes\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"@7\",\n      \"what\": \"Iterative calls to @8 interspersed with vector shuffles\",\n      \"spread\": \""
+          },
+          {
+            "text": "Multi-stage cascading ensures full-state avalanche of bit dependencies\"\n    }\n  ],\n  \"metrics\":"
+          },
+          {
+            "text": " {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 11\n  },\n  \"summary\": \"Multi-stage arithmetic"
+          },
+          {
+            "text": " mixing and cascading operations achieve strong structural diffusion across the state array.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Ta20YxaYPa2fFG/hcqrhnzt81zNwMPwVk3MRd6J5vCOKaBLV3flygmlAdE9NO07/QUekaPISdkvNEchcuL8WPQlZASVUKhfoVURJ6xp0gwE0FNIwtzR7SQ9U="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 228,
+    "totalTokenCount": 16481,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "bnXfaoLUHfm_694Ps8jW-Q8"
+}

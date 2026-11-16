@@ -1,0 +1,18 @@
+Gemini_3.6_Flash run 1 -> models/gemini-3.6-flash
+  Gemini_3.6_Flash: using GEMINI_API_KEY_1
+  Gemini_3.6_Flash       unstripped-asm AES_real    confusion score=0.95
+  Gemini_3.6_Flash       unstripped-asm AES_real    diffusion score=1.0
+  Gemini_3.6_Flash       unstripped-asm AES_fourth  confusion score=0.95
+    attempt 1: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.6_Flash       unstripped-asm AES_fourth  diffusion score=1.0
+    attempt 1: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.6_Flash       stripped-asm   AES_real    confusion score=0.95
+  Gemini_3.6_Flash       stripped-asm   AES_real    diffusion score=1.0
+    attempt 1: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 3: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.6_Flash       stripped-asm   AES_fourth  confusion score=0.9
+    attempt 1: HTTP 503 mid-stream: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.6_Flash       stripped-asm   AES_fourth  diffusion score=1.0
+  Gemini_3.6_Flash: complete

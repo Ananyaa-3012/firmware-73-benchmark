@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_"
+          },
+          {
+            "text": "level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_"
+          },
+          {
+            "text": "mixing\",\n      \"location\": \"@15\",\n      \"what\": \"Nested multiplications and additions across block bytes"
+          },
+          {
+            "text": "\",\n      \"spread\": \"Linear combinations propagate single-bit changes to entire state block.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"@13\",\n      \"what\": \""
+          },
+          {
+            "text": "S-box table lookups combined with multi-byte XORs\",\n      \"spread\": \"Non-linear substitution and XOR"
+          },
+          {
+            "text": " mixing cascade across multiple rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 12\n  },\n  \"summary\": \"Full AES-like substitution, shift, and mix"
+          },
+          {
+            "text": "-columns implementation with extensive multi-round bit-dependency and avalanche spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TOwxUhhea5/BplEkNga1qM/mt5I4JSel0LBZxsb+zE9NSv7I5708AonPlTrYnNPhf+v7zV6yd3n/PQI1Q7bvuIM4ViqeAXZ3iSdAli3y++GYMgc1uec0TeOs="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 34629,
+    "candidatesTokenCount": 233,
+    "totalTokenCount": 34862,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34629
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "YXffaqTSJ6ai694PqNXhqAg"
+}

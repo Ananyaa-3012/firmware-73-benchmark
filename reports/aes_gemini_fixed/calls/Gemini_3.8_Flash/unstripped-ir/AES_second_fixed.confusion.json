@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c10aa32836278af4902b0fec772f75e9573188f67f131a75361a24d88259fcdf",
+  "prompt_chars": 71052,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(state, key): for round = 1..10 { state = AES_AddRoundKey(state, key); state = (state \u00b1 3) mod 256; state = AES_ShiftRows(state); } where AES_AddRoundKey mixes state and key using modular multiplication and addition mod 256, and AES_ShiftRows applies data-dependent byte permuting.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_AddRoundKey:%21\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplication mod 256 of key byte (%20 = key[0] + 1) with state byte (%18) introduces algebraic non-linearity over GF(2).\"\n    },\n    {\n      \"location\": \"AES_ShiftRows:%5\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Dynamic memory indexing computed from state value (%5 = (%3 << 2) & 12) permutes state based on data content.\"\n    },\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Ten sequential rounds of modular multiplication, addition, and dynamic byte shuffling iteratively propagate diffusion and non-linearity.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) implements an iterated cipher structure mixing explicit key material (@Original_Key) into state via mod 256 multiplications and additions across 10 rounds, exhibiting STRONG key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(x) implements an iterated cipher structure mixing explicit key material (@Original_Key) into state via mod 256 multiplications and additions across 10 rounds, exhibiting STRONG key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37540,
+    "candidatesTokenCount": 495,
+    "totalTokenCount": 39505,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37540
+      }
+    ],
+    "thoughtsTokenCount": 1470,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 204.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:38:08+00:00"
+}

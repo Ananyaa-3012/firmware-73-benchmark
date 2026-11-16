@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption routine implemented via explicit round transformations. Operates on a 16-byte state array using SubBytes (via 256-byte S-box table @7), ShiftRows, MixColumns (finite field multiplication over GF(2^8)), and AddRoundKey (mixing expanded key material stored/generated in @8). Function @13 acts as the AES key schedule expansion algorithm, while @14 orchestrates the multi-round encryption loop.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Implements the AES key schedule using S-box table lookups (@7) combined with rotation constants (@9) and XOR operations to generate round keys.\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs custom state transformations using multiplications and additions acting as a diffusion layer.\"\n    },\n    {\n      \"location\": \"@16\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Executes byte-level permutation and substitution using input-derived indices into static shuffle offsets.\"\n    },\n    {\n      \"location\": \"@14\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Chains multiple substitution, diffusion, and key-addition steps in a standard iterative round structure.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard block cipher constructs (specifically AES-like substitution-permutation networks and key expansion schedules). It exhibits extremely high structural confusion via S-box lookups, finite field arithmetic, and iterative round mixing. Key dependence is classified as INDIRECT because cryptographic round keys and expansion routines are fully realized within global state buffers without direct user-input key scheduling visible in `main`.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard block cipher constructs (specifically AES-like substitution-permutation networks and key expansion schedules). It exhibits extremely high structural confusion via S-box lookups, finite field arithmetic, and iterative round mixing. Key dependence is classified as INDIRECT because cryptographic round keys and expansion routines are fully realized within global state buffers without direct user-input key scheduling visible in `main`.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 585,
+    "totalTokenCount": 37693,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:46:11+00:00"
+}

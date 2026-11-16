@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "80bfa88cfcfc7ea38d83488215ea375cd8dd3c7410f27dd82e82cafec545edfe",
+  "prompt_chars": 40314,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption Core: Executes Key Schedule generation (@key_schedule, @AES_Process) incorporating SubBytes via @S_box, ShiftRows, MixColumns, and AddRoundKey across 10 iterative rounds on @data using @Original_Key.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Implements 10 rounds of cryptographic transformation (SubBytes, ShiftRows, MixColumns, AddRoundKey) combining data and explicit round keys derived from @Original_Key.\"\n    },\n    {\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Uses state bytes as indices into the nonlinear substitution table @S_box.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the AES-128 block cipher. It features high structural confusion with explicit non-linear S-box substitutions, MixColumns matrix operations, and iterative key mixing. Key dependence is STRONG as the explicit secret key (@Original_Key) is visibly transformed into round keys and non-linearly mixed into the cipher state.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the AES-128 block cipher. It features high structural confusion with explicit non-linear S-box substitutions, MixColumns matrix operations, and iterative key mixing. Key dependence is STRONG as the explicit secret key (@Original_Key) is visibly transformed into round keys and non-linearly mixed into the cipher state.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 20356,
+    "candidatesTokenCount": 384,
+    "totalTokenCount": 20740,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 108.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:28:57+00:00"
+}

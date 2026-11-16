@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "93ff68dbff68063f3252007fcfbaaae304dc9048cd7e3598ccc01528dc94e6de",
+  "prompt_chars": 32483,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Multiplies and accumulates state bytes with key bytes\",\n      \"spread\": \"Each input byte bit affects multiple output bytes via polynomial multiplications\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Iterates round key additions and vector shuffles over 10 rounds\",\n      \"spread\": \"Single input bit cascades across all 128 output bits through multi-stage mixing\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-stage round mixing causes complete bit-dependency spread and strong avalanche potential across the entire block.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-stage round mixing causes complete bit-dependency spread and strong avalanche potential across the entire block."
+  },
+  "usage": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 247,
+    "totalTokenCount": 16753,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 23.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:42:21+00:00"
+}

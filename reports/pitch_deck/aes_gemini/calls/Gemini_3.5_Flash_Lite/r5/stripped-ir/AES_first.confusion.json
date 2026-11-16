@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"state = input_block; key = static_buffer; for round in 0..12: state = mix_rounds(state, key); state = sub_and_shuffle(state)\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Repeated multiplication and accumulation of state bytes with key-derived bytes across multiple rounds in function @8.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Byte-wise addition constants and vector shuffle operations creating complex diffusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round block transformation involving dense byte multiplications, additions, and vector shuffles iteratively applied to a state matrix. Explicit static key buffers are directly mixed into the state non-linearly, showing strong structural confusion and clear key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round block transformation involving dense byte multiplications, additions, and vector shuffles iteratively applied to a state matrix. Explicit static key buffers are directly mixed into the state non-linearly, showing strong structural confusion and clear key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 326,
+    "totalTokenCount": 16664,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 29.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:44:40+00:00"
+}

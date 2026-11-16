@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_key": "gemini-3.5-flash-lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "run_num": 3,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES-128 encryption. It features heavy non-linearity via S-box substitutions and Galois Field mix-column operations, combined with an indirect key schedule derived from 'nguyenvanminh107', yielding high structural confusion.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-128 Cipher (SubBytes, ShiftRows, MixColumns, AddRoundKey) operating on 16-byte state blocks with expanded key generation.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101440\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"AES key schedule generation involving S-box substitution and byte rotation.\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes transformation using AES S-box table (DAT_00104040).\"\n    },\n    {\n      \"addr\": \"0x0010159b\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"MixColumns Galois Field multiplication (GF(2^8) reduction with polynomial 0x1b).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-128 encryption. It features heavy non-linearity via S-box substitutions and Galois Field mix-column operations, combined with an indirect key schedule derived from 'nguyenvanminh107', yielding high structural confusion.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "AES-like round transformations provide complete avalanche effect, ensuring strong bit-dependency spread across all input-output mappings.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101440\",\n      \"what\": \"AES SubBytes, ShiftRows, MixColumns rounds\",\n      \"spread\": \"Single input bit cascades through S-box and linear mixing to affect entire state block.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010159b\",\n      \"what\": \"GF(2^8) multiplication and XOR additions\",\n      \"spread\": \"Multiplies polynomial coefficients spreading local bit changes across matrix columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x0010160a\",\n      \"what\": \"Multiple XOR combinations of state bytes\",\n      \"spread\": \"Accumulates non-linear bit diffusion ensuring full avalanche effect across all output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES-like round transformations provide complete avalanche effect, ensuring strong bit-dependency spread across all input-output mappings.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"High non-linearity due to AES S-box lookups, conditional branches based on bitmasks, and complex SIMD bit shuffles. Key schedule and state expansion are handled indirectly via memory buffers, demonstrating strong structural cryptographic properties without exposing raw keys.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-like SubBytes/ShiftRows/MixColumns round transformation combined with custom non-linear mixing and bit-permutation structures operating on 16-byte state blocks.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Key schedule expansion / cipher round logic mixing state bytes via XOR and S-box lookups (DAT_00104040).\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Complex conditional operations (cmove) and byte rotations driven by bitmask extractions (pmovmskb).\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIMD bit-interleaving using unpack, blend (pandn/por), and shuffle instructions (pshufb equivalents).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"High non-linearity due to AES S-box lookups, conditional branches based on bitmasks, and complex SIMD bit shuffles. Key schedule and state expansion are handled indirectly via memory buffers, demonstrating strong structural cryptographic properties without exposing raw keys.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+      "diffusion_score": 0.9,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "AES-like cipher mixing via S-box lookups, shifts, vector additions, and permutations, achieving strong avalanche and bit-dependency spread.",
+      "diffusion_raw_output": "{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101204\",\n      \"what\": \"xor r15b, byte ptr [rbx + rsi]\",\n      \"spread\": \"Combines state and S-box lookup bytes via XOR, spreading bit changes across columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x0010124d\",\n      \"what\": \"paddb xmm2, xmm1\",\n      \"spread\": \"Vector additions accumulate state bytes, propagating input bit changes through carries.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101598\",\n      \"what\": \"pshufd xmm0, xmm0, 0x6c\",\n      \"spread\": \"Shuffles bytes across vector lanes, mixing regional bit dependencies globally.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES-like cipher mixing via S-box lookups, shifts, vector additions, and permutations, achieving strong avalanche and bit-dependency spread.\"\n}",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00",
+  "prompt_chars": 25974,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101190\",\n      \"what\": \"Byte xor cascading in loop (rcx, r11b, r15b, r8b, r9b)\",\n      \"spread\": \"Single input bit changes intermediate byte xor chains across multiple rows.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101245\",\n      \"what\": \"Vector add and conditional branches over xmm1/xmm2\",\n      \"spread\": \"Adds and shifts cause single input byte variations to saturate entire state block.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"Shuffle (pshuflw, pshufhw, pshufd) and unpack operations\",\n      \"spread\": \"Bit shuffling redistributes input bit changes across all vector lanes.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Heavy cryptographic mixing (AES-like rounds) combining S-box lookups, xor cascades, vector additions, and shuffles yields near-complete avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Heavy cryptographic mixing (AES-like rounds) combining S-box lookups, xor cascades, vector additions, and shuffles yields near-complete avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 366,
+    "totalTokenCount": 15967,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 6.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:14:26+00:00"
+}

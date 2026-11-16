@@ -1,0 +1,7 @@
+algo,mean,std,min,max,count,cls
+tea,0.0,,0.0,0.0,1,block
+twofish,0.95,0.0,0.95,0.95,2,block
+ud,0.05,0.0707,0.0,0.1,2,other
+xor_cipher,0.1,0.0,0.1,0.1,2,stream
+xtea,0.9,,0.9,0.9,1,block
+zlib,0.475,0.6718,0.0,0.95,2,other

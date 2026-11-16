@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Process(data, Original"
+          },
+          {
+            "text": "_Key) -> SubBytes, ShiftRows-equivalent SIMD shuffles, MixColumns-like arithmetic, and Add"
+          },
+          {
+            "text": "RoundKey using pre-expanded keys (g_W_key)\",\n  \"confusion_score\": 0.85"
+          },
+          {
+            "text": ",\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x0010115a\",\n      \"pattern\": \"iterative_mixing\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 2,\n      \"justification\": \"Key schedule expansion combining S-box lookups and Rcon.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x00101240\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear"
+          },
+          {
+            "text": "\": true,\n      \"degree\": 3,\n      \"justification\": \"Obfuscated round transformation loop utilizing conditional moves and"
+          },
+          {
+            "text": " table-less arithmetic substitutions.\"\n    },\n    {\n      \"addr\": \"0x00101562"
+          },
+          {
+            "text": "\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_"
+          },
+          {
+            "text": "linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIMD-based vector"
+          },
+          {
+            "text": " shuffling and mixing substituting standard AES ShiftRows/MixColumns.\"\n    }\n  ],\n  \"justification\": {\n    "
+          },
+          {
+            "text": "\"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a custom obfuscated AES variant"
+          },
+          {
+            "text": " containing S-box lookups, complex non-linear byte transformations, and SIMD shuffles. Key dependence is INDIRECT"
+          },
+          {
+            "text": " because keys are pre-expanded into the `g_W_key` schedule before round operations are applied.\"\n  "
+          },
+          {
+            "text": "}\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T3wpVYbycfLm18n1TbGuNoql027KQ7sYh0EgXU6OvT01+GKf+4Ns4rmiRgYPJTzZDnWSL8JWJFS9DeGh0VaurvXtyHu5bJ0S0BPq/pxkS9CbleOfugQtFtms="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 435,
+    "totalTokenCount": 15593,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Zh3javzOC5uB694PqIn34QI"
+}

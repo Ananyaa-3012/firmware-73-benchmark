@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "8b0b827a1069e83b684a3710f997f35e12685cd430a92e466f82fc13d1735fb2",
+  "prompt_chars": 37236,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(state, key) = Round_10 \u2218 ... \u2218 Round_1(state, key), where each round applies AES_AddRoundKey(state, key) [mod-256 linear/affine matrix-like mixing with key: state[i] = \u2211 (key[j] * state[k]) mod 256], constant offset addition (state[i] = (state[i] \u00b1 3) mod 256), and data-dependent permutation AES_ShiftRows(state) [state[i] = state[((state[i] << 2) & 12) + (i % 4)]].\",\n  \"confusion_score\": 0.88,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@AES_AddRoundKey: %21, %25\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Multiplication and addition modulo 256 between round key bytes and state bytes (%20 * %18, %24 * %23 + %21).\"\n    },\n    {\n      \"location\": \"@AES_ShiftRows: %5, %6\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"State byte value indexes directly into the state array: index = (state[i] << 2) & 12, creating non-linear data-dependent permutation.\"\n    },\n    {\n      \"location\": \"@AES_Process: %4, %8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"10-round SPN-like iterative cascade alternating key mixing, constant addition, and non-linear data-dependent row shifting.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function executes an iterated 10-round cipher structure. Explicit secret key material (@Original_Key) is mixed via mod-256 arithmetic in @AES_AddRoundKey, combined with data-dependent indexing in @AES_ShiftRows, demonstrating STRONG key dependence and high non-linear structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.88,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function executes an iterated 10-round cipher structure. Explicit secret key material (@Original_Key) is mixed via mod-256 arithmetic in @AES_AddRoundKey, combined with data-dependent indexing in @AES_ShiftRows, demonstrating STRONG key dependence and high non-linear structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18955,
+    "candidatesTokenCount": 597,
+    "totalTokenCount": 20748,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18955
+      }
+    ],
+    "thoughtsTokenCount": 1196,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 3,
+  "wall_s": 240.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:24:52+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 cipher execution: KeyExpansion(K, RKeys); State = P ^ RKeys[0]; for r = 1 to 9: State = MixColumns(ShiftRows(SubBytes(State, SBox))) ^ RKeys[r]; State = ShiftRows(SubBytes(State, SBox)) ^ RKeys[10]\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@13 block %8\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear byte substitution performed via table lookup @7 (AES S-box) indexed by intermediate state bytes.\"\n    },\n    {\n      \"location\": \"@13 block %116\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"10-round substitution-permutation network combining SubBytes, ShiftRows, GF(2^8) polynomial multiplication (MixColumns), and key XOR.\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Polynomial byte multiplication and accumulation combining key-derived components and state variables.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES-128 block cipher with visible key expansion (@13/@18) and S-box table lookups (@7). Explicit key material (@0) is non-linearly combined with state bytes across multiple rounds, establishing strong key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES-128 block cipher with visible key expansion (@13/@18) and S-box table lookups (@7). Explicit key material (@0) is non-linearly combined with state bytes across multiple rounds, establishing strong key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 476,
+    "totalTokenCount": 39108,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "thoughtsTokenCount": 1524,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 35.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:47:04+00:00"
+}

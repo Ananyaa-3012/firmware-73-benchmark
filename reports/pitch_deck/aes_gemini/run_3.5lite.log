@@ -1,0 +1,173 @@
+Gemini_3.5_Flash_Lite -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   confusion score=0.82
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  diffusion score=0.92
+  Gemini_3.5_Flash_Lite: complete
+exit=0
+Gemini_3.5_Flash_Lite run 2 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 3 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 3: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 3: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+Gemini_3.5_Flash_Lite run 4 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 3: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 4: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion FAILED: no answer after retries
+  Gemini_3.5_Flash_Lite: request failed on GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite: all keys spent; re-run tomorrow to continue from where it stopped.
+Gemini_3.5_Flash_Lite run 5 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_first   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_second  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_third   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  unstripped-ir  AES_fourth  diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_real    diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   confusion score=0.85
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_first   diffusion score=0.9
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 2: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    attempt 3: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  confusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_second  diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion score=0.95
+    attempt 1: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  diffusion score=0.92
+  Gemini_3.5_Flash_Lite: complete
+exit=0
+Gemini_3.5_Flash_Lite run 4 -> models/gemini-3.5-flash-lite
+  Gemini_3.5_Flash_Lite: using GEMINI_API_KEY_1
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_third   diffusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  confusion score=0.95
+  Gemini_3.5_Flash_Lite  stripped-ir    AES_fourth  diffusion score=0.95
+  Gemini_3.5_Flash_Lite: complete
+exit=0

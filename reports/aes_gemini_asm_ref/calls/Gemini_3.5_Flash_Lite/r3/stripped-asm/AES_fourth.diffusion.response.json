@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.9,\n  \"diffusion_level"
+          },
+          {
+            "text": "\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr"
+          },
+          {
+            "text": "\": \"0x00101204\",\n      \"what\": \"xor r15b, byte"
+          },
+          {
+            "text": " ptr [rbx + rsi]\",\n      \"spread\": \"Combines state and S-box lookup bytes via XOR,"
+          },
+          {
+            "text": " spreading bit changes across columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \""
+          },
+          {
+            "text": "0x0010124d\",\n      \"what\": \"paddb xmm2, xmm1\","
+          },
+          {
+            "text": "\n      \"spread\": \"Vector additions accumulate state bytes, propagating input bit changes through carries.\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101"
+          },
+          {
+            "text": "598\",\n      \"what\": \"pshufd xmm0, xmm0, 0"
+          },
+          {
+            "text": "x6c\",\n      \"spread\": \"Shuffles bytes across vector lanes, mixing regional bit dependencies globally.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    "
+          },
+          {
+            "text": "\"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },"
+          },
+          {
+            "text": "\n  \"summary\": \"AES-like cipher mixing via S-box lookups, shifts, vector additions, and permutations"
+          },
+          {
+            "text": ", achieving strong avalanche and bit-dependency spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TGv4Nijv5aKjNgOS8MGRzEDG6+3Xi8j6+UtjpHDFMHTpbEV0jIGPBxNJVqwqY8/gSlnwuEicjoV6lYFxiKsV2PmU354gCnl/hDX3iIiesGAtobUpxKYAWwRk="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 342,
+    "totalTokenCount": 15943,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "SB3javr5At-F694PuKOdeQ"
+}

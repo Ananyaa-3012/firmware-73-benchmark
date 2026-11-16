@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes"
+          },
+          {
+            "text": " combined via multiplication and addition\",\n      \"spread\": \"Linear transformation spreads single input bytes across multiple output columns\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process_aes\",\n      \""
+          },
+          {
+            "text": "what\": \"S-box substitutions combined with state and round keys via XOR\",\n      \"spread\": \"Non-linear S"
+          },
+          {
+            "text": "-box and iterative XOR rounds achieve full avalanche effect\"\n    }\n  ],\n  \"metrics\": {\n    \""
+          },
+          {
+            "text": "inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Implementation of AES cipher"
+          },
+          {
+            "text": " featuring heavy multi-round S-box substitution, linear mixing, and cascading XOR operations resulting in strong avalanche.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tu4nWcTHDG0cVHuJNIad+O+GZk0LU8juMFiplHqZ7uW2sibH66enh8QMy37ipQsa0/iVEsi2Hd6TzoFbezhzjtMNVrBdFUJFzXEMh1+pkqYUBr2JpE3lkN74="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 35091,
+    "candidatesTokenCount": 246,
+    "totalTokenCount": 35337,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35091
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "HlnfatP5Ct_A694Pwa3kgQg"
+}

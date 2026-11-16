@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "f73fd066a508b68ef5eaed646d6f8c1d9e062e62943d57d848a02b150692f848",
+  "prompt_chars": 64822,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"Load, add, and multiplication mixing across state bytes\",\n      \"spread\": \"Linear combinations cascade changes through dependent bytes\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@13\",\n      \"what\": \"XOR operations combining state arrays and s-box lookups\",\n      \"spread\": \"Table substitutions and wide XORs propagate bit changes globally\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@13\",\n      \"what\": \"Multi-round substitution-permutation network\",\n      \"spread\": \"10+ rounds ensure full avalanche across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-stage substitution-permutation network with extensive XOR mixing and table lookups achieving strong avalanche effect.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-stage substitution-permutation network with extensive XOR mixing and table lookups achieving strong avalanche effect."
+  },
+  "usage": {
+    "promptTokenCount": 34629,
+    "candidatesTokenCount": 292,
+    "totalTokenCount": 34921,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34629
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 23.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:15:26+00:00"
+}

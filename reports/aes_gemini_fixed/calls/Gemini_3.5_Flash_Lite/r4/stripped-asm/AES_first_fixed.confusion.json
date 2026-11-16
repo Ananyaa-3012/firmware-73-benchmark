@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c44b220f05ee507502076c7609021b6e7e87ce6deab9bd4ef9c90ab77884ab93",
+  "prompt_chars": 28648,
+  "answer": "```json\n{\n  \"f_x\": \"For round i from 1 to 11: apply mixing function FUN_00101380 using key bytes (from rsi), add round constant (DAT_00102010 or DAT_00102020 via paddb), and apply non-linear substitution/permutation FUN_00101760.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies data bytes by key bytes combined with previous round values, introducing multiplicative non-linearity.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs bitwise and shift operations combined with index calculations derived from the data bytes themselves (S-box-like substitution).\"\n    },\n    {\n      \"addr\": \"0x00101154\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector addition (paddb) using constant round keys from .rodata (.DAT_00102010 / DAT_00102020).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function executes 11 rounds of custom mixing and substitution mixing data with key bytes via multiplication and index-based lookups. The explicit use of key material via `rsi` combined with iterative non-linear transformations provides strong key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function executes 11 rounds of custom mixing and substitution mixing data with key bytes via multiplication and index-based lookups. The explicit use of key material via `rsi` combined with iterative non-linear transformations provides strong key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 503,
+    "totalTokenCount": 16555,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:51:58+00:00"
+}

@@ -1,0 +1,5 @@
+algo,mean,std,min,max,count,cls
+a51,0.85,,0.85,0.85,1,stream
+cubic,0.4,,0.4,0.4,1,other
+sm4,0.98,,0.98,0.98,1,block
+tea,0.0,,0.0,0.0,1,block

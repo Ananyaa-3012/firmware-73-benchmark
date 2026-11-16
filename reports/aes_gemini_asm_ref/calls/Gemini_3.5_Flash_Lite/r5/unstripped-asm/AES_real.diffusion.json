@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "2486fa7f1e1e09f54b184e07e0e99bcda05f6df7d8a6574bf524f93ab93baeef",
+  "prompt_chars": 28710,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x001014e0\",\n      \"what\": \"xmm0 and S_box substitute states\",\n      \"spread\": \"SubBytes introduces non-linear S-box transformations providing strict avalanche effect across all bytes.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x0010159b\",\n      \"what\": \"MixColumns matrix operations on state bytes\",\n      \"spread\": \"Linear combination via Galois field multiplication spreads single-byte changes across entire columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101440\",\n      \"what\": \"Key schedule XOR and S-box expansion\",\n      \"spread\": \"Key expansion propagates initial key bit changes into all round keys used in cipher rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Standard AES implementation exhibiting full structural diffusion across 10 rounds of non-linear substitution and linear mixing.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Standard AES implementation exhibiting full structural diffusion across 10 rounds of non-linear substitution and linear mixing."
+  },
+  "usage": {
+    "promptTokenCount": 16476,
+    "candidatesTokenCount": 326,
+    "totalTokenCount": 16802,
+    "cachedContentTokenCount": 14308,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16476
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14308
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:19:28+00:00"
+}

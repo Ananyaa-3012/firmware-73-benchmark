@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "c6a5629fec528f8f5ed56d6624545d9d7ccac62741931477c95c3d056c63cff2",
+  "prompt_chars": 64478,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"S-box lookups combined with XOR operations\",\n      \"spread\": \"Single input byte propagates into multiple state bytes across iterations\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@16\",\n      \"what\": \"Multiplication and addition chains on state arrays\",\n      \"spread\": \"Cascading arithmetic spreads changes across entire 16-byte state block\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%116\",\n      \"what\": \"Multi-round iterative transformation loop\",\n      \"spread\": \"Avalanche effect spans 10 full mixing rounds and table lookups\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Strong multi-round substitution-permutation network exhibiting full avalanche and wide bit dependency spread.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong multi-round substitution-permutation network exhibiting full avalanche and wide bit dependency spread."
+  },
+  "usage": {
+    "promptTokenCount": 33816,
+    "candidatesTokenCount": 290,
+    "totalTokenCount": 34106,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 3,
+  "wall_s": 209.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:51:32+00:00"
+}

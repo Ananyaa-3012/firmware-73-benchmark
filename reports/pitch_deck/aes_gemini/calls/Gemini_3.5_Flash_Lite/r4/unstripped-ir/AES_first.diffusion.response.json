@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      "
+          },
+          {
+            "text": "\"what\": \"Multiplies and adds key bytes with state bytes\",\n      \"spread\": \"Single input byte"
+          },
+          {
+            "text": " influences entire 16-byte state block\"\n    },\n    {\n      \"type\": \"cascade\",\n"
+          },
+          {
+            "text": "      \"location\": \"@AES_Process\",\n      \"what\": \"Iterates AES_AddRoundKey across multiple rounds\",\n      \""
+          },
+          {
+            "text": "spread\": \"Cascades bit-level dependencies through numerous sequential stages\"\n    },\n    {\n      \"type\": \"bit_permutation"
+          },
+          {
+            "text": "\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Vector shufflevector duplicating vector elements\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Broadcasts values to widen bit dependency across vector lanes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 11\n  },\n  \"summary\": \"Strong avalanche effect achieved via heavy multi-stage arithmetic mixing and round"
+          },
+          {
+            "text": "-key cascading.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TvZ+INF9Ayt2X4NZEfOQoATW7nuqw2PrRxVWwR+LdoSU0FfhAyRu/0uShde7xXb6QYM1+3bcOpWbgeotdAYW856H0rPtCFaduDsavI4LvIz2Is4L2lTR1fqc="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 291,
+    "totalTokenCount": 16797,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "m2rfap7YC7TYjNAP4-Gh-Q8"
+}

@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "cascade\",\n      \"addr\": \"0x001011b0\",\n      \"what\": \"AES"
+          },
+          {
+            "text": " SubBytes, ShiftRows, MixColumns rounds\",\n      \"spread\": \"Each input bit influences all output state bits"
+          },
+          {
+            "text": " across rounds\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101868\",\n      \"what\": \"Multiplications and additions in state transformation\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Multiplication products combine byte bits into accumulator registers\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101c50\",\n      \"what\": \"Row shifting"
+          },
+          {
+            "text": " and bitwise matrix index masking\",\n      \"spread\": \"Non-linear indexing spreads bit positions across state bytes\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Full AES-like cipher implementation providing exceptional avalanche effect and high structural diffusion.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TwjtCst90Opef52i2JEx/P1MQi4hPSmtp19jS8GYKwPUxqENoRDP8IsluBrVKTlhgEf73kFQT98XyFgdH6Taj4mIfJQQ/InQDj8MNueCIZd/iRqZbZKOOsF4="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 29313,
+    "candidatesTokenCount": 304,
+    "totalTokenCount": 29617,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29313
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "6cHiatunA5Cj694P-r3UmQU"
+}

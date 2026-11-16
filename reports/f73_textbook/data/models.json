@@ -1,0 +1,3819 @@
+[
+ {
+  "key": "claude-haiku-4.5",
+  "label": "Claude_Haiku_4.5",
+  "family": "Claude",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "anthropic/claude-haiku-4.5",
+   "tier": "Lite",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-01 14:36:53",
+  "last_call": "2026-10-24 10:38:37",
+  "answers": 1292,
+  "done": 1246,
+  "errors": {
+   "other": 33,
+   "context_overflow": 4
+  },
+  "status": {
+   "done": 1246,
+   "error": 37,
+   "pending": 9
+  },
+  "cost_usd": 63.507,
+  "cost_sources": {
+   "reported": 1247,
+   "estimated": 37,
+   "none": 8
+  },
+  "in_tokens": 28163211,
+  "out_tokens": 7389013,
+  "providers": {
+   "Amazon Bedrock": 1247,
+   "": 7
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 70
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 67
+   },
+   "combined-unstripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 3,
+    "programs": 11
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 3,
+    "programs": 11
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 70
+   },
+   "unstripped-asm|genC": {
+    "runs": 3,
+    "programs": 11
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 70
+   },
+   "unstripped-ir|genC": {
+    "runs": 4,
+    "programs": 12
+   }
+  }
+ },
+ {
+  "key": "claude-haiku-4.5-cli",
+  "label": "Claude_Haiku_4.5_CLI",
+  "family": "Claude",
+  "api": [
+   "claude-cli"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-10-23 14:54:37",
+  "last_call": "2026-10-23 20:23:49",
+  "answers": 400,
+  "done": 400,
+  "errors": {},
+  "status": {
+   "done": 400
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 400
+  },
+  "in_tokens": 3818800,
+  "out_tokens": 2295157,
+  "providers": {
+   "anthropic (claude-cli subscription)": 400
+  },
+  "gens": [
+   "genC"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "stripped-ir|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "unstripped-asm|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 10
+   }
+  }
+ },
+ {
+  "key": "claude-haiku-5.5-cli",
+  "label": "Claude_Haiku_5.5_CLI",
+  "family": "Claude",
+  "api": [
+   "claude-cli"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-10-23 14:51:07",
+  "last_call": "2026-10-23 18:01:17",
+  "answers": 400,
+  "done": 400,
+  "errors": {},
+  "status": {
+   "done": 400
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 400
+  },
+  "in_tokens": 4293550,
+  "out_tokens": 2847097,
+  "providers": {
+   "anthropic (claude-cli subscription)": 400
+  },
+  "gens": [
+   "genC"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "stripped-ir|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "unstripped-asm|genC": {
+    "runs": 5,
+    "programs": 10
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 10
+   }
+  }
+ },
+ {
+  "key": "claude-opus-4.8",
+  "label": "Claude_Opus_4.8",
+  "family": "Claude",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:23",
+  "last_call": "2026-07-30 05:58:12",
+  "answers": 82,
+  "done": 81,
+  "errors": {},
+  "status": {
+   "done": 81,
+   "pending": 1
+  },
+  "cost_usd": 1.929,
+  "cost_sources": {
+   "unknown": 69,
+   "reported": 12,
+   "none": 1
+  },
+  "in_tokens": 323604,
+  "out_tokens": 12441,
+  "providers": {
+   "Google": 2,
+   "Anthropic": 1
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 35
+   }
+  }
+ },
+ {
+  "key": "claude-opus-4.8-fast",
+  "label": "Claude_Opus_4.8_Fast",
+  "family": "Claude",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": NaN,
+  "last_call": NaN,
+  "answers": 138,
+  "done": 137,
+  "errors": {},
+  "status": {
+   "done": 137,
+   "pending": 1
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 137,
+   "none": 1
+  },
+  "in_tokens": 0,
+  "out_tokens": 0,
+  "providers": {},
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 69
+   }
+  }
+ },
+ {
+  "key": "claude-opus-5",
+  "label": "Claude_Opus_5",
+  "family": "Claude",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "anthropic/claude-opus-5",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-08 06:24:05",
+  "last_call": "2026-10-02 04:51:21",
+  "answers": 214,
+  "done": 87,
+  "errors": {
+   "timeout": 123
+  },
+  "status": {
+   "error": 123,
+   "done": 87,
+   "pending": 4
+  },
+  "cost_usd": 20.414,
+  "cost_sources": {
+   "estimated": 123,
+   "reported": 89,
+   "estimated_batch": 1,
+   "none": 1
+  },
+  "in_tokens": 3467282,
+  "out_tokens": 123714,
+  "providers": {
+   "Claude Platform on AWS": 10,
+   "": 8,
+   "Anthropic": 1
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 4
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 4
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 7
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 34
+   }
+  }
+ },
+ {
+  "key": "claude-opus-5-no-reasoning",
+  "label": "Claude_Opus_5_NoReasoning",
+  "family": "Claude",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {
+   "model_id": "anthropic/claude-opus-5",
+   "tier": "Pro",
+   "reasoning": false,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-10 10:48:49",
+  "last_call": "2026-10-02 04:51:18",
+  "answers": 58,
+  "done": 21,
+  "errors": {
+   "timeout": 35
+  },
+  "status": {
+   "error": 35,
+   "done": 21,
+   "pending": 2
+  },
+  "cost_usd": 2.783,
+  "cost_sources": {
+   "estimated": 35,
+   "reported": 21,
+   "estimated_batch": 1,
+   "none": 1
+  },
+  "in_tokens": 430669,
+  "out_tokens": 25811,
+  "providers": {
+   "Claude Platform on AWS": 8,
+   "": 6,
+   "Anthropic": 1
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 4
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 4
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 3
+   }
+  }
+ },
+ {
+  "key": "claude-opus-5.5-cli",
+  "label": "Claude_Opus_5.5_CLI",
+  "family": "Claude",
+  "api": [
+   "claude-cli"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-10-23 14:51:07",
+  "last_call": "2026-10-23 14:56:34",
+  "answers": 64,
+  "done": 32,
+  "errors": {},
+  "status": {
+   "done": 32,
+   "pending": 32
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 32,
+   "none": 32
+  },
+  "in_tokens": 393083,
+  "out_tokens": 58038,
+  "providers": {
+   "anthropic (claude-cli subscription)": 32
+  },
+  "gens": [
+   "genC"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 9
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 9
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 6
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 8
+   }
+  }
+ },
+ {
+  "key": "claude-sonnet-5",
+  "label": "Claude_Sonnet_5",
+  "family": "Claude",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "anthropic/claude-sonnet-5",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-03 12:39:38",
+  "last_call": "2026-10-02 04:51:53",
+  "answers": 896,
+  "done": 891,
+  "errors": {
+   "timeout": 3,
+   "other": 1
+  },
+  "status": {
+   "done": 891,
+   "error": 4,
+   "pending": 1
+  },
+  "cost_usd": 95.414,
+  "cost_sources": {
+   "reported": 891,
+   "estimated": 4,
+   "none": 1
+  },
+  "in_tokens": 41769772,
+  "out_tokens": 1200727,
+  "providers": {
+   "Claude Platform on AWS": 877,
+   "Amazon Bedrock": 13
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 72
+   },
+   "combined-unstripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 72
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "claude-sonnet-5.5-cli",
+  "label": "Claude_Sonnet_5.5_CLI",
+  "family": "Claude",
+  "api": [
+   "claude-cli"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-10-23 14:51:07",
+  "last_call": "2026-10-23 14:56:34",
+  "answers": 78,
+  "done": 41,
+  "errors": {},
+  "status": {
+   "done": 41,
+   "pending": 37
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 41,
+   "none": 37
+  },
+  "in_tokens": 444349,
+  "out_tokens": 65809,
+  "providers": {
+   "anthropic (claude-cli subscription)": 41
+  },
+  "gens": [
+   "genC"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 9
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 10
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 10
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 10
+   }
+  }
+ },
+ {
+  "key": "deepseek-v4-flash",
+  "label": "DeepSeek_V4_Flash",
+  "family": "DeepSeek",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "deepseek/deepseek-v4-flash",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-06-25 01:08:59",
+  "last_call": "2026-10-02 04:50:37",
+  "answers": 8922,
+  "done": 8436,
+  "errors": {
+   "uncategorised": 115
+  },
+  "status": {
+   "done": 8436,
+   "pending": 371,
+   "error": 115
+  },
+  "cost_usd": 42.158,
+  "cost_sources": {
+   "reported": 7855,
+   "estimated": 908,
+   "none": 159
+  },
+  "in_tokens": 312542185,
+  "out_tokens": 19190498,
+  "providers": {
+   "Alibaba": 952,
+   "Parasail": 935,
+   "Venice": 851,
+   "Novita": 797,
+   "GMICloud": 714,
+   "AtlasCloud": 642,
+   "DeepInfra": 484,
+   "Baidu": 453,
+   "Cloudflare": 396,
+   "SiliconFlow": 318
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 6,
+    "programs": 72
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 63
+   },
+   "stripped-asm|genA": {
+    "runs": 14,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 4,
+    "programs": 25
+   },
+   "stripped-ir|genA": {
+    "runs": 13,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 4,
+    "programs": 30
+   },
+   "unstripped-asm|genA": {
+    "runs": 13,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 2,
+    "programs": 14
+   },
+   "unstripped-ir|genA": {
+    "runs": 12,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 6,
+    "programs": 7
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "deepseek-v4-pro",
+  "label": "DeepSeek_V4_Pro",
+  "family": "DeepSeek",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "deepseek/deepseek-v4-pro",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-25 07:48:38",
+  "last_call": "2026-09-30 14:47:59",
+  "answers": 6352,
+  "done": 4393,
+  "errors": {
+   "other": 1754,
+   "uncategorised": 187,
+   "timeout": 5
+  },
+  "status": {
+   "done": 4393,
+   "error": 1946,
+   "pending": 13
+  },
+  "cost_usd": 161.615,
+  "cost_sources": {
+   "reported": 4382,
+   "estimated": 1957,
+   "none": 13
+  },
+  "in_tokens": 125105300,
+  "out_tokens": 27377259,
+  "providers": {
+   "StreamLake": 1800,
+   "Alibaba": 616,
+   "GMICloud": 329,
+   "Baidu": 302,
+   "Novita": 235,
+   "DigitalOcean": 220,
+   "AtlasCloud": 177,
+   "BaseTen": 124,
+   "SiliconFlow": 114,
+   "DeepInfra": 97
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 3,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 3,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 2,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 2,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 4,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 2,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 6
+   },
+   "unstripped-ir|genB": {
+    "runs": 4,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 3,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gemini-2.5-flash",
+  "label": "Gemini_Flash2.5",
+  "family": "Gemini",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:25",
+  "last_call": "2026-07-30 05:59:19",
+  "answers": 252,
+  "done": 250,
+  "errors": {},
+  "status": {
+   "done": 250,
+   "pending": 2
+  },
+  "cost_usd": 0.35,
+  "cost_sources": {
+   "unknown": 240,
+   "reported": 10,
+   "none": 2
+  },
+  "in_tokens": 158531,
+  "out_tokens": 64318,
+  "providers": {
+   "Google": 3
+  },
+  "gens": [
+   "gen0",
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|gen0": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 47
+   }
+  }
+ },
+ {
+  "key": "gemini-2.5-flash-lite",
+  "label": "Gemini_Flash2.5Lite",
+  "family": "Gemini",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": NaN,
+  "last_call": NaN,
+  "answers": 146,
+  "done": 146,
+  "errors": {},
+  "status": {
+   "done": 146
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 146
+  },
+  "in_tokens": 0,
+  "out_tokens": 0,
+  "providers": {},
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gemini-2.5-pro",
+  "label": "Gemini_Pro2.5",
+  "family": "Gemini",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": NaN,
+  "last_call": NaN,
+  "answers": 146,
+  "done": 146,
+  "errors": {},
+  "status": {
+   "done": 146
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "none": 146
+  },
+  "in_tokens": 0,
+  "out_tokens": 0,
+  "providers": {},
+  "gens": [
+   "gen0"
+  ],
+  "variants": [
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "unstripped-ir|gen0": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gemini-3-flash",
+  "label": "Gemini_Flash3",
+  "family": "Gemini",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:26",
+  "last_call": "2026-07-30 05:58:09",
+  "answers": 292,
+  "done": 292,
+  "errors": {},
+  "status": {
+   "done": 292
+  },
+  "cost_usd": 0.201,
+  "cost_sources": {
+   "none": 146,
+   "unknown": 134,
+   "reported": 12
+  },
+  "in_tokens": 158531,
+  "out_tokens": 9822,
+  "providers": {
+   "Google": 3
+  },
+  "gens": [
+   "gen0",
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|gen0": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 67
+   }
+  }
+ },
+ {
+  "key": "gemini-3.1-flash-lite",
+  "label": "Gemini_Flash3.1Lite",
+  "family": "Gemini",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": NaN,
+  "last_call": NaN,
+  "answers": 146,
+  "done": 146,
+  "errors": {},
+  "status": {
+   "done": 146
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 146
+  },
+  "in_tokens": 0,
+  "out_tokens": 0,
+  "providers": {},
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gemini-3.1-pro",
+  "label": "Gemini_3.1_Pro",
+  "family": "Gemini",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "google/gemini-3.1-pro-preview",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-04 05:19:31",
+  "last_call": "2026-10-02 04:51:44",
+  "answers": 902,
+  "done": 900,
+  "errors": {
+   "other": 1
+  },
+  "status": {
+   "done": 900,
+   "error": 1,
+   "pending": 1
+  },
+  "cost_usd": 118.482,
+  "cost_sources": {
+   "reported": 900,
+   "estimated_batch": 1,
+   "none": 1
+  },
+  "in_tokens": 39890296,
+  "out_tokens": 841101,
+  "providers": {
+   "Google": 900,
+   "google-vertex": 1
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 2
+   }
+  }
+ },
+ {
+  "key": "gemini-3.5-flash",
+  "label": "Gemini_Flash3.5",
+  "family": "Gemini",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "google/gemini-3.5-flash",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-02 12:44:04",
+  "last_call": "2026-10-02 04:51:38",
+  "answers": 6044,
+  "done": 5041,
+  "errors": {
+   "uncategorised": 982
+  },
+  "status": {
+   "done": 5041,
+   "error": 982,
+   "pending": 21
+  },
+  "cost_usd": 281.74,
+  "cost_sources": {
+   "reported": 4392,
+   "estimated": 1632,
+   "none": 20
+  },
+  "in_tokens": 118936863,
+  "out_tokens": 11684619,
+  "providers": {
+   "Google": 4153,
+   "Google AI Studio": 197
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 4,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 4,
+    "programs": 73
+   },
+   "stripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 4,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 3,
+    "programs": 73
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 4,
+    "programs": 54
+   },
+   "unstripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 4,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 3,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 2,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 2,
+    "programs": 6
+   }
+  }
+ },
+ {
+  "key": "gemini-3.5-flash-lite",
+  "label": "Gemini_Flash3.5_Lite",
+  "family": "Gemini",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "tier": "Lite",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-01 09:35:18",
+  "last_call": "2026-10-02 04:52:02",
+  "answers": 4440,
+  "done": 4410,
+  "errors": {},
+  "status": {
+   "done": 4410,
+   "pending": 30
+  },
+  "cost_usd": 43.124,
+  "cost_sources": {
+   "reported": 4410,
+   "none": 30
+  },
+  "in_tokens": 132830832,
+  "out_tokens": 1426699,
+  "providers": {
+   "Google": 4404,
+   "Google AI Studio": 5
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 5,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 5,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 5,
+    "programs": 1
+   },
+   "unstripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "gemma-3-4b-local",
+  "label": "Gemma3_4B_Local",
+  "family": "Gemma",
+  "api": [
+   "local"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {
+   "model_id": "google/gemma-3-4b-it",
+   "tier": null,
+   "reasoning": false,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-25 13:17:27",
+  "last_call": "2026-10-09 04:55:29",
+  "answers": 4942,
+  "done": 4506,
+  "errors": {
+   "uncategorised": 154,
+   "context_overflow": 140,
+   "other": 51
+  },
+  "status": {
+   "done": 4506,
+   "error": 345,
+   "pending": 91
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "estimated": 4774,
+   "none": 168
+  },
+  "in_tokens": 108590944,
+  "out_tokens": 2359144,
+  "providers": {
+   "local": 108,
+   "": 51
+  },
+  "gens": [
+   "gen0",
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 4,
+    "programs": 2
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 68
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 4
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 4,
+    "programs": 2
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|gen0": {
+    "runs": 2,
+    "programs": 40
+   },
+   "unstripped-ir|genA": {
+    "runs": 5,
+    "programs": 16
+   },
+   "unstripped-ir|genB": {
+    "runs": 10,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 4,
+    "programs": 5
+   }
+  }
+ },
+ {
+  "key": "gemma-4-26b",
+  "label": "Gemma4_26B",
+  "family": "Gemma",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "gemma-4-26b-a4b-it",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-07-29 07:33:32",
+  "last_call": "2026-10-02 04:50:38",
+  "answers": 5480,
+  "done": 4706,
+  "errors": {
+   "uncategorised": 651,
+   "context_overflow": 21,
+   "timeout": 10
+  },
+  "status": {
+   "done": 4706,
+   "error": 682,
+   "pending": 91,
+   "unverifiable": 1
+  },
+  "cost_usd": 29.978,
+  "cost_sources": {
+   "reported": 4663,
+   "estimated": 759,
+   "none": 58
+  },
+  "in_tokens": 215923708,
+  "out_tokens": 19240396,
+  "providers": {
+   "DeepInfra": 1032,
+   "NextBit": 728,
+   "Parasail": 608,
+   "Cloudflare": 459,
+   "SiliconFlow": 381,
+   "Novita": 365,
+   "Venice": 320,
+   "Google": 174,
+   "Ionstream": 98,
+   "Darkbloom": 30
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 2,
+    "programs": 12
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 70
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 15
+   },
+   "stripped-asm|genA": {
+    "runs": 7,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 3,
+    "programs": 4
+   },
+   "stripped-ir|genA": {
+    "runs": 6,
+    "programs": 72
+   },
+   "stripped-ir|genB": {
+    "runs": 6,
+    "programs": 3
+   },
+   "unstripped-asm|genA": {
+    "runs": 7,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 2,
+    "programs": 21
+   },
+   "unstripped-ir|genA": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 13,
+    "programs": 67
+   }
+  }
+ },
+ {
+  "key": "gemma-4-31b",
+  "label": "Gemma4_31B",
+  "family": "Gemma",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "gemma-4-31b-it",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-07-30 05:57:28",
+  "last_call": "2026-09-25 08:00:13",
+  "answers": 984,
+  "done": 930,
+  "errors": {
+   "uncategorised": 42,
+   "context_overflow": 6
+  },
+  "status": {
+   "done": 930,
+   "error": 48,
+   "pending": 6
+  },
+  "cost_usd": 7.355,
+  "cost_sources": {
+   "reported": 915,
+   "estimated": 63,
+   "none": 6
+  },
+  "in_tokens": 51432830,
+  "out_tokens": 1537620,
+  "providers": {
+   "DeepInfra": 523,
+   "CoreWeave": 109,
+   "Chutes": 71,
+   "Friendli": 65,
+   "Parasail": 57,
+   "ModelRun": 26,
+   "Crusoe": 8,
+   "Venice": 5,
+   "SiliconFlow": 4,
+   "Novita": 3
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 2,
+    "programs": 70
+   },
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 3,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 8
+   },
+   "unstripped-ir|genB": {
+    "runs": 2,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gpt-4.1",
+  "label": "GPT_4.1",
+  "family": "GPT",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-09-02 15:59:11",
+  "last_call": "2026-09-02 18:28:06",
+  "answers": 878,
+  "done": 876,
+  "errors": {
+   "uncategorised": 2
+  },
+  "status": {
+   "done": 876,
+   "error": 2
+  },
+  "cost_usd": 65.54,
+  "cost_sources": {
+   "reported": 876,
+   "estimated": 2
+  },
+  "in_tokens": 31159012,
+  "out_tokens": 483531,
+  "providers": {
+   "OpenAI": 876
+  },
+  "gens": [
+   "gen0",
+   "genB"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gpt-4.1-nano",
+  "label": "GPT_4.1_Nano",
+  "family": "GPT",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-08-27 15:00:10",
+  "last_call": "2026-08-27 15:58:55",
+  "answers": 876,
+  "done": 867,
+  "errors": {},
+  "status": {
+   "done": 867,
+   "pending": 9
+  },
+  "cost_usd": 4.602,
+  "cost_sources": {
+   "reported": 876
+  },
+  "in_tokens": 43026388,
+  "out_tokens": 865831,
+  "providers": {
+   "OpenAI": 876
+  },
+  "gens": [
+   "genB"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gpt-5-mini",
+  "label": "GPT_5_Mini",
+  "family": "GPT",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "openai/gpt-5-mini",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-30 18:15:59",
+  "last_call": "2026-10-02 04:51:30",
+  "answers": 4416,
+  "done": 4392,
+  "errors": {
+   "uncategorised": 12
+  },
+  "status": {
+   "done": 4392,
+   "error": 12,
+   "pending": 12
+  },
+  "cost_usd": 44.971,
+  "cost_sources": {
+   "reported": 4392,
+   "estimated": 12,
+   "none": 12
+  },
+  "in_tokens": 102795415,
+  "out_tokens": 10036022,
+  "providers": {
+   "OpenAI": 4387
+  },
+  "gens": [
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 6,
+    "programs": 6
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 3,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 3,
+    "programs": 2
+   },
+   "unstripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 2,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "gpt-5-nano",
+  "label": "GPT_5_Nano",
+  "family": "GPT",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "openai/gpt-5-nano",
+   "tier": "Lite",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-30 14:33:49",
+  "last_call": "2026-10-02 04:51:19",
+  "answers": 4408,
+  "done": 4389,
+  "errors": {
+   "uncategorised": 12
+  },
+  "status": {
+   "done": 4389,
+   "error": 12,
+   "pending": 7
+  },
+  "cost_usd": 14.621,
+  "cost_sources": {
+   "reported": 4389,
+   "estimated": 12,
+   "none": 7
+  },
+  "in_tokens": 102606802,
+  "out_tokens": 23907127,
+  "providers": {
+   "OpenAI": 4383
+  },
+  "gens": [
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 6
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 2,
+    "programs": 2
+   },
+   "unstripped-ir|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "gpt-5.6-sol",
+  "label": "GPT_5.6_Sol",
+  "family": "GPT",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "openai/gpt-5.6-sol",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-30 14:19:10",
+  "last_call": "2026-10-02 09:34:43",
+  "answers": 4392,
+  "done": 4392,
+  "errors": {},
+  "status": {
+   "done": 4392
+  },
+  "cost_usd": 81.766,
+  "cost_sources": {
+   "estimated_batch": 4392
+  },
+  "in_tokens": 83689696,
+  "out_tokens": 7978340,
+  "providers": {
+   "OpenAI": 4392
+  },
+  "gens": [
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "gpt-oss",
+  "label": "GPT_OSS_20b",
+  "family": "GPT",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-06-25 01:54:35",
+  "last_call": "2026-08-20 15:54:36",
+  "answers": 8358,
+  "done": 7602,
+  "errors": {
+   "uncategorised": 484
+  },
+  "status": {
+   "done": 7602,
+   "error": 484,
+   "unverifiable": 150,
+   "pending": 122
+  },
+  "cost_usd": 19.198,
+  "cost_sources": {
+   "reported": 7275,
+   "unknown": 913,
+   "none": 170
+  },
+  "in_tokens": 202683934,
+  "out_tokens": 35326534,
+  "providers": {
+   "Fireworks": 2721,
+   "Groq": 1573,
+   "Parasail": 653,
+   "DeepInfra": 385,
+   "CoreWeave": 241,
+   "Novita": 221,
+   "SiliconFlow": 218,
+   "local-ollama": 170,
+   "WandB": 141,
+   "Phala": 121
+  },
+  "gens": [
+   "gen0",
+   "genA",
+   "genB"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 69
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 60
+   },
+   "stripped-asm|genA": {
+    "runs": 13,
+    "programs": 70
+   },
+   "stripped-asm|genB": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 12,
+    "programs": 72
+   },
+   "unstripped-asm|genA": {
+    "runs": 13,
+    "programs": 69
+   },
+   "unstripped-asm|genB": {
+    "runs": 2,
+    "programs": 8
+   },
+   "unstripped-ir|gen0": {
+    "runs": 2,
+    "programs": 71
+   },
+   "unstripped-ir|genA": {
+    "runs": 14,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 5,
+    "programs": 30
+   }
+  }
+ },
+ {
+  "key": "gpt-oss-120b",
+  "label": "GPT_OSS_120B",
+  "family": "GPT",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:24",
+  "last_call": "2026-07-30 05:59:01",
+  "answers": 50,
+  "done": 47,
+  "errors": {},
+  "status": {
+   "done": 47,
+   "pending": 3
+  },
+  "cost_usd": 0.017,
+  "cost_sources": {
+   "unknown": 38,
+   "reported": 9,
+   "none": 3
+  },
+  "in_tokens": 200338,
+  "out_tokens": 14217,
+  "providers": {
+   "DeepInfra": 2,
+   "Together": 1
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 19
+   }
+  }
+ },
+ {
+  "key": "kimi-k2",
+  "label": "Kimi_K2.6",
+  "family": "Kimi",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-29 06:20:05",
+  "last_call": "2026-07-29 17:12:41",
+  "answers": 584,
+  "done": 584,
+  "errors": {},
+  "status": {
+   "done": 584
+  },
+  "cost_usd": 30.706,
+  "cost_sources": {
+   "reported": 584
+  },
+  "in_tokens": 16390067,
+  "out_tokens": 5419506,
+  "providers": {
+   "Crusoe": 171,
+   "Inceptron": 46,
+   "Baidu": 42,
+   "DigitalOcean": 32,
+   "Decart": 28,
+   "ModelRun": 28,
+   "Chutes": 25,
+   "Sail Research": 25,
+   "Novita": 25,
+   "CoreWeave": 24
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "kimi-k2.7-code",
+  "label": "Kimi_K2.7_Code",
+  "family": "Kimi",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "moonshotai/kimi-k2.7-code",
+   "tier": "Pro",
+   "max_tokens": 48000,
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-04 10:25:07",
+  "last_call": "2026-10-02 04:51:01",
+  "answers": 4594,
+  "done": 4367,
+  "errors": {
+   "context_overflow": 58,
+   "timeout": 8,
+   "other": 2,
+   "uncategorised": 1
+  },
+  "status": {
+   "done": 4367,
+   "pending": 156,
+   "error": 69,
+   "invalid_prompt": 2
+  },
+  "cost_usd": 127.085,
+  "cost_sources": {
+   "reported": 4373,
+   "none": 153,
+   "estimated": 68
+  },
+  "in_tokens": 90425432,
+  "out_tokens": 25149326,
+  "providers": {
+   "Inceptron": 3526,
+   "Ambient": 145,
+   "DeepInfra": 141,
+   "Moonshot AI": 126,
+   "Novita": 103,
+   "ModelRun": 76,
+   "": 61,
+   "CoreWeave": 42,
+   "Parasail": 33,
+   "SiliconFlow": 32
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 4,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 70
+   },
+   "combined-unstripped|genC": {
+    "runs": 6,
+    "programs": 72
+   },
+   "stripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 4,
+    "programs": 73
+   },
+   "unstripped-asm|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 4,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "kimi-k3",
+  "label": "Kimi_K3",
+  "family": "Kimi",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "moonshotai/kimi-k3",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-07 11:00:23",
+  "last_call": "2026-10-02 04:51:44",
+  "answers": 884,
+  "done": 882,
+  "errors": {},
+  "status": {
+   "done": 882,
+   "pending": 2
+  },
+  "cost_usd": 100.206,
+  "cost_sources": {
+   "reported": 882,
+   "none": 2
+  },
+  "in_tokens": 19965261,
+  "out_tokens": 3069887,
+  "providers": {
+   "Sail Research": 358,
+   "Together": 169,
+   "Moonshot AI": 119,
+   "Phala": 92,
+   "Modal": 68,
+   "Fireworks": 36,
+   "Chutes": 10,
+   "Parasail": 8,
+   "DeepInfra": 7,
+   "DigitalOcean": 6
+  },
+  "gens": [
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   }
+  }
+ },
+ {
+  "key": "llama-3.1-405b",
+  "label": "Llama3.1_405B",
+  "family": "Llama",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:33",
+  "last_call": "2026-07-30 05:58:41",
+  "answers": 16,
+  "done": 12,
+  "errors": {},
+  "status": {
+   "done": 12,
+   "pending": 4
+  },
+  "cost_usd": 0.242,
+  "cost_sources": {
+   "reported": 12,
+   "none": 4
+  },
+  "in_tokens": 158856,
+  "out_tokens": 2364,
+  "providers": {
+   "DeepInfra": 4
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "llama-3.2-3b",
+  "label": "Llama3.2_3B",
+  "family": "Llama",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-06-25 01:54:35",
+  "last_call": "2026-07-25 09:21:27",
+  "answers": 2654,
+  "done": 280,
+  "errors": {
+   "uncategorised": 242
+  },
+  "status": {
+   "pending": 2132,
+   "done": 280,
+   "error": 242
+  },
+  "cost_usd": 0.315,
+  "cost_sources": {
+   "unknown": 1922,
+   "reported": 700,
+   "none": 32
+  },
+  "in_tokens": 5001759,
+  "out_tokens": 803450,
+  "providers": {
+   "Cloudflare": 389,
+   "Parasail": 23
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 4,
+    "programs": 49
+   },
+   "stripped-ir|genA": {
+    "runs": 3,
+    "programs": 38
+   },
+   "unstripped-asm|genA": {
+    "runs": 4,
+    "programs": 45
+   },
+   "unstripped-ir|genA": {
+    "runs": 4,
+    "programs": 33
+   }
+  }
+ },
+ {
+  "key": "llama-3.3-70b",
+  "label": "Llama3.3_70B",
+  "family": "Llama",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:29",
+  "last_call": "2026-07-30 05:58:36",
+  "answers": 36,
+  "done": 35,
+  "errors": {},
+  "status": {
+   "done": 35,
+   "pending": 1
+  },
+  "cost_usd": 0.053,
+  "cost_sources": {
+   "unknown": 23,
+   "reported": 12,
+   "none": 1
+  },
+  "in_tokens": 130977,
+  "out_tokens": 1708,
+  "providers": {
+   "DeepInfra": 2,
+   "Parasail": 1
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 12
+   }
+  }
+ },
+ {
+  "key": "nemotron-nano-9b",
+  "label": "NVIDIA_Nemotron_Nano_9B",
+  "family": "Nemotron",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": NaN,
+  "last_call": NaN,
+  "answers": 38,
+  "done": 33,
+  "errors": {
+   "uncategorised": 4
+  },
+  "status": {
+   "done": 33,
+   "error": 4,
+   "pending": 1
+  },
+  "cost_usd": 0.0,
+  "cost_sources": {
+   "unknown": 37,
+   "none": 1
+  },
+  "in_tokens": 0,
+  "out_tokens": 0,
+  "providers": {},
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "unstripped-ir|genA": {
+    "runs": 2,
+    "programs": 15
+   }
+  }
+ },
+ {
+  "key": "nvidia-nemotron-nano",
+  "label": "NVIDIA_Nemotron_Nano_30B",
+  "family": "Nemotron",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "nvidia/nemotron-3-nano-30b-a3b",
+   "tier": "Lite",
+   "max_tokens": 16000,
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-25 14:29:11",
+  "last_call": "2026-10-02 04:51:53",
+  "answers": 4682,
+  "done": 4458,
+  "errors": {
+   "uncategorised": 84,
+   "context_overflow": 31,
+   "timeout": 4
+  },
+  "status": {
+   "done": 4458,
+   "error": 119,
+   "pending": 105
+  },
+  "cost_usd": 9.48,
+  "cost_sources": {
+   "reported": 4440,
+   "estimated": 171,
+   "none": 71
+  },
+  "in_tokens": 118599660,
+  "out_tokens": 16433647,
+  "providers": {
+   "DeepInfra": 1204,
+   "Crusoe": 1196,
+   "Novita": 1193,
+   "Nebius": 798,
+   "": 4
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 7,
+    "programs": 6
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 72
+   },
+   "combined-unstripped|genC": {
+    "runs": 9,
+    "programs": 5
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 5,
+    "programs": 15
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 5,
+    "programs": 8
+   },
+   "unstripped-asm|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 3,
+    "programs": 9
+   },
+   "unstripped-ir|genA": {
+    "runs": 2,
+    "programs": 18
+   },
+   "unstripped-ir|genB": {
+    "runs": 7,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 5,
+    "programs": 4
+   }
+  }
+ },
+ {
+  "key": "nvidia-nemotron-super",
+  "label": "NVIDIA_Nemotron_Super_120B",
+  "family": "Nemotron",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "nvidia/nemotron-3-super-120b-a12b",
+   "tier": "Flash",
+   "max_tokens": 40000,
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-06-25 01:54:35",
+  "last_call": "2026-10-01 23:45:11",
+  "answers": 5398,
+  "done": 4774,
+  "errors": {
+   "uncategorised": 389,
+   "context_overflow": 33,
+   "timeout": 6
+  },
+  "status": {
+   "done": 4774,
+   "error": 428,
+   "pending": 196
+  },
+  "cost_usd": 37.229,
+  "cost_sources": {
+   "reported": 4827,
+   "estimated": 449,
+   "none": 122
+  },
+  "in_tokens": 149015925,
+  "out_tokens": 28326400,
+  "providers": {
+   "DigitalOcean": 2582,
+   "DekaLLM": 929,
+   "DeepInfra": 885,
+   "": 21
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 2,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 5,
+    "programs": 72
+   },
+   "combined-unstripped|genB": {
+    "runs": 2,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 5,
+    "programs": 71
+   },
+   "stripped-asm|genA": {
+    "runs": 8,
+    "programs": 72
+   },
+   "stripped-asm|genB": {
+    "runs": 9,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "stripped-ir|genA": {
+    "runs": 7,
+    "programs": 72
+   },
+   "stripped-ir|genB": {
+    "runs": 8,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 5
+   },
+   "unstripped-asm|genA": {
+    "runs": 8,
+    "programs": 72
+   },
+   "unstripped-asm|genB": {
+    "runs": 9,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "unstripped-ir|genA": {
+    "runs": 9,
+    "programs": 73
+   },
+   "unstripped-ir|genB": {
+    "runs": 9,
+    "programs": 70
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 3
+   }
+  }
+ },
+ {
+  "key": "nvidia-nemotron-ultra",
+  "label": "NVIDIA_Nemotron_Ultra_550B",
+  "family": "Nemotron",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-07-30 05:57:30",
+  "last_call": "2026-10-02 04:51:48",
+  "answers": 4508,
+  "done": 4447,
+  "errors": {
+   "uncategorised": 36
+  },
+  "status": {
+   "done": 4447,
+   "error": 36,
+   "pending": 25
+  },
+  "cost_usd": 102.076,
+  "cost_sources": {
+   "reported": 4360,
+   "estimated": 129,
+   "none": 19
+  },
+  "in_tokens": 116376064,
+  "out_tokens": 12851501,
+  "providers": {
+   "BaseTen": 2011,
+   "Venice": 1199,
+   "DeepInfra": 854,
+   "Together": 206
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 2
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 3,
+    "programs": 4
+   },
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 7,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 7,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 3,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 7,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 4,
+    "programs": 3
+   },
+   "unstripped-ir|genA": {
+    "runs": 2,
+    "programs": 24
+   },
+   "unstripped-ir|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 4,
+    "programs": 5
+   }
+  }
+ },
+ {
+  "key": "qwen3-80b",
+  "label": "Qwen3_Next_80B",
+  "family": "Qwen",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:32",
+  "last_call": "2026-07-30 05:58:18",
+  "answers": 90,
+  "done": 90,
+  "errors": {},
+  "status": {
+   "done": 90
+  },
+  "cost_usd": 0.04,
+  "cost_sources": {
+   "unknown": 78,
+   "reported": 12
+  },
+  "in_tokens": 154194,
+  "out_tokens": 3061,
+  "providers": {
+   "DeepInfra": 2,
+   "Alibaba": 1,
+   "Google": 1
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 39
+   }
+  }
+ },
+ {
+  "key": "qwen3-coder",
+  "label": "Qwen3_Coder_480B",
+  "family": "Qwen",
+  "api": [
+   "unknown"
+  ],
+  "temperature": [],
+  "reasoning": [
+   "0"
+  ],
+  "registry": {},
+  "in_registry": false,
+  "first_call": "2026-07-30 05:57:31",
+  "last_call": "2026-07-30 05:58:08",
+  "answers": 102,
+  "done": 101,
+  "errors": {},
+  "status": {
+   "done": 101,
+   "pending": 1
+  },
+  "cost_usd": 0.092,
+  "cost_sources": {
+   "unknown": 90,
+   "reported": 11,
+   "none": 1
+  },
+  "in_tokens": 154194,
+  "out_tokens": 2058,
+  "providers": {
+   "Google": 2,
+   "DeepInfra": 1,
+   "Venice": 1
+  },
+  "gens": [
+   "genA"
+  ],
+  "variants": [
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "stripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "stripped-ir|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-asm|genA": {
+    "runs": 2,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 45
+   }
+  }
+ },
+ {
+  "key": "qwen3.7-flash",
+  "label": "Qwen3.7_Flash",
+  "family": "Qwen",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "qwen/qwen3.7-flash",
+   "tier": "Lite",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-30 14:38:56",
+  "last_call": "2026-10-02 04:50:51",
+  "answers": 4394,
+  "done": 4386,
+  "errors": {
+   "uncategorised": 1
+  },
+  "status": {
+   "done": 4386,
+   "pending": 7,
+   "error": 1
+  },
+  "cost_usd": 16.848,
+  "cost_sources": {
+   "reported": 4386,
+   "none": 7,
+   "estimated": 1
+  },
+  "in_tokens": 134291906,
+  "out_tokens": 17860908,
+  "providers": {
+   "Alibaba": 4385
+  },
+  "gens": [
+   "genB",
+   "genC",
+   "untagged"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 2,
+    "programs": 2
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "qwen3.7-max",
+  "label": "Qwen3.7_Max",
+  "family": "Qwen",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "qwen/qwen3.7-max",
+   "tier": "Pro",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-09-02 10:42:26",
+  "last_call": "2026-10-02 04:51:37",
+  "answers": 904,
+  "done": 902,
+  "errors": {},
+  "status": {
+   "done": 902,
+   "pending": 2
+  },
+  "cost_usd": 63.211,
+  "cost_sources": {
+   "reported": 886,
+   "estimated": 16,
+   "none": 2
+  },
+  "in_tokens": 36755205,
+  "out_tokens": 2123325,
+  "providers": {
+   "Alibaba": 886
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-stripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "combined-unstripped|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "combined-unstripped|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 1,
+    "programs": 73
+   },
+   "unstripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 8
+   },
+   "unstripped-ir|genB": {
+    "runs": 2,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ },
+ {
+  "key": "qwen3.7-plus",
+  "label": "Qwen3.7_Plus",
+  "family": "Qwen",
+  "api": [
+   "openrouter"
+  ],
+  "temperature": [
+   0.2
+  ],
+  "reasoning": [
+   "1"
+  ],
+  "registry": {
+   "model_id": "qwen/qwen3.7-plus",
+   "tier": "Flash",
+   "reasoning": true,
+   "temperature": 0.2
+  },
+  "in_registry": true,
+  "first_call": "2026-08-30 20:36:55",
+  "last_call": "2026-10-02 04:50:45",
+  "answers": 4400,
+  "done": 4397,
+  "errors": {},
+  "status": {
+   "done": 4397,
+   "pending": 3
+  },
+  "cost_usd": 61.458,
+  "cost_sources": {
+   "reported": 4383,
+   "estimated": 14,
+   "none": 3
+  },
+  "in_tokens": 115061639,
+  "out_tokens": 13694188,
+  "providers": {
+   "Alibaba": 4364
+  },
+  "gens": [
+   "genA",
+   "genB",
+   "genC"
+  ],
+  "variants": [
+   "combined-stripped",
+   "combined-unstripped",
+   "stripped-asm",
+   "stripped-ir",
+   "unstripped-asm",
+   "unstripped-ir"
+  ],
+  "coverage": {
+   "combined-stripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "combined-unstripped|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-asm|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "stripped-ir|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "stripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   },
+   "unstripped-asm|genB": {
+    "runs": 5,
+    "programs": 73
+   },
+   "unstripped-ir|genA": {
+    "runs": 1,
+    "programs": 7
+   },
+   "unstripped-ir|genB": {
+    "runs": 6,
+    "programs": 73
+   },
+   "unstripped-ir|genC": {
+    "runs": 1,
+    "programs": 1
+   }
+  }
+ }
+]

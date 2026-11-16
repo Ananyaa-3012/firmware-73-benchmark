@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"addr\": \"0x001012d0\",\n      \"what"
+          },
+          {
+            "text": "\": \"MixBlock bytes via conditional shifts, additions and xor\",\n      \"spread\": \"One input bit avalanche"
+          },
+          {
+            "text": "-propagates through Galois field multiplication.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101868\",\n      \"what\": \"MixColumns"
+          },
+          {
+            "text": " matrix-vector mult via mul and add operations\",\n      \"spread\": \"Multiplication distributes single bit changes across entire column bytes.\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010"
+          },
+          {
+            "text": "1563\",\n      \"what\": \"SubBytes, ShiftRows, AddRoundKey over 10 rounds\",\n"
+          },
+          {
+            "text": "      \"spread\": \"Iterative non-linear S-box substitution ensures complete output bit saturation.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Full AES cipher structure yielding exceptionally strong avalanche effect and bit dependency spread.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TUnNp28Ma4tC8CXJCJrsROOmUukjbzARVEBKVyuPrq+oJaHFwwZsvjSe1PiYCZGEsnaKHqudPCuUxaB9VrWK1xOfVUsguIZCezhPhDh+rA8vHA6VLZ9jUm7k="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 28683,
+    "candidatesTokenCount": 320,
+    "totalTokenCount": 29003,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28683
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "08LiasKSEfPe694PgoTB6Qc"
+}

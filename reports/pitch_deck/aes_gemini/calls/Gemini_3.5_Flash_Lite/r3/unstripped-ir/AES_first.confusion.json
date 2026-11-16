@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c2e9e0e8e9ca175925515a7d23f26011091783f95822afd7826c11490ef11ca6",
+  "prompt_chars": 32803,
+  "answer": "```json\n{\n  \"f_x\": \"State vector S (16 bytes) and Key K (16 bytes) undergo 11 rounds of custom mixing via AES_AddRoundKey (multiplying state bytes with key bytes and constants) interleaved with vector additions and shuffles.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@AES_AddRoundKey\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicit multiplication between mutable state bytes and key bytes inside a multi-round loop structure.\"\n    },\n    {\n      \"location\": \"@AES_Process\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector additions and shuffle operations applied repeatedly across 11 rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round substitution-diffusion network mixing state and key bytes using explicit multiplications and additions. Because the 16-byte key (@Original_Key) is passed directly into the round function and combined non-linearly with the data state, key dependence is classified as STRONG.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round substitution-diffusion network mixing state and key bytes using explicit multiplications and additions. Because the 16-byte key (@Original_Key) is passed directly into the round function and combined non-linearly with the data state, key dependence is classified as STRONG.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16591,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 16936,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16591
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 23.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:20:18+00:00"
+}

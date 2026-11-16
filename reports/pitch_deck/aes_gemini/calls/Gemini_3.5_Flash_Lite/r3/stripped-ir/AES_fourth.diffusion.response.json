@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"linear_mixing\",\n      \"location\": \"@12\",\n      \"what\": \"State"
+          },
+          {
+            "text": " array bytes combined via XOR and S-box lookups across loops\",\n      \"spread\": \"Single input byte propagates and"
+          },
+          {
+            "text": " diffuses across all 16 state bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location"
+          },
+          {
+            "text": "\": \"%100\",\n      \"what\": \"Vector arithmetic, bitwise shifts, and conditional selects\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Ten rounds of parallel additions, shifts, and matrix shuffles maximize avalanche.\"\n    },\n    {\n      \"type\": \""
+          },
+          {
+            "text": "bit_permutation\",\n      \"location\": \"%246\",\n      \"what\": \"Shufflevector and multiplication"
+          },
+          {
+            "text": " mixing state elements\",\n      \"spread\": \"Rearranges and combines bits across vector lanes to ensure full dependency spread.\"\n    }\n"
+          },
+          {
+            "text": "  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Multi"
+          },
+          {
+            "text": "-round substitution-permutation network achieving strong avalanche effect and wide bit-dependency spread across all output bytes.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0THfgl5w3pMU4jlZMbHsU5Aj1FtqN74GcGU7AXnwng1Q6ebM5A67hkyJkC6Qxyk8eKRy99MwpjD4PMEglS+JN7SbpV9UacisqGzddb8VQK1htPBofn+AfbEfs="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16454,
+    "candidatesTokenCount": 306,
+    "totalTokenCount": 16760,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "E2nfaviRGaz0694Pk4PxkQY"
+}

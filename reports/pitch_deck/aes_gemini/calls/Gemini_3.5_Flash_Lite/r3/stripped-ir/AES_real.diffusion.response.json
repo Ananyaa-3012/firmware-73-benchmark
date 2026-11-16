@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"@12\",\n      \"what\": \"State array bytes and S-box"
+          },
+          {
+            "text": " lookup tables via XOR\",\n      \"spread\": \"Single input bit affects entire state array over multiple rounds\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%100\",\n      \"what\": \""
+          },
+          {
+            "text": "10 rounds of S-box substitution, ShiftRows, and MixColumns\",\n      \"spread\": \"Full avalanche effect spreading"
+          },
+          {
+            "text": " dependency to all output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_"
+          },
+          {
+            "text": "output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n"
+          },
+          {
+            "text": "    \"stages\": 10\n  },\n  \"summary\": \"AES-like round transformations provide comprehensive bit-dependency spread and"
+          },
+          {
+            "text": " strong avalanche potential across all output bits.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tis7VH4euE+eTLwUl1T9G9ZKqG6vMGr0Fm1MQ5VawXUXGm9e232AQFztY0C3K5RAKoByzh+6VKXPWRVTR2TPngK30trVcKzfsuea9J7gKJMqJbgYSupdJfoU="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 19941,
+    "candidatesTokenCount": 237,
+    "totalTokenCount": 20178,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 19941
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "9GTfasCgBLHe694Ptt37EA"
+}

@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb",
+  "prompt_chars": 36247,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiply-accumulate operations mixing state bytes with key matrix elements within 4-byte blocks\",\n      \"spread\": \"Every byte in each 4-byte block depends on all other block bytes\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Shift and bitwise mask operations permuting bytes across columns\",\n      \"spread\": \"Distributes column-mixed bytes to different columns across the 16-byte state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Ten alternating rounds of linear mixing, vector addition, and inter-column permutations\",\n      \"spread\": \"Propagates single-bit changes across all 128 output bits through iterative rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round SPN cipher structure combining linear column mixing and permutations produces complete state-wide avalanche and strong diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Multi-round SPN cipher structure combining linear column mixing and permutations produces complete state-wide avalanche and strong diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 324,
+    "totalTokenCount": 19566,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "thoughtsTokenCount": 596,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 287.1,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-28T09:26:46+00:00"
+}

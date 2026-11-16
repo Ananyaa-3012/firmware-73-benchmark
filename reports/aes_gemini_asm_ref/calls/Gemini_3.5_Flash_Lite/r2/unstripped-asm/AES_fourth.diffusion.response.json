@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \""
+          },
+          {
+            "text": "what\": \"S_box table lookups combined via xor with state bytes\",\n      \"spread\": \"Non-linear S"
+          },
+          {
+            "text": "-box substitution diffuses each input bit across entire state column.\"\n    },\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"addr\": \"0x0010124d\",\n      \""
+          },
+          {
+            "text": "what\": \"xmm2 vector registers combined via paddb and arithmetic chains\",\n      \"spread\": \"Vector additions and conditional"
+          },
+          {
+            "text": " bit tests propagate changes across all SIMD bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101562\",\n      \"what\": \"xmm0"
+          },
+          {
+            "text": "/xmm2/xmm3 vector registers combined via unpack, pandn, por, shuffle\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Bitwise masking, interleaving, and multiple shuffles cascade changes through output blocks.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"AES cipher implementation exhibiting strong avalanche effect through iterative S-box substitution, bitwise mixing, and SIMD cascade"
+          },
+          {
+            "text": " operations.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TOdWFyGiuo6FIQDiDfJtC1l6l3066s546llgVVI6qOkLoBGp5s9hUdBdFTeGUqhc4voQnJ/Q+DvvFn9DZ5WJj0Y2t5uItR8YXpXSq7S+RgiFJ4xuqoixSew8="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 352,
+    "totalTokenCount": 15458,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "qBzjaovpGODM694Po4WwYA"
+}

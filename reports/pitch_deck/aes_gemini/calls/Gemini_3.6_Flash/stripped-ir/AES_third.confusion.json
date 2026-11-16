@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_third",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f4d24480248a653c752da60f1b26540dc033fdf5ff8794344ff85c61aea129b9",
+  "prompt_chars": 64798,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Block Cipher Encrypt: f(x) = AES128_Encrypt(State = x, Key = @1) comprising KeyExpansion(@1 -> @11) followed by 10 rounds of SubBytes(@10), ShiftRows, MixColumns (GF(2^8) multiplication), and AddRoundKey(@16).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%31\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear byte substitution via S-box array @10 lookup indexed by key schedule data.\"\n    },\n    {\n      \"location\": \"%137\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"SubBytes layer utilizing 256-byte S-box table @10 lookup on state byte values.\"\n    },\n    {\n      \"location\": \"%215\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns xtime implementation using shift, sign check, and conditional XOR with 0x1B in GF(2^8).\"\n    },\n    {\n      \"location\": \"@16\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"AddRoundKey step applying bitwise XOR between state registers and round key slice.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"Code implements full AES-128 block cipher. High structural confusion stems from non-linear S-box table lookups (@10) and GF(2^8) MixColumns arithmetic. Key dependence is STRONG as secret key @1 is explicitly expanded and XOR-mixed into state at each round.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"Code implements full AES-128 block cipher. High structural confusion stems from non-linear S-box table lookups (@10) and GF(2^8) MixColumns arithmetic. Key dependence is STRONG as secret key @1 is explicitly expanded and XOR-mixed into state at each round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 33901,
+    "candidatesTokenCount": 552,
+    "totalTokenCount": 35688,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33901
+      }
+    ],
+    "thoughtsTokenCount": 1235,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 35.8,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-26T13:57:55+00:00"
+}

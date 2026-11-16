@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6d9fc987cae8a4e15277c67586cd4cfcf09bc52f955200a2d9a1be956a022140",
+  "prompt_chars": 33990,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key): expands key into g_W_key via S_box and Rcon mixing, adds round key to state, and runs 10 rounds of SubBytes/ShiftRows/MixColumns-equivalent vector operations combined with round-key additions.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process / key_schedule\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Uses the S-box substitution table to introduce non-linearity during key expansion.\"\n    },\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Multi-round iterative mixing combining vector arithmetic, Galois field operations, and round-key additions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES encryption routine featuring explicit S-box non-linear lookups, round-key expansion schedules, and iterative mixing rounds. Explicit secret key material is non-linearly mixed into the state via key expansion and round-key XOR/add operations, warranting a STRONG classification and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES encryption routine featuring explicit S-box non-linear lookups, round-key expansion schedules, and iterative mixing rounds. Explicit secret key material is non-linearly mixed into the state via key expansion and round-key XOR/add operations, warranting a STRONG classification and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 368,
+    "totalTokenCount": 17188,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 20.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:59:52+00:00"
+}

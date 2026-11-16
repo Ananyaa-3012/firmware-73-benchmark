@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_"
+          },
+          {
+            "text": "level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_"
+          },
+          {
+            "text": "mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Mul and add combinations"
+          },
+          {
+            "text": " of data bytes and key bytes\",\n      \"spread\": \"Multiplies and accumulates state bytes with round keys across 16 bytes"
+          },
+          {
+            "text": "\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process"
+          },
+          {
+            "text": "\",\n      \"what\": \"Sequential calls to AES_AddRoundKey with vector vector operations\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Iterative round updates cause each input bit to affect all output bytes\"\n    },\n    {\n      \""
+          },
+          {
+            "text": "type\": \"bit_permutation\",\n      \"location\": \"shufflevector\",\n      \"what\": \"Vector shuffle"
+          },
+          {
+            "text": " operations spreading 4-byte chunks\",\n      \"spread\": \"Duplicates vector elements across wide 16-byte"
+          },
+          {
+            "text": " vector structures\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \""
+          },
+          {
+            "text": "many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Multi-stage linear and arithmetic mixing via iterated round transformations produces strong avalanche spread across all output bits.\"\n"
+          },
+          {
+            "text": "}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tk/vuU9cBx09XBz9fsQBnXumxqFrwHzVs20OgC1+SDuWJbeTDXVbHrB7pDJI84ayDra1y+cGf4PAsMoeQ5sgsljGM33zj4i6UmEDifusw0oEso+ocscaRcMc="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 300,
+    "totalTokenCount": 16806,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "DVzfarDyDK_n694PmsCmMQ"
+}

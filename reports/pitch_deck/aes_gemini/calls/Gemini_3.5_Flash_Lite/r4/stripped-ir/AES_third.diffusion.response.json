@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"S-box table look"
+          },
+          {
+            "text": "ups and multi-byte XOR chains\",\n      \"spread\": \"One input bit propagates through 44 rounds of table"
+          },
+          {
+            "text": " lookups and mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\","
+          },
+          {
+            "text": "\n      \"what\": \"Nested multiplications and row additions across 16 state bytes\",\n      \"spread\": \"Full"
+          },
+          {
+            "text": " avalanche effect spreading input changes across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \""
+          },
+          {
+            "text": "inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Extensive multi-round"
+          },
+          {
+            "text": " block cipher structure with full avalanche potential and widespread bit dependency.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TjdPlO6vBxyxorNhYp8ppe2Xt6V0ggo4iJcfg9lczFWeuo/bf4H+TSY2v1QtsAmt+mM61L3pw6ZbzdhWyEe0amGcKtwoPG67OFSI1CCaw59nUf91N6f/dep0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33816,
+    "candidatesTokenCount": 240,
+    "totalTokenCount": 34056,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "UPvfauPeHZzD694PoNfygAY"
+}

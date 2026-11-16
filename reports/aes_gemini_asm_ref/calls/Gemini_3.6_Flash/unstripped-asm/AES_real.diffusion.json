@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "2486fa7f1e1e09f54b184e07e0e99bcda05f6df7d8a6574bf524f93ab93baeef",
+  "prompt_chars": 28710,
+  "answer": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x1014ef\",\n      \"what\": \"SubBytes non-linear substitution using S_box table\",\n      \"spread\": \"Single input bit change diffuses non-linearly across the entire byte\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x10160a\",\n      \"what\": \"MixColumns GF(2^8) byte multiplication and XOR\",\n      \"spread\": \"Single input byte modification spreads across four output bytes in state column\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x101837\",\n      \"what\": \"AddRoundKey xmmword XOR mixing\",\n      \"spread\": \"Linear bitwise XOR propagates state and key bit dependencies across round iterations\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 implementation providing strong non-linear structural diffusion across 10 rounds via SubBytes, ShiftRows, MixColumns, and AddRoundKey.\"\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Full AES-128 implementation providing strong non-linear structural diffusion across 10 rounds via SubBytes, ShiftRows, MixColumns, and AddRoundKey."
+  },
+  "usage": {
+    "promptTokenCount": 16476,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 17828,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16476
+      }
+    ],
+    "thoughtsTokenCount": 1025,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 8.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:13:35+00:00"
+}

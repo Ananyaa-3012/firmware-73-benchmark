@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \""
+          },
+          {
+            "text": "Multiplications and additions (%21, %25, %30, etc.)\",\n      \"spread\": \""
+          },
+          {
+            "text": "Combines elements across the state matrix repeatedly.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location"
+          },
+          {
+            "text": "\": \"@7\",\n      \"what\": \"Iterative calls to @8 interleaved with vector loads and stores\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Cascades local byte arithmetic across all 16 state bytes.\"\n    },\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Accumulating vector dot-product-like calculations\",\n"
+          },
+          {
+            "text": "      \"spread\": \"Achieves full avalanche effect across state bits.\"\n    }\n  ],\n  \"metrics\": {\n    "
+          },
+          {
+            "text": "\"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many"
+          },
+          {
+            "text": "(6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Multi-stage"
+          },
+          {
+            "text": " arithmetic mixing and cascading dependencies ensure a strong avalanche effect across all state bytes.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TjzgmF44MNDUDLEl+om7OCnEENzBKbqrqwwfUv8Fq49PVkj6tgeN3PT9Zi91NRXuWA0So2up7DFkwbz5hjXv/IbyW1Ofrv5DRJjEeJbavi5XUpA1nE+KVDcE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 293,
+    "totalTokenCount": 16546,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "P27fat73Da_n694PmsCmMQ"
+}

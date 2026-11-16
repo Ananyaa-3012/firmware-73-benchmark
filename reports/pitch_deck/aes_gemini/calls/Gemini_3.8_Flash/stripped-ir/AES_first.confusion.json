@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"state = @1; for round in 0..9: { if round == 0: state[0..3] -= 3; if round > 0: state = broadcast_4x4(state[0..3]); state = M_mult(state, @0); }\",\n  \"confusion_score\": 0.15,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Function @8 performs a 4x4 modular matrix-vector multiplication over Z_256 using integer multiply and add without S-boxes or data-dependent branching.\"\n    },\n    {\n      \"location\": \"%5\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector shuffle duplicates the first 4 state bytes across all 16 lanes linearly.\"\n    },\n    {\n      \"location\": \"%21\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Multiplication of state bytes by constant matrix elements modulo 256; purely affine over the ring Z_256.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"f(x) evaluates an unrolled affine matrix transformation over Z_256 across 10 rounds with vector broadcast. No secret key is present; execution operates entirely on static embedded constants (@0, @1) acting as matrix weights and test vectors, yielding key dependence NONE.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.15,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"f(x) evaluates an unrolled affine matrix transformation over Z_256 across 10 rounds with vector broadcast. No secret key is present; execution operates entirely on static embedded constants (@0, @1) acting as matrix weights and test vectors, yielding key dependence NONE.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 456,
+    "totalTokenCount": 24246,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "thoughtsTokenCount": 7452,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 347.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-27T01:50:47+00:00"
+}

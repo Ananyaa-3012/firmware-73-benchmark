@@ -1,0 +1,3 @@
+algo,mean,std,min,max,count,cls
+nsichneu,0.6375,0.025,0.6,0.65,4,other
+pc4,0.75,0.0,0.75,0.75,4,block

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c44b220f05ee507502076c7609021b6e7e87ce6deab9bd4ef9c90ab77884ab93",
+  "prompt_chars": 28648,
+  "answer": "```json\n{\n  \"f_x\": \"For round i = 0 to 10: state = mix_sub(state, key); state = add(state, constant); state = substitution_box(state); return final_mix(state, key);\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplication-based mixing (mul instruction) over state and key bytes introduces non-linear algebraic operations.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Indexed loads using state byte values as offsets create complex substitution layers equivalent to S-boxes.\"\n    },\n    {\n      \"addr\": \"0x00101164\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector addition (paddb) with constant round keys provides linear shift/add operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function executes multiple rounds combining iterative multiplication mixing steps, non-linear index-based substitutions, and constant additions. The key is heavily mixed throughout the round functions, showing strong structural dependency and high confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function executes multiple rounds combining iterative multiplication mixing steps, non-linear index-based substitutions, and constant additions. The key is heavily mixed throughout the round functions, showing strong structural dependency and high confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 433,
+    "totalTokenCount": 16485,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:50:20+00:00"
+}

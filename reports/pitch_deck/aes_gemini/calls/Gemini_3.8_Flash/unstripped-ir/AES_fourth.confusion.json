@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6d9fc987cae8a4e15277c67586cd4cfcf09bc52f955200a2d9a1be956a022140",
+  "prompt_chars": 33990,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Encrypt(P, K): W = KeyExpansion(K, S_box, Rcon); S = P + W[0]; for r = 1 to 9: S = MixColumns(ShiftRows(Affine/Sbox(S))) + W[r]; S = ShiftRows(Affine(S)) + W[10]\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%24\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Non-linear AES S-box table lookup applied during the key schedule algorithm\"\n    },\n    {\n      \"location\": \"%107\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Conditional subtraction by 0x1B (-27) for Galois Field GF(2^8) xtime multiplication\"\n    },\n    {\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterative 10-round cipher transformation mixing state with expanded round keys\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES cipher variant. Key schedule uses S-box lookups and Rcon constants, while rounds apply non-linear operations (GF(2^8) reductions) and mix with explicitly passed round keys.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES cipher variant. Key schedule uses S-box lookups and Rcon constants, while rounds apply non-linear operations (GF(2^8) reductions) and mix with explicitly passed round keys.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 446,
+    "totalTokenCount": 17968,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "thoughtsTokenCount": 702,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 442.2,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-26T15:06:19+00:00"
+}

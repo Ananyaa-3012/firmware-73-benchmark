@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Repeated mul and add operations combining"
+          },
+          {
+            "text": " state bytes and key bytes\",\n      \"spread\": \"Multiplication propagates single-bit changes across all byte bits\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Sequential"
+          },
+          {
+            "text": " iterative calls to @8 mixing state over multiple rounds\",\n      \"spread\": \"Transitive dependency spreads input bits to all"
+          },
+          {
+            "text": " 128 output bits\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n"
+          },
+          {
+            "text": "      \"location\": \"@7\",\n      \"what\": \"Vector shuffle operations duplicating state bytes\",\n      \"spread\": \"Broadcasting"
+          },
+          {
+            "text": " bytes ensures wide spatial dependency across the vector\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs"
+          },
+          {
+            "text": "_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 12\n  },\n  \"summary\": \"Multi-round arithmetic mixing and broadcasting achieve strong avalanche spread across all output"
+          },
+          {
+            "text": " bits.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T9P/UGo06BfudKxssw+dAz0NVrK/2lQDAuRuO742JJK/64g52dvaVysefqF9dOuu7GlAbkpOYRJnLnNgBB4O3yDv5UjZAnScpz6h1Aub1XtqKrr6Oj0vt/A4="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 288,
+    "totalTokenCount": 16541,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "d1rfatupC8y90r4Puf7N0Qg"
+}

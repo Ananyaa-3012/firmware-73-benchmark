@@ -1,0 +1,7 @@
+algo,mean,std,min,max,count,cls
+3des,0.95,,0.95,0.95,1,block
+RC2,0.92,,0.92,0.92,1,block
+RC5,0.95,,0.95,0.95,1,block
+RC6,0.95,,0.95,0.95,1,block
+a51,0.78,,0.78,0.78,1,stream
+adler32,0.0,,0.0,0.0,1,other

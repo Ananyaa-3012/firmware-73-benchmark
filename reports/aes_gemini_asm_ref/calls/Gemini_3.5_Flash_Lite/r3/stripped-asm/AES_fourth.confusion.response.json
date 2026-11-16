@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-like SubBytes/"
+          },
+          {
+            "text": "ShiftRows/MixColumns round transformation combined with custom non-linear mixing and bit-permutation structures operating on 16-byte"
+          },
+          {
+            "text": " state blocks.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence"
+          },
+          {
+            "text": "\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent"
+          },
+          {
+            "text": "\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"just"
+          },
+          {
+            "text": "ification\": \"Key schedule expansion / cipher round logic mixing state bytes via XOR and S-box lookups (DAT_0"
+          },
+          {
+            "text": "0104040).\"\n    },\n    {\n      \"addr\": \"0x00"
+          },
+          {
+            "text": "101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_"
+          },
+          {
+            "text": "data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n"
+          },
+          {
+            "text": "      \"justification\": \"Complex conditional operations (cmove) and byte rotations driven by bitmask extractions (pmovms"
+          },
+          {
+            "text": "kb).\"\n    },\n    {\n      \"addr\": \"0x00101562"
+          },
+          {
+            "text": "\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"SIM"
+          },
+          {
+            "text": "D bit-interleaving using unpack, blend (pandn/por), and shuffle instructions (pshufb equivalents"
+          },
+          {
+            "text": ").\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \""
+          },
+          {
+            "text": "analysis\": \"High non-linearity due to AES S-box lookups, conditional branches based on bitmasks, and"
+          },
+          {
+            "text": " complex SIMD bit shuffles. Key schedule and state expansion are handled indirectly via memory buffers, demonstrating strong structural cryptographic properties"
+          },
+          {
+            "text": " without exposing raw keys.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TDnaFWnWjiyaunoasUJ2+PiHTPzCuQUTX/wboxpb09istBo4yRks++0nU2yLaO75xBj3Qud7p1exPZnb4uC0Q6ySS+Bh2BcFtuyegX7FevIH86dO+sGBYoko="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 452,
+    "totalTokenCount": 16105,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Px3jasfrH--y694PjoD0gAI"
+}

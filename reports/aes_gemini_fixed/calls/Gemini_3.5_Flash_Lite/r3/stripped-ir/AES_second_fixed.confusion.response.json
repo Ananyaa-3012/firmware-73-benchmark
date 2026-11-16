@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 encryption"
+          },
+          {
+            "text": " routine implemented with explicit S-box substitution (array @7), MixColumns/ShiftRows/AddRoundKey operations, and an"
+          },
+          {
+            "text": " expanded key derivation loop (@13).\",\n  \"confusion_score\": 0.95,\n  \"key"
+          },
+          {
+            "text": "_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@"
+          },
+          {
+            "text": "7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Substitution"
+          },
+          {
+            "text": " box (S-box) implemented as a 256-byte static lookup table providing cryptographic non-linearity.\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 10,\n      \"justification\": \"Key schedule expansion routine generating round keys via iterative byte rotations,"
+          },
+          {
+            "text": " S-box lookups, and round constant XORs.\"\n    }\n  ],\n  \"justification\": {\n    \""
+          },
+          {
+            "text": "linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128"
+          },
+          {
+            "text": " block cipher algorithm featuring multi-round S-box substitutions, MixColumns matrix operations, and an explicit key schedule. Key dependence"
+          },
+          {
+            "text": " is classified as INDIRECT because round keys are derived and pre-expanded into internal buffers prior to application.\"\n  }\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TSQjAU8zSncWzpM+eSx4Cp1FAa8iPVLblOUSNljeolhOSqhqYyEVffFVOYBfw3IwpR9uaswgbjuKjFYrDY9dZyp/fj36v3s2Lo6k8HPRSCz2HP0HLypNzSew="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 349,
+    "totalTokenCount": 37457,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "jrXhauDvGbCi694P_quvoQ4"
+}

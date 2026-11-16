@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "54f8bb073c6f1b0ed6484fb4feb9815abcd23873e80aa312291ae0b9999f4686",
+  "prompt_chars": 66619,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption / Key Schedule: f(state, key) = AddRoundKey(State, ExpandedKey) followed by 10 rounds of SubBytes, ShiftRows, MixColumns (or final ShiftRows), and AddRoundKey, utilizing an S-box lookup table and Galois Field arithmetic operations.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@S_box\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 255,\n      \"justification\": \"Non-linear substitution box (S-box) byte substitutions providing high algebraic complexity.\"\n    },\n    {\n      \"location\": \"AES_Process_aes\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Round-based mixing using Galois Field multiplication and bit shifts (MixColumns).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an explicit AES-128 encryption algorithm containing S-box lookups, Galois field mixing, and state iterations. Secret key material ('Original_Key', 'g_W_key') is explicitly present and non-linearly combined via key scheduling and round-key XORs.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an explicit AES-128 encryption algorithm containing S-box lookups, Galois field mixing, and state iterations. Secret key material ('Original_Key', 'g_W_key') is explicitly present and non-linearly combined via key scheduling and round-key XORs.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 35176,
+    "candidatesTokenCount": 367,
+    "totalTokenCount": 35543,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35176
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 44.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:21:34+00:00"
+}

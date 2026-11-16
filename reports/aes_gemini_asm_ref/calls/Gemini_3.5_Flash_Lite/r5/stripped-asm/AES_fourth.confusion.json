@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+  "prompt_chars": 26266,
+  "answer": "```json\n{\n  \"f_x\": \"AES_encrypt_round_or_similar_block_cipher(input_state, key_schedule)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Key schedule expansion / linear mixing operations.\"\n    },\n    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box lookups (SubBytes/MixColumns equivalent) implementing non-linear diffusion.\"\n    },\n    {\n      \"addr\": \"0x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte-wise additions and arithmetic rounds providing diffusion.\"\n    },\n    {\n      \"addr\": \"0x00101562\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Complex bit-shuffling, packing, and masking using SIMD instructions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a block cipher structure featuring S-box lookups, bit permutations, and non-linear algebraic mixing layers. Key dependence is INDIRECT due to pre-expanded key schedules and table-driven transformations.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a block cipher structure featuring S-box lookups, bit permutations, and non-linear algebraic mixing layers. Key dependence is INDIRECT due to pre-expanded key schedules and table-driven transformations.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 474,
+    "totalTokenCount": 16127,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:20:25+00:00"
+}

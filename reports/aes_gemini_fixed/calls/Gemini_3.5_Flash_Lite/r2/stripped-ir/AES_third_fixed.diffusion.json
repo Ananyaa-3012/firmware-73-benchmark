@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "91469c822ed3ab8bbee99ddb1e766694d782edd768eba529e65fe7defdc1ce9e",
+  "prompt_chars": 71978,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"xored bytes from lookup tables and state\",\n      \"spread\": \"Single input bit cascades across all 128 output bits through multi-round mix.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\",\n      \"what\": \"matrix multiplication and modular addition layers\",\n      \"spread\": \"Multiplies byte states propagating bit changes thoroughly across full block.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@17\",\n      \"what\": \"shufflevector and table-driven byte permutations\",\n      \"spread\": \"Positions input bits across divergent indices maximizing avalanche effect.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Wide avalanche dependency spread via 10-stage iterative linear mixing and S-box lookup.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Wide avalanche dependency spread via 10-stage iterative linear mixing and S-box lookup."
+  },
+  "usage": {
+    "promptTokenCount": 37807,
+    "candidatesTokenCount": 284,
+    "totalTokenCount": 38091,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37807
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:41:49+00:00"
+}

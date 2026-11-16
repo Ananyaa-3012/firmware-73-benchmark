@@ -1,0 +1,61 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_key": "gemini-3.5-flash-lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "run_num": 3,
+  "num_algos": 3,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_first_fixed",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.85,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round substitution-permutation network (SPN) cipher operating on a 16-byte state. It exhibits high structural confusion via data-dependent lookups, non-linear mixing, and modular arithmetic. The key input (@0) is explicitly mixed into the state during each round, yielding strong key dependence.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"Iterative application of 10 rounds of state transformation function @7. Each round mixes block state @1 with key/constant data @0 using matrix-like multiplication/addition steps (@8) combined with data-dependent index permutation and byte substitution (@9), interlaced with vector addition constants.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies bytes of state and key material iteratively across the block, creating non-linear algebraic combinations.\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Performs bit-shifts, masked bitwise operations, and indirect pointer offsets based on state values to substitute bytes.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round substitution-permutation network (SPN) cipher operating on a 16-byte state. It exhibits high structural confusion via data-dependent lookups, non-linear mixing, and modular arithmetic. The key input (@0) is explicitly mixed into the state during each round, yielding strong key dependence.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Multi-round substitution-permutation network achieving strong avalanche across all output bits.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Multiplications and additions combining state and key bytes\",\n      \"spread\": \"Each input byte influences multiple output bytes across rounds\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\": \"Shift, XOR, and indexed loads for state permutation\",\n      \"spread\": \"Spreads bit values via data-dependent table/array indexing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Iterative sequence of mixing and permutation functions\",\n      \"spread\": \"Multiple rounds ensure full avalanche across the 128-bit block\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round substitution-permutation network achieving strong avalanche across all output bits.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "e47ca648a306f0ed945574da718b320d0f074a39dbed2b02b8cce1480aebbeeb"
+    },
+    {
+      "filename": "AES_second_fixed",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 block cipher algorithm featuring multi-round S-box substitutions, MixColumns matrix operations, and an explicit key schedule. Key dependence is classified as INDIRECT because round keys are derived and pre-expanded into internal buffers prior to application.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-128 encryption routine implemented with explicit S-box substitution (array @7), MixColumns/ShiftRows/AddRoundKey operations, and an expanded key derivation loop (@13).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Substitution box (S-box) implemented as a 256-byte static lookup table providing cryptographic non-linearity.\"\n    },\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Key schedule expansion routine generating round keys via iterative byte rotations, S-box lookups, and round constant XORs.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 block cipher algorithm featuring multi-round S-box substitutions, MixColumns matrix operations, and an explicit key schedule. Key dependence is classified as INDIRECT because round keys are derived and pre-expanded into internal buffers prior to application.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "AES-like round transformations provide strong structural diffusion with high avalanche potential across multiple rounds.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"16-byte state matrix multiplication via mul and add\",\n      \"spread\": \"Each input byte influences every output byte via cascading matrix rows.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@13\",\n      \"what\": \"SubBytes, ShiftRows, and MixColumns loop iterations\",\n      \"spread\": \"Multi-stage XOR mixing and S-box lookups cause complete avalanche spread across state.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@16\",\n      \"what\": \"Byte transposition and indexed lookups\",\n      \"spread\": \"Rearranges bytes based on values, amplifying bit dependencies across vector.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES-like round transformations provide strong structural diffusion with high avalanche potential across multiple rounds.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "ad88f9cac8876bc824ab66ef2262e784e13b3591a76b59809543a1486ebbd83b"
+    },
+    {
+      "filename": "AES_third_fixed",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.95,
+      "key_dependence": "INDIRECT",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements AES-128 with high algebraic complexity, utilizing S-box substitutions, MixColumns, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are pre-expanded and loaded from memory structures (@11) rather than injected as explicit parameters.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-128 Encryption/Decryption implementation containing SubBytes (using a 256-byte S-box table @10), ShiftRows (permutation functions), MixColumns (finite field multiplication over GF(2^8) via conditional shifts/XORs), and AddRoundKey (XOR mixing with expanded key schedule stored in @11).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@10\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Non-linear Substitution Box (SubBytes) implemented via array indexing into a 256-byte constant table.\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Multi-round iterative block cipher structure featuring state permutations, MixColumns arithmetic, and round key injection.\"\n    },\n    {\n      \"location\": \"@16\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AddRoundKey step applying bitwise XOR operations between the cipher state and pre-expanded key material.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements AES-128 with high algebraic complexity, utilizing S-box substitutions, MixColumns, and iterative round transformations. Key dependence is classified as INDIRECT because the round keys are pre-expanded and loaded from memory structures (@11) rather than injected as explicit parameters.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "137f71424f5ce429905437bbdf0276b27ad348c63796e8ad9f2bf3e9f574d8f0",
+      "diffusion_score": 0.95,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Full AES-like cipher implementation exhibiting exceptionally strong structural diffusion and avalanche potential across 10 rounds.",
+      "diffusion_raw_output": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"AES SubBytes, ShiftRows, and MixColumns\",\n      \"spread\": \"Single input byte propagates across multiple columns and rounds.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%116\",\n      \"what\": \"10-round iterative mixing loop\",\n      \"spread\": \"Bit dependencies avalanche to all output bytes through substitution and mixing.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@16\",\n      \"what\": \"Matrix multiplication and XOR mixing\",\n      \"spread\": \"Linear combinations spread input bit changes to entire block.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-like cipher implementation exhibiting exceptionally strong structural diffusion and avalanche potential across 10 rounds.\"\n}",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "91469c822ed3ab8bbee99ddb1e766694d782edd768eba529e65fe7defdc1ce9e"
+    }
+  ]
+}

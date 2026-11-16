@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"diffusion_score\": 0.92"
+          },
+          {
+            "text": ",\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      "
+          },
+          {
+            "text": "\"type\": \"linear_mixing\",\n      \"location\": \"%43, %44, %45"
+          },
+          {
+            "text": ", %46, %67, %68, %69, %70\",\n      \""
+          },
+          {
+            "text": "what\": \"Multiple byte loads from state array combined via XOR with S-box table lookups.\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Single input byte propagates across multiple output bytes via table index lookup and XOR chains.\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"type\": \"arithmetic_mixing\",\n      \"location\": \"%103, %104, %121"
+          },
+          {
+            "text": ", %128, %136\",\n      \"what\": \"Vector multiplication by 3, additions"
+          },
+          {
+            "text": ", and conditional bit shifts.\",\n      \"spread\": \"Linear and conditional arithmetic over 16-byte vectors spreads bit changes"
+          },
+          {
+            "text": " across adjacent lanes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%10"
+          },
+          {
+            "text": "0 (loop), %246\",\n      \"what\": \"Multi-round iterative updates combined with shufflevector"
+          },
+          {
+            "text": " permutations.\",\n      \"spread\": \"Ten iterative rounds plus permutation ensure an input bit avalanche affects nearly all output bits.\"\n    "
+          },
+          {
+            "text": "}\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+"
+          },
+          {
+            "text": ")\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11"
+          },
+          {
+            "text": "\n  },\n  \"summary\": \"Multi-round iterative structure featuring substitution, XOR diffusion networks, and vector arithmetic"
+          },
+          {
+            "text": " providing strong avalanche spreading.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tohe8L5iONRblGnofKlIJC0NJ0ixFrnY+/YXsETtzheJLjE6FEHNRcUZi3LHIm3zOb5qon9fKNFicG7SkdyzYfbYYUxRGRIVY+pPtBe1G7w7/TEnBbddyYXo="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16454,
+    "candidatesTokenCount": 368,
+    "totalTokenCount": 16822,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "FFvfap2dJqGR694Pq7e_4Aw"
+}

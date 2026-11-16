@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "af472d6f4afc56555e51979e360335cb42883da4a82d671fe253a0f2d00946a2",
+  "prompt_chars": 28394,
+  "answer": "```json\n{\n  \"f_x\": \"f(x) = IteratedRounds(x, K) where Round_i(x) = ShiftRows(paddb(AddRoundKey(x, K), C_i))\",\n  \"confusion_score\": 0.90,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x101150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Unrolled 10-round iterative mixing structure applying non-linear key mixing, SIMD byte addition, and row permutations.\"\n    },\n    {\n      \"addr\": \"0x101380\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"8-bit multiplication instruction (mul) multiplying state bytes by round key bytes.\"\n    },\n    {\n      \"addr\": \"0x101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte value from data state masked with 0x03 is used directly as array index for indexing state buffer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) combines byte-level multiplications in key mixing with data-dependent indirect index lookups in ShiftRows across 10 unrolled rounds. Direct key byte arithmetic with key register rsi confirms strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(x) combines byte-level multiplications in key mixing with data-dependent indirect index lookups in ShiftRows across 10 unrolled rounds. Direct key byte arithmetic with key register rsi confirms strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15536,
+    "candidatesTokenCount": 434,
+    "totalTokenCount": 17997,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15536
+      }
+    ],
+    "thoughtsTokenCount": 2027,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 12.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:46:37+00:00"
+}

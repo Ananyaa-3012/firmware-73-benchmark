@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \""
+          },
+          {
+            "text": "what\": \"S_box substitution combined with xor across byte columns\",\n      \"spread\": \"Non-linear S"
+          },
+          {
+            "text": "-box lookup combined with XOR cascades avalanche input bits across entire state.\"\n    },\n    {\n      \"type"
+          },
+          {
+            "text": "\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101260\",\n      \"what\":"
+          },
+          {
+            "text": " \"Repeated additions, bitwise tests, and conditional moves on state vectors\",\n      \"spread\": \"Arithmetic additions"
+          },
+          {
+            "text": " and conditional masks propagate individual bit changes to multiple output bytes.\"\n    },\n    {\n      \"type\": \"cascade\","
+          },
+          {
+            "text": "\n      \"addr\": \"0x00101535\",\n      \"what\": \"Multi-round"
+          },
+          {
+            "text": " iterative subkey additions and bit shuffle operations\",\n      \"spread\": \"Iterative round loops mix state bytes completely, ensuring full avalanche"
+          },
+          {
+            "text": " effect across output blocks.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \""
+          },
+          {
+            "text": "many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages"
+          },
+          {
+            "text": "\": 10\n  },\n  \"summary\": \"AES cipher implementation featuring complete structural diffusion via S-box substitution"
+          },
+          {
+            "text": ", linear mixing, and multi-stage key additions achieving full bit-dependency spread.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TTlGy9ILfFq+xUbQ13O3YDznOuADJ23aEM/ZyyHkLpfghpwzdBc7s4/FEuKIoam0hGm2Ub7mQBiLNMO2Cg91xSNpzdbyJPG2XOWodIrvRRJE6ctKDPWt/VXI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 346,
+    "totalTokenCount": 15452,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Eh3jarvGAdiL694P5s3f8Q4"
+}

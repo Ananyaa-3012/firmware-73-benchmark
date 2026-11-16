@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption routine: applies AddRoundKey, SubBytes (using the AES S-box at global @7), ShiftRows, and MixColumns over 10 rounds, incorporating a key expansion schedule visible in function @13.\",\n  \"confusion_score\": 0.98,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"function @13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Performs key schedule expansion with rotational XOR and S-box lookups.\"\n    },\n    {\n      \"location\": \"function @16\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Implements ShiftRows/MixColumns permutations via array lookups and bit shifts.\"\n    },\n    {\n      \"location\": \"function @15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs GF(2^8) arithmetic multiplications used in custom mixing rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cryptographic cipher with S-box substitutions, MixColumns, and round iterations. It exhibits extremely high structural complexity and non-linearity, categorized as INDIRECT key dependence due to the use of pre-expanded round keys derived from external inputs.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.98,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cryptographic cipher with S-box substitutions, MixColumns, and round iterations. It exhibits extremely high structural complexity and non-linearity, categorized as INDIRECT key dependence due to the use of pre-expanded round keys derived from external inputs.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 425,
+    "totalTokenCount": 37533,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:41:22+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"diffusion_score\": 0.95"
+          },
+          {
+            "text": ",\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      "
+          },
+          {
+            "text": "\"type\": \"linear_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what"
+          },
+          {
+            "text": "\": \"Multiplies and adds bytes across key and state buffers\",\n      \"spread\": \"Single input byte propagates into multiple adjacent"
+          },
+          {
+            "text": " state bytes via sequential dependent adds/muls\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"location\": \"@AES_Process\",\n      \"what\": \"Repeated rounds alternating AddRoundKey and vector sh"
+          },
+          {
+            "text": "uffles\",\n      \"spread\": \"Feedback loop ensures full 128-bit block avalanche where every output bit depends on every input bit"
+          },
+          {
+            "text": "\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many"
+          },
+          {
+            "text": "(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Multi-stage block cipher routine providing extensive avalanche and strong bit-dependency spread across all"
+          },
+          {
+            "text": " bytes.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TjcL0enfK8ATKJ181/TWUZ09gIJ0vwNPP7G1R5XQQggRVBMlV0gtkoYcKD52FpUTRBIntUCRfKFi80096jqGNhtZ+gHZ8lQM8LeMB9XAfUmKWQBejevKuhAg="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 248,
+    "totalTokenCount": 16754,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "qGHfaoL9Abqk694P_o2p0AY"
+}

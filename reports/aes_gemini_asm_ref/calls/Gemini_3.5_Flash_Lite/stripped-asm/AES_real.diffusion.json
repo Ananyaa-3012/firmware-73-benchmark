@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9",
+  "prompt_chars": 29108,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101482\",\n      \"what\": \"AES SubBytes, ShiftRows, MixColumns rounds\",\n      \"spread\": \"Single input byte affects entire state via nonlinear S-box and linear mixing.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001015bb\",\n      \"what\": \"Galois field multiplication xtime operations\",\n      \"spread\": \"Bit changes propagate across neighboring columns via polynomial arithmetic.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101834\",\n      \"what\": \"XOR round key addition across 16 bytes\",\n      \"spread\": \"Mixes key bits into every byte of the cryptographic state matrix.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting maximal avalanche effect and strong bit-dependency spread across all rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES cipher implementation exhibiting maximal avalanche effect and strong bit-dependency spread across all rounds."
+  },
+  "usage": {
+    "promptTokenCount": 16978,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 17292,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16978
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 6.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:14:05+00:00"
+}

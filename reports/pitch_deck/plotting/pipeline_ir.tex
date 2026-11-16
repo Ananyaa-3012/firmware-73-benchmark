@@ -1,0 +1,53 @@
+% IR pipeline of the 73-program benchmark, as a standalone TikZ figure.
+% Compile:  pdflatex pipeline_ir.tex   (or upload to Overleaf)  ->  pipeline_ir.pdf
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\definecolor{accent}{HTML}{F26A21}   % deck orange
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{soft}{HTML}{FDEBDD}
+\definecolor{muted}{HTML}{5C5C5C}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\small, text=ink,
+    node distance=7mm and 9mm,
+    box/.style={draw=accent, line width=0.9pt, rounded corners=3pt, fill=white,
+                align=center, minimum height=15mm, text width=27mm, inner sep=4pt},
+    llm/.style={box, fill=soft, text width=30mm},
+    note/.style={font=\sffamily\scriptsize, text=muted, align=center},
+    arrow/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=ink},
+  ]
+
+  % ---------------- row 1: preparing the input
+  \node[box] (src)  {\textbf{C program}\\[1pt]\scriptsize 73 programs\\\scriptsize (32 block ciphers, 41 others)};
+  \node[box, right=of src] (bin)  {\textbf{Binary}\\[1pt]\scriptsize compiled at -O3\\\scriptsize stripped / unstripped};
+  \node[box, right=of bin] (ir)   {\textbf{LLVM IR}\\[1pt]\scriptsize lifted from the binary\\\scriptsize by RetDec};
+  \node[box, right=of ir]  (fn)   {\textbf{Target function}\\[1pt]\scriptsize entry function +\\\scriptsize the functions it calls};
+
+  % ---------------- row 2: analysis by the LLM
+  \node[box, below=16mm of fn]  (prompt) {\textbf{Prompt}\\[1pt]\scriptsize system prompt + IR\\\scriptsize confusion / diffusion};
+  \node[llm, left=of prompt]    (model)  {\textbf{LLM}\\[2pt]\scriptsize 1.\ reconstruct as pseudocode\\\scriptsize 2.\ structural analysis\\\scriptsize 3.\ score 0--1\\\scriptsize 4.\ explain the score};
+  \node[box, left=of model]     (out)    {\textbf{Output (JSON)}\\[1pt]\scriptsize confusion score\\\scriptsize diffusion score\\\scriptsize reasoning};
+  \node[box, left=of out]       (ana)    {\textbf{Analysis}\\[1pt]\scriptsize scores per model\\\scriptsize run-to-run variance};
+
+  % ---------------- arrows
+  \draw[arrow] (src) -- node[note, above] {compile} (bin);
+  \draw[arrow] (bin) -- node[note, above] {RetDec} (ir);
+  \draw[arrow] (ir)  -- node[note, above] {extract} (fn);
+  \draw[arrow] (fn)  -- (prompt);
+  \draw[arrow] (prompt) -- (model);
+  \draw[arrow] (model)  -- (out);
+  \draw[arrow] (out)    -- (ana);
+
+  % repeat loop over the LLM call
+  \draw[arrow] (model.south east) ++(0,0) .. controls +(0.4,-0.9) and +(-0.4,-0.9) .. (model.south west)
+        node[note, pos=0.5, below=1pt] {repeated 5 times, same input};
+
+  % stage labels
+  \node[note, font=\sffamily\scriptsize\bfseries, text=accent, above=2mm of src.north west, anchor=south west] {PREPARING THE INPUT};
+  \node[note, font=\sffamily\scriptsize\bfseries, text=accent, above=2mm of ana.north west, anchor=south west] {ANALYSIS BY THE LLM};
+\end{tikzpicture}
+\end{document}

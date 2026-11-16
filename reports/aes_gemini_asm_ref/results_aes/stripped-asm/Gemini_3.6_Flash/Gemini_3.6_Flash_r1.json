@@ -1,0 +1,45 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_key": "gemini-3.6-flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "run_num": 1,
+  "num_algos": 2,
+  "incomplete_algos": [],
+  "is_partial": false,
+  "source": "AI Studio API (code/aes_gemini_run.py)",
+  "results": [
+    {
+      "filename": "AES_real",
+      "main_type": "Block Cipher",
+      "confusion_score": 0.95,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements full AES-128 encryption. High structural confusion stems from non-linear S-Box substitutions (DAT_00104040) and repeated Galois Field mixing across 10 rounds. Key dependence is STRONG, as the raw 16-byte key ('nguyenvanminh107') is explicitly passed, expanded, and injected into every round.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES_128_Encrypt(State = '1234567891234567', Key = 'nguyenvanminh107')\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101440\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"AES-128 key expansion generating 11 round keys using S-Box substitution and round constants (Rcon).\"\n    },\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"SubBytes step indexing into the 256-byte AES S-Box table (DAT_00104040) for non-linear substitution.\"\n    },\n    {\n      \"addr\": \"0x001015a5\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns linear field multiplication over GF(2^8) via xtime conditional polynomial reduction (XOR 0x1B).\"\n    },\n    {\n      \"addr\": \"0x00101843\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Main round loop repeating SPN transformations across 10 rounds with AddRoundKey XORs.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements full AES-128 encryption. High structural confusion stems from non-linear S-Box substitutions (DAT_00104040) and repeated Galois Field mixing across 10 rounds. Key dependence is STRONG, as the raw 16-byte key ('nguyenvanminh107') is explicitly passed, expanded, and injected into every round.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+      "diffusion_score": 1.0,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Full AES-128 block cipher achieving complete structural diffusion through repeated non-linear substitution, MixColumns linear mixing, and 10 round cascades.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x10160a\",\n      \"what\": \"State bytes combined via GF(2^8) MixColumns polynomial multiplication\",\n      \"spread\": \"Single input bit diffuses across four output column bytes\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x1014ef\",\n      \"what\": \"AES S-box non-linear byte substitution using lookup table\",\n      \"spread\": \"Input byte bits non-linearly affect all bits of substituted byte\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x101843\",\n      \"what\": \"Ten AES round iterations combining SubBytes, ShiftRows, and MixColumns\",\n      \"spread\": \"Single input bit change diffuses across all 128 output block bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 block cipher achieving complete structural diffusion through repeated non-linear substitution, MixColumns linear mixing, and 10 round cascades.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "983db02f26ad0070f3c2ac9e8f9386e61e4c186a3d6d2a573570c5a45666bff9"
+    },
+    {
+      "filename": "AES_fourth",
+      "main_type": "AES look-alike",
+      "confusion_score": 0.9,
+      "key_dependence": "STRONG",
+      "confusion_justification": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES-style block cipher featuring full key expansion (S-box table lookups + Rcon) and 10 round transformations with non-linear finite field modular arithmetic and conditional reductions. Key reliance is STRONG as the raw key is explicitly expanded and mixed per round.\"}",
+      "confusion_raw_output": "```json\n{\n  \"f_x\": \"AES-like block cipher encryption: f(x, K) = FinalRound( IterativeRounds( AddRoundKey(x, RK_0), RK_{1..9} ) ), where RK = KeyExpand(K, SBox, Rcon)\",\n  \"confusion_score\": 0.90,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x1011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Key schedule expansion uses non-linear AES S-box lookup table DAT_00104040 indexed by key bytes.\"\n    },\n    {\n      \"addr\": \"0x101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"10-round iterative mixing transformation operating on 128-bit SIMD registers with round key additions.\"\n    },\n    {\n      \"addr\": \"0x101274\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Conditional finite field GF(2^8) polynomial reduction via CMOVE based on high-bit mask extracted from state byte.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES-style block cipher featuring full key expansion (S-box table lookups + Rcon) and 10 round transformations with non-linear finite field modular arithmetic and conditional reductions. Key reliance is STRONG as the raw key is explicitly expanded and mixed per round.\"\n  }\n}\n```",
+      "confusion_status": "done",
+      "confusion_prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+      "diffusion_score": 1.0,
+      "diffusion_level": "STRONG",
+      "diffusion_summary": "Multi-round cipher implementation with MixColumns-like byte linear mixing, substitution, and permutation achieves full global bit diffusion across the state.",
+      "diffusion_raw_output": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x101260\",\n      \"what\": \"State byte arithmetic mixing with conditional shifts and additions\",\n      \"spread\": \"Diffuses single input byte modifications across four column bytes per round\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x10158e\",\n      \"what\": \"SIMD byte and word shuffles using pshuflw, pshufhw, and pshufd\",\n      \"spread\": \"Permutes byte lanes across the entire 128-bit vector register state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x101544\",\n      \"what\": \"Iterative round loop combining byte mixing and round key additions\",\n      \"spread\": \"Cascades local column diffusion into full global diffusion across nine rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 9\n  },\n  \"summary\": \"Multi-round cipher implementation with MixColumns-like byte linear mixing, substitution, and permutation achieves full global bit diffusion across the state.\"\n}\n```",
+      "diffusion_status": "done",
+      "diffusion_prompt_sha256": "7113c459d0a079f198d40abda278feced4a4e00efd01ef6753e95a77b99d8a00"
+    }
+  ]
+}

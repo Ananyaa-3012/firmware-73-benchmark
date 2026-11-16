@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00101190\",\n      \"what\": \"rcx state"
+          },
+          {
+            "text": " bytes combined with xor\",\n      \"spread\": \"Single bit flipped in input column cascades into row-wide xor diff"
+          },
+          {
+            "text": "s.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\":"
+          },
+          {
+            "text": " \"0x00101245\",\n      \"what\": \"xmm1, xmm"
+          },
+          {
+            "text": "2 vector addition cascade\",\n      \"spread\": \"Byte additions and conditional shifts multiply bit dependencies across vector lanes.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158"
+          },
+          {
+            "text": "e\",\n      \"what\": \"xmm0/xmm1 pshufw, pshufd"
+          },
+          {
+            "text": ", pand/por shuffling\",\n      \"spread\": \"Bit shuffling and mask operations thoroughly mix bytes across whole 128-bit blocks"
+          },
+          {
+            "text": ".\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many"
+          },
+          {
+            "text": "(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\":"
+          },
+          {
+            "text": " 10\n  },\n  \"summary\": \"Heavy cryptographic-style mixing using XOR cascades, vector additions, and bit"
+          },
+          {
+            "text": "/byte permutations ensuring complete avalanche spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TuXWycOfVAFIyAHLbcpvPnRPmN1UnExnaq215bJllojch+i6q7rYdgAWJshDADJM/yQdeeYbyJcQj+ZO7G+j2NF7TNWQX/u7FlcK0h4J5/6vnTYzQ5aJg9rw="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15601,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 15937,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15601
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "nR3jarTWFoPt694PpKnwyA0"
+}

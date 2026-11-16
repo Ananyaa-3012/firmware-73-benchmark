@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"linear_mixing\",\n      \"location\": \"%AES_AddRoundKey\",\n      \"what\": \"multi"
+          },
+          {
+            "text": "plication and addition combinations of state and key bytes\",\n      \"spread\": \"Linear combinations spread input bit changes across entire"
+          },
+          {
+            "text": " columns.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%AES_Process"
+          },
+          {
+            "text": "_aes\",\n      \"what\": \"S_box lookups combined with multi-bit xor operations\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Non-linear substitution cascades into wide xor mixing over 10 rounds.\"\n    }\n  ],\n  \""
+          },
+          {
+            "text": "metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"AES implementation featuring strong avalanche properties, non-linear S-box substitutions, and extensive multi-round linear mixing"
+          },
+          {
+            "text": ".\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TlEcrgvjgIoCQqOnGx1xh5Nd7caPI6NW8O1vpqkI3l3/skEYqXo10jkhW6IsMaX11TT3a5XwvWqI99YBwghL/+kYqWgKsXYwvtPbuXwEgzsxNvr1Z3GqsG2Y="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 35091,
+    "candidatesTokenCount": 247,
+    "totalTokenCount": 35338,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35091
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "hXLfaryUC-_z3LUP9o3x2Q4"
+}

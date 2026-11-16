@@ -1,0 +1,110 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing Assembly Code**\n\nOkay, I'm now digging into the x86 assembly. I've located the entry point, `FUN_001018a0`, and it's printing some bytes. My focus is on the structural confusion and any signs of key dependencies within this. I need to figure out where data is coming from to ascertain how the output bytes are generated, and what that data indicates.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Unraveling Dependencies**\n\nI've been analyzing the core round function, `FUN_00101150`. It iterates, applying byte-wise multiplications and a data-dependent permutation. I see the key, \"nguyenvanminh107,\" used directly in `FUN_00101380`, which performs these multiplications. The quadratic non-linear nature of `mul` instructions and the data-dependent lookup in `FUN_00101760` suggest strong structural confusion. My focus now is on how these elements interact across the rounds to establish a clear structural picture.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Assessing Round Structure**\n\nI'm now zeroing in on the specific operations within each round. The `FUN_00101380` function combines modular arithmetic with the key, and I see how it interacts with the state via multiplications and additions, making the key dependency very strong. I've characterized the round's functionality as a multi-round cipher structure, with key mixing, SIMD additions, and state permutation. The confusion score, due to byte multiplications and data-dependent lookups, appears high, maybe 0.90.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n  \"f_x\": \"S = State (16 bytes),"
+          },
+          {
+            "text": " K = Key (16 bytes)\\nFor round r in 1..10:\\n  S = MixKey"
+          },
+          {
+            "text": "(S, K)   // FUN_00101380: non-linear byte multiplications and additions"
+          },
+          {
+            "text": " with K\\n  S = S + 0xFD       // byte-wise addition with constant vector\\n  S"
+          },
+          {
+            "text": " = Permute(S)     // FUN_00101760: data-dependent state indexing and"
+          },
+          {
+            "text": " byte substitution\\nreturn S\",\n  \"confusion_score\": 0.88,\n  \"key_dependence_evidence\":"
+          },
+          {
+            "text": " \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x10"
+          },
+          {
+            "text": "1150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent"
+          },
+          {
+            "text": "\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"just"
+          },
+          {
+            "text": "ification\": \"Iterated multi-round structure unrolling key-mixing arithmetic, SIMD constant additions, and data-dependent permutation.\""
+          },
+          {
+            "text": "\n    },\n    {\n      \"addr\": \"0x101380\",\n      \""
+          },
+          {
+            "text": "pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_"
+          },
+          {
+            "text": "linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte-wise 8"
+          },
+          {
+            "text": "-bit multiplications between state and key bytes introduce quadratic non-linear terms.\"\n    },\n    {\n      \""
+          },
+          {
+            "text": "addr\": \"0x101760\",\n      \"pattern\": \"data_dependent_lookup\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 2,\n      \"justification\": \"Data-dependent memory indexing based on state byte values to permute byte"
+          },
+          {
+            "text": " locations within state buffer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-"
+          },
+          {
+            "text": "LINEAR\",\n    \"analysis\": \"The state undergoes iterated rounds combining non-linear byte multiplications with key K (FUN"
+          },
+          {
+            "text": "_00101380), byte additions, and data-dependent state permutation (FUN_00"
+          },
+          {
+            "text": "101760). Explicit parameter passing and direct multiplicative interaction with key array bytes prove STRONG key dependence and high"
+          },
+          {
+            "text": " structural confusion.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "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"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 528,
+    "totalTokenCount": 18792,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "thoughtsTokenCount": 2212,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "g8LiatPwNOGr694P77Wp4Qk"
+}

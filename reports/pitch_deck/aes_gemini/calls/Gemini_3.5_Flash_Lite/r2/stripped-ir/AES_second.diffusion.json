@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "f73fd066a508b68ef5eaed646d6f8c1d9e062e62943d57d848a02b150692f848",
+  "prompt_chars": 64822,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@13\",\n      \"what\": \"S-box lookups, XOR mixing, and GF(2^8) multiplications\",\n      \"spread\": \"Single input byte cascades into entire state matrix via multiple rounds.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"Multi-variable multiplications and additions across data blocks\",\n      \"spread\": \"Multiplies and accumulates input bits into multiple output bytes iteratively.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@14\",\n      \"what\": \"Repeated fastcc @15 calls combined with vector shuffles\",\n      \"spread\": \"Multi-stage feedback loop achieves complete avalanche across all 128 bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Full cryptographic-grade diffusion across multiple rounds, heavy mixing, and avalanche effect.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full cryptographic-grade diffusion across multiple rounds, heavy mixing, and avalanche effect."
+  },
+  "usage": {
+    "promptTokenCount": 34629,
+    "candidatesTokenCount": 304,
+    "totalTokenCount": 34933,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34629
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 13.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:10:59+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "d3f4f5a099fe608b7b7845478af65e733234819d25203def5bccb7137981087e",
+  "prompt_chars": 33242,
+  "answer": "```json\n{\n  \"f_x\": \"AES-like cipher implementation (Rijndael-128 key expansion and rounds): takes 16-byte state and applies SubBytes (via global S-box @7), ShiftRows-like data flow, MixColumns-like finite field arithmetic (GF(2^8) via conditional shifts/xor), and AddRoundKey over 10 iterative rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"function @12, basic block @8\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Implements the SubBytes transformation using indirect lookups into a 256-byte S-box array (@7).\"\n    },\n    {\n      \"location\": \"function @12, basic block @100\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs Galois Field multiplications (MixColumns equivalent) using conditional bit shifts and XOR operations.\"\n    },\n    {\n      \"location\": \"function @12, basic block @4\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Multi-round iterative block cipher structure combining byte substitutions, linear mixing, and round key additions.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 encryption routine featuring a non-linear S-box, finite field mixing, and multi-round state evolution. Key dependence is INDIRECT because key material (@8) is pre-loaded and mixed into rounds via structural block cipher operations without explicit inline key schedule injection.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 encryption routine featuring a non-linear S-box, finite field mixing, and multi-round state evolution. Key dependence is INDIRECT because key material (@8) is pre-loaded and mixed into rounds via structural block cipher operations without explicit inline key schedule injection.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16539,
+    "candidatesTokenCount": 490,
+    "totalTokenCount": 17029,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16539
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 21.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:16:07+00:00"
+}

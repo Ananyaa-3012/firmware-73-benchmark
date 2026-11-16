@@ -1,0 +1,12 @@
+algo,mean,std,min,max,count,cls
+aes_one_round,0.95,,0.95,0.95,1,block
+aha-mont64,0.96,,0.96,0.96,1,other
+blowfish,0.95,,0.95,0.95,1,block
+cast128,0.95,,0.95,0.95,1,block
+des,0.88,,0.88,0.88,1,block
+dragon,0.95,,0.95,0.95,1,stream
+firmware_rc4_encrypt_verse1,0.88,,0.88,0.88,1,stream
+grain,0.88,,0.88,0.88,1,stream
+kn_cipher,0.75,,0.75,0.75,1,block
+nettle-aes,0.88,,0.88,0.88,1,block
+redpike2,0.95,,0.95,0.95,1,block

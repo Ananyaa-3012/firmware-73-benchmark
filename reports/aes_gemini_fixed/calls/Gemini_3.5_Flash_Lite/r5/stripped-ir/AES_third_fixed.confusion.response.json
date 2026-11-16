@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 Encryption/"
+          },
+          {
+            "text": "Decryption implementation containing SubBytes (via 256-byte S-box @10), ShiftRows (@"
+          },
+          {
+            "text": "17), MixColumns (finite field multiplication), and AddRoundKey via expanded key schedule stored in @11.\","
+          },
+          {
+            "text": "\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"IN"
+          },
+          {
+            "text": "DIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"basic block %15\",\n      "
+          },
+          {
+            "text": "\"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \""
+          },
+          {
+            "text": "non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"S"
+          },
+          {
+            "text": "-box substitutions implemented as indexed lookups into global array @10.\"\n    },\n    {\n      \"location\": \"basic block"
+          },
+          {
+            "text": " %116\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent"
+          },
+          {
+            "text": "\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \""
+          },
+          {
+            "text": "justification\": \"Multi-round iterative block cipher execution (AES 10 rounds) mixing state and round keys.\""
+          },
+          {
+            "text": "\n    },\n    {\n      \"location\": \"basic block %215\",\n      \"pattern\": \"modular_"
+          },
+          {
+            "text": "arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n"
+          },
+          {
+            "text": "      \"degree\": 2,\n      \"justification\": \"Finite field multiplication (Galois Field GF(2^8"
+          },
+          {
+            "text": ")) used in MixColumns operation.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_"
+          },
+          {
+            "text": "assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete standard AES-128 cipher"
+          },
+          {
+            "text": ". It exhibits extremely high structural confusion via S-box lookups, ShiftRows, MixColumns, and iterative round mixing. Key dependence"
+          },
+          {
+            "text": " is classified as INDIRECT because state mixing heavily incorporates pre-expanded key material stored in global arrays rather than raw runtime arguments.\"\n  }\n}"
+          },
+          {
+            "text": "\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TjJVeG7rsamFQnM9kcZXWHUdDW39HeoLoCATrTsPcm4CunGgPHMbMtbSgLFIcAbkbQIuZu6t27ji5SXeGsN8+io8QJDeaYd2EBAZvtxKXHx61lVjd0NMuMxY="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37892,
+    "candidatesTokenCount": 452,
+    "totalTokenCount": 38344,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37892
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Yrbhaq6xJun1694PyNaUiAc"
+}

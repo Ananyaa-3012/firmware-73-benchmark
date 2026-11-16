@@ -1,0 +1,82 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 Encryption / Key"
+          },
+          {
+            "text": " Schedule core: processes state arrays using SubBytes via @S_box table lookups, ShiftRows/MixColumns-"
+          },
+          {
+            "text": "equivalent vector shift/arithmetic operations, and iterative key expansion (@key_schedule, @AES_Process) mixing @Original"
+          },
+          {
+            "text": "_Key into @data over 10 rounds.\",\n  \"confusion_score\": 0.95,\n  \"key_"
+          },
+          {
+            "text": "dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%"
+          },
+          {
+            "text": "8 through %47\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,"
+          },
+          {
+            "text": "\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non"
+          },
+          {
+            "text": "-linear byte substitution using the AES S-box (@S_box) loaded via zero-extended byte indices from key"
+          },
+          {
+            "text": "/state buffers.\"\n    },\n    {\n      \"location\": \"%AES_GetRoundKey.exit through"
+          },
+          {
+            "text": " %238\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Iter"
+          },
+          {
+            "text": "ative round-based mixing combining state vectors with expanded round keys using polynomial multiplication in GF(2^8) and XOR operations"
+          },
+          {
+            "text": ".\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-"
+          },
+          {
+            "text": "LINEAR\",\n    \"analysis\": \"The code implements a full AES-128 cipher featuring round-based iterative"
+          },
+          {
+            "text": " mixing, S-box table lookups, and explicit key scheduling. Key material (@Original_Key) is non-linearly"
+          },
+          {
+            "text": " mixed into the state throughout the rounds, providing strong key dependence and high structural confusion.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TTuP+9JJLFQ+e1WbC15jO6Z7eTfuafq/arfquYlPkDPKwirs0LCahvcJMlbhK8WvJDOVXI4AGOgetbGJIfKNWiM0NOxBR68Q+4YdKsbNpisvU2zQRJTQIa8g="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 399,
+    "totalTokenCount": 17219,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "y3PfasaLJt25694P1OHQgAQ"
+}

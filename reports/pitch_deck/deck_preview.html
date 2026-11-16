@@ -1,0 +1,244 @@
+<title>AI-Assisted Reverse Engineering Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: plain 16:9 slides, one under another, each with its speaker notes underneath.
+   Slides keep a white background in both themes so the figures sit on the colour they were drawn on. */
+:root {
+  --page: #ececec;
+  --page-ink: #1d1d1d;
+  --page-muted: #5c5c5c;
+  --notes-bg: #fafafa;
+  --rule: #d4d4d4;
+  --slide: #ffffff;
+  --slide-ink: #1a1a1a;
+  --slide-muted: #666666;
+  --title-ink: #1f3a5f;
+  --ph: #f1f1f1;
+  --font: "Source Sans 3", "Segoe UI", Calibri, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #1b1b1b; --page-ink: #e8e8e8; --page-muted: #a8a8a8; --notes-bg: #242424; --rule: #3a3a3a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #1b1b1b; --page-ink: #e8e8e8; --page-muted: #a8a8a8; --notes-bg: #242424; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--page-ink); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 48px; }
+.intro h1 { font-size: 22px; margin: 0 0 4px; font-weight: 700; }
+.intro p { margin: 0; color: var(--page-muted); max-width: 70ch; }
+
+.unit { display: grid; gap: 10px; }
+.unit > .label { font-size: 13px; color: var(--page-muted); }
+.slide {
+  container-type: inline-size; aspect-ratio: 16 / 9; width: 100%; max-width: 100%; position: relative; overflow: hidden;
+  background: var(--slide); color: var(--slide-ink); border: 1px solid var(--rule);
+}
+.in { position: absolute; inset: 0; padding: 4.2cqi 5cqi 3.2cqi; display: grid; grid-template-rows: auto 1fr auto; gap: 2cqi; }
+.st { font-size: 3.3cqi; font-weight: 700; color: var(--title-ink); margin: 0; line-height: 1.15; padding-bottom: 1cqi; border-bottom: 0.15cqi solid #c9d2de; }
+.bul { margin: 0; padding-left: 2.4cqi; font-size: 1.85cqi; line-height: 1.45; display: grid; gap: 0.7cqi; }
+.bul ul { margin: 0.4cqi 0 0; padding-left: 2.2cqi; font-size: 1.6cqi; color: #333; display: grid; gap: 0.3cqi; }
+.foot { display: flex; justify-content: space-between; font-size: 1.2cqi; color: var(--slide-muted); }
+.ph { background: var(--ph); border: 0.12cqi dashed #b9b9b9; display: grid; place-items: center; text-align: center; color: #888; font-size: 1.3cqi; padding: 1.5cqi; }
+figure { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 0.5cqi; min-height: 0; }
+figure img { width: 100%; height: 100%; object-fit: contain; min-height: 0; display: block; }
+figcaption { font-size: 1.35cqi; color: #333; line-height: 1.3; }
+figcaption b { color: var(--title-ink); }
+
+/* title + closing */
+.t .in { grid-template-columns: 1.1fr 0.9fr; grid-template-rows: 1fr auto; column-gap: 4cqi; }
+.t .main { display: grid; align-content: center; gap: 1.8cqi; }
+.t h2 { font-size: 4.4cqi; line-height: 1.12; margin: 0; color: var(--title-ink); font-weight: 700; }
+.t .sub { font-size: 1.9cqi; color: #444; margin: 0; }
+.t .who { font-size: 1.6cqi; color: #444; }
+.t .ph { grid-row: 1 / 3; grid-column: 2; }
+
+/* slide 2 */
+.s2 .body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3cqi; min-height: 0; }
+.rq { margin: 0; padding: 0; list-style: none; display: grid; gap: 1cqi; font-size: 1.75cqi; line-height: 1.35; }
+.rq li b { color: var(--title-ink); }
+.box { border: 0.12cqi solid #d5dbe3; background: #f7f9fb; padding: 1.6cqi 1.8cqi; display: grid; gap: 1cqi; align-content: start; }
+.box h3 { margin: 0; font-size: 1.6cqi; color: var(--title-ink); }
+
+.left2 { display: grid; align-content: start; gap: 2.2cqi; min-width: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8cqi; }
+.step { border: 0.12cqi solid #d5dbe3; background: #f7f9fb; padding: 1cqi; font-size: 1.4cqi; line-height: 1.25; display: grid; gap: 0.5cqi; align-content: start; }
+.step .n { font-weight: 700; color: var(--title-ink); font-size: 1.6cqi; }
+/* slide 3 */
+.s3 .body { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.6cqi 2.4cqi; min-height: 0; }
+.s3 .big { grid-row: 1 / 3; }
+
+.s3b .body { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqi; min-height: 0; }
+.s3b .body.aes { grid-template-columns: 0.7fr 1.3fr; align-items: center; }
+/* slide 4 */
+.s4 .body { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqi; min-height: 0; }
+.s4 .col { display: grid; grid-template-rows: auto 1fr; gap: 1.2cqi; min-height: 0; }
+.s4 h3 { margin: 0; font-size: 2cqi; color: var(--title-ink); }
+
+details.notes { background: var(--notes-bg); border: 1px solid var(--rule); padding: 12px 16px; }
+details.notes summary { cursor: pointer; font-weight: 600; }
+details.notes summary:focus-visible { outline: 2px solid var(--title-ink); outline-offset: 3px; }
+.nb { display: grid; gap: 8px; margin-top: 8px; max-width: 74ch; }
+.nb p { margin: 0; }
+.nb ul { margin: 0; padding-left: 20px; }
+</style>
+
+<div class="wrap">
+<header class="intro">
+  <h1>Pitch deck mock-up</h1>
+  <p>How the six slides could look. Graphs are the real ones from our results on LLVM IR. Grey dashed boxes are where your own images go. Speaker notes sit under each slide.</p>
+</header>
+
+<!-- 1 -->
+<section class="unit">
+  <div class="label">Slide 1</div>
+  <div class="slide t"><div class="in">
+    <div class="main">
+      <h2>AI-Assisted Reverse Engineering: Finding Block Ciphers in Compiled Code</h2>
+      <p class="sub">What large language models can tell us about binaries, and how far to trust them</p>
+    </div>
+    <div class="ph">your image: circuit board or firmware chip</div>
+    <div class="who">Your name · IIT Madras · date</div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p>I work on using large language models to help with reverse engineering, the job of understanding a program when all you have is the compiled binary. I'll show what we've found so far and where we're taking it.</p>
+  </div></details>
+</section>
+
+<!-- 2 -->
+<section class="unit">
+  <div class="label">Slide 2</div>
+  <div class="slide s2"><div class="in">
+    <h2 class="st">The problem and our research questions</h2>
+    <div class="body">
+      <div class="left2">
+        <ul class="bul">
+          <li>Reverse engineering black-box binaries is still slow, expert work</li>
+          <li>Tools and LLMs speed it up, but what can LLMs really do on binary-level tasks?</li>
+        </ul>
+        <div class="steps" aria-label="What the model does with each function">
+          <div class="step"><span class="n">1</span>Reconstruct as pseudocode</div>
+          <div class="step"><span class="n">2</span>Structural analysis</div>
+          <div class="step"><span class="n">3</span>Score confusion &amp; diffusion (0–1)</div>
+          <div class="step"><span class="n">4</span>Explain the score</div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Research questions</h3>
+        <ol class="rq">
+          <li><b>RQ1</b> Can LLMs pick out block ciphers this way?</li>
+          <li><b>RQ2</b> Do they give the same answer when asked again?</li>
+          <li><b>RQ3</b> Do they judge what the code computes, or how it looks?</li>
+        </ol>
+      </div>
+    </div>
+    <div class="foot"><span>Your name · IIT Madras</span><span>2</span></div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p>Among cybersecurity tasks, reverse engineering black-box binaries, working out what each function does with no source code, is one the field still hasn't mastered. It used to be slow, manual work; tools and now LLMs have sped it up. But LLMs keep changing, so we need to know what they can actually do on specific binary-analysis tasks.</p>
+    <p>We took one concrete case: spotting block ciphers. We don't ask "is this AES?", which only works for algorithms the model has seen. The model works through the code in steps: it rewrites the function as pseudocode, analyses its structure, scores confusion and diffusion from 0 to 1, and explains the score. Confusion means the key is mixed in non-linearly; diffusion means every input bit affects many output bits.</p>
+    <p>That gives three questions: can it pick out block ciphers, does it give the same answer twice, and is it reasoning about what the code computes?</p>
+  </div></details>
+</section>
+
+<!-- 3 -->
+<section class="unit">
+  <div class="label">Slide 3</div>
+  <div class="slide s3b"><div class="in">
+    <h2 class="st">The 73-program benchmark on LLVM IR</h2>
+    <div class="body">
+      <figure>
+        <img src="figures/F9_ir_scatter_all.png" alt="Grid of 8 scatter plots, confusion vs diffusion on LLVM IR; block ciphers cluster top-right">
+        <figcaption><b>RQ1</b> Block ciphers cluster at high confusion and diffusion; what joins them is other cryptography.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/F15_ir_variance_lollipop.png" alt="Lollipop plot of run-to-run variance per program, confusion up and diffusion down, 4 models; short stems on block ciphers">
+        <figcaption><b>RQ2</b> Asked five times, the models barely change their answer on block ciphers.</figcaption>
+      </figure>
+    </div>
+    <div class="foot"><span>Your name · IIT Madras</span><span>3</span></div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p><b>The benchmark.</b> 73 small programs compiled from C: block ciphers (AES, DES, Blowfish, Serpent, Speck and others) and other programs (stream ciphers, hashes, checksums, compression, sorting, maths). Each is converted to LLVM IR, and each model scores every program for confusion and diffusion.</p>
+    <p><b>RQ1.</b> Each dot is one program, scored the first time the model saw it. Block ciphers land together in the top-right corner, and ordinary code spreads out. What stays up with them is mostly other cryptography: stream ciphers such as ChaCha20 and Salsa20, and hashes such as SHA-1 and Whirlpool. The models are recognising cryptographic code. That is what the prompt asks for: it scores structure and says high scores are valid for hashes too.</p>
+    <p><b>RQ2, the variance analysis.</b> A model can give a different score each time you ask, and if it does, one run can't be trusted. So we gave each model the exact same program and prompt five separate times, and for each program measured how far its five confusion scores and its five diffusion scores spread. In the right-hand graph every program has two stems: orange going up is how much its confusion score varied, blue going down is the same for diffusion. A stem that stays at the middle line means the same answer all five times. On the block-cipher side the stems stay short for every model; the programs that move are ordinary code such as checksums, compression and numerical routines.</p>
+  </div></details>
+</section>
+
+<!-- 3b -->
+<section class="unit">
+  <div class="label">Slide 4</div>
+  <div class="slide s3b"><div class="in">
+    <h2 class="st">Real AES vs AES look-alikes</h2>
+    <div class="body aes">
+      <ul class="bul">
+        <li>Look-alikes keep AES's names and 10-round structure</li>
+        <li>S-box and MixColumns replaced by simple arithmetic</li>
+        <li>One version also carries real AES code that is never called</li>
+      </ul>
+      <figure>
+        <img src="figures/F13_aes_ir_gap.png" alt="Real AES vs look-alikes, confusion and diffusion, 4 models">
+        <figcaption><b>RQ3</b> Every model scores real AES higher than its look-alikes, on both confusion and diffusion.</figcaption>
+      </figure>
+    </div>
+    <div class="foot"><span>Your name · IIT Madras</span><span>4</span></div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p>The benchmark shows the models recognise cryptographic code. But are they reading what the code does, or reacting to names and structure? We wrote AES look-alikes to find out.</p>
+    <p>Every model scores real AES higher, on confusion and on diffusion. How much higher depends on the model: Kimi K2.7 Code pulls the look-alikes far down, Claude Sonnet 5 a little, and Gemini Flash 3.5 Lite and Qwen3.7 Flash rate them close to real AES. The look-alikes still mix data with the key through multiplication, so a middling score is reasonable; what matters is that the stronger models see the difference and say why. Claude on a look-alike: <i>"Lack of true S-box lowers confusion below classic AES."</i></p>
+    <p>One thing to keep in mind: the prompt asks for a structural score and tells the model not to lower it just because no key is visible. So the models rate how cipher-like the structure is, which partly explains why some rate the look-alikes close to real AES.</p>
+  </div></details>
+</section>
+
+<!-- 4 -->
+<section class="unit">
+  <div class="label">Slide 5</div>
+  <div class="slide s4"><div class="in">
+    <h2 class="st">Research directions</h2>
+    <div class="body">
+      <div class="col">
+        <h3>1. Measuring trust in AI code analysis</h3>
+        <ul class="bul">
+          <li>No answer key, so measure variation and prompt sensitivity directly</li>
+          <li>How a question is phrased already changes the answers</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>2. A real-firmware benchmark</h3>
+        <ul class="bul">
+          <li>~19.5k firmware binaries · ARM, MIPS, PowerPC, x86</li>
+          <li>Finding zero-day vulnerabilities, starting with weak cryptographic implementations</li>
+          <li>Prompt levels L1 → L3: does more specific guidance give better, steadier answers?</li>
+          <li>Crypto-specific metrics to rank LLMs and show where they fall short</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>Your name · IIT Madras</span><span>5</span></div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p>Two directions come out of this. The first is trust. These judgements have no answer key, so the question is how much a model's answer moves and what moves it. Changing how we ask, for example both properties in one prompt or other code placed alongside, already changes the answers. We want metrics a team can run on any model before relying on it.</p>
+    <p>The second is scale and realism: about 19,500 real firmware binaries from routers, IoT devices and open firmware projects, across four architectures, most already converted to LLVM IR. There we'll test prompts at three levels of specificity. The aim is practical: can LLMs find zero-day vulnerabilities in real-world binaries? We start with weaknesses in how cryptography is implemented. The end goal is a benchmark with cryptography-specific metrics that ranks LLMs on binary-level cryptographic reasoning and shows where current models fall short.</p>
+  </div></details>
+</section>
+
+<!-- 5 -->
+<section class="unit">
+  <div class="label">Slide 6</div>
+  <div class="slide t"><div class="in">
+    <div class="main">
+      <h2>Thank you</h2>
+      <p class="sub">Questions and discussion</p>
+    </div>
+    <div class="ph">your image (same as the title slide)</div>
+    <div class="who">Name · email · lab</div>
+  </div></div>
+  <details class="notes" open><summary>Speaker notes</summary><div class="nb">
+    <p>Thanks. I'd be glad to hear how your teams deal with binaries today and where something like this would help.</p>
+  </div></details>
+</section>
+</div>

@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "cascade\",\n      \"addr\": \"0x001014e0\",\n      \"what\": \"x"
+          },
+          {
+            "text": "mm0, S_box substitution, mix_columns\",\n      \"spread\": \"nonlinear S-box substitution and Mix"
+          },
+          {
+            "text": "Columns diffuse single input bit across all 128 output bits\"\n    },\n    {\n      \"type\":"
+          },
+          {
+            "text": " \"linear_mixing\",\n      \"addr\": \"0x00101440\",\n      \"what"
+          },
+          {
+            "text": "\": \"g_W_key expansion xor operations\",\n      \"spread\": \"key schedule operations recursively propagate bit changes through rotation"
+          },
+          {
+            "text": ", substitution, and xor\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibits strong avalanche effect and high structural"
+          },
+          {
+            "text": " diffusion through 10 substitution-permutation rounds.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TsveddJqkutcBB6SVDVWlGphe089GNqODWEtxDDJvHOrzgdTAEQNkk4a9FtADGGnyRV3Rm8lB688YjlegheZU0+UILX8IVPbst3mGM0E44Gd2p7S/+niZHrw="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16476,
+    "candidatesTokenCount": 263,
+    "totalTokenCount": 16739,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16476
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "kxzjaqWGIOil694Pn--CqQ4"
+}

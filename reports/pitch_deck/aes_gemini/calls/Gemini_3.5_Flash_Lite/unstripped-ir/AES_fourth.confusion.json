@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "6d9fc987cae8a4e15277c67586cd4cfcf09bc52f955200a2d9a1be956a022140",
+  "prompt_chars": 33990,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption / Key Schedule: Expands @Original_Key into @g_W_key via S-box substitutions and Rcon XORs, then encrypts @data using iterative round keys, byte substitutions, Galois field mix-columns, and state additions.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Multi-round AES cipher loops applying S-boxes, shifts, and mix-columns to the state data.\"\n    },\n    {\n      \"location\": \"key_schedule.exit\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Key expansion logic utilizes S-box lookups and round constants to non-linearly generate round keys from the original key.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 encryption algorithm including key schedule generation, S-box substitutions, and MixColumns. Explicit secret key material from @Original_Key is non-linearly mixed into the state via round-key additions and key expansion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 encryption algorithm including key schedule generation, S-box substitutions, and MixColumns. Explicit secret key material from @Original_Key is non-linearly mixed into the state via round-key additions and key expansion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16820,
+    "candidatesTokenCount": 364,
+    "totalTokenCount": 17184,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16820
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 71.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:46:06+00:00"
+}

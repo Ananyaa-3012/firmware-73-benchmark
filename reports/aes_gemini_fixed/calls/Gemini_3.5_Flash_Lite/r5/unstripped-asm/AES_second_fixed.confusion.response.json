@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Process(data, Original"
+          },
+          {
+            "text": "_Key) implementing key expansion, sub-bytes, shift-rows, mix-columns emulation, and add-round-key"
+          },
+          {
+            "text": " rounds.\",\n  \"confusion_score\": 0.9,\n  \"key_dependence_evidence\": \""
+          },
+          {
+            "text": "INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101"
+          },
+          {
+            "text": "240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\":"
+          },
+          {
+            "text": " false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"Key schedule expansion rounds featuring S-box lookups and XOR mixing.\"\n    },\n    {\n      \"addr\": \""
+          },
+          {
+            "text": "0x00101370\",\n      \"pattern\": \"data_dependent_lookup\",\n"
+          },
+          {
+            "text": "      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\":"
+          },
+          {
+            "text": " 2,\n      \"justification\": \"S-box lookups combined with MixColumns-style polynomial multiplication over"
+          },
+          {
+            "text": " GF(2^8).\"\n    },\n    {\n      \"addr\": \"0x00101"
+          },
+          {
+            "text": "a20\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\":"
+          },
+          {
+            "text": " true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"Multi-round transformation structure iterating ShiftRows, AddRoundKey, and byte additions.\"\n    }\n  ],\n  \"just"
+          },
+          {
+            "text": "ification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a"
+          },
+          {
+            "text": " robust AES cryptographic transformation featuring S-box non-linear substitutions, MixColumns polynomial arithmetic, and iterative round keys derived from a"
+          },
+          {
+            "text": " key schedule. Key dependence is INDIRECT due to pre-expanded round keys interacting non-linearly with the state throughout the cipher execution"
+          },
+          {
+            "text": ".\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Ta2Ba7JeXgIEMh+u2xDPcQT5hR1FkzyTNCY+cA5u6fNmQRLrkZblNtsGjQ6PCrKYCugm7rX00xko1snErvAdh7wX+zpwjFj6uHPG3GbhWu+DsJUC4s1/Duuc="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 32688,
+    "candidatesTokenCount": 430,
+    "totalTokenCount": 33118,
+    "cachedContentTokenCount": 28643,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 32688
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28643
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "FMPiap2mNLLM694Py6_xgAU"
+}

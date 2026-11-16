@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "54f8bb073c6f1b0ed6484fb4feb9815abcd23873e80aa312291ae0b9999f4686",
+  "prompt_chars": 66619,
+  "answer": "```json\n{\n  \"f_x\": \"KeyExpansion(key): W[0..43] = AES_Key_Schedule(key, S_box, Rcon)\\nAES_Process_aes(state, key):\\n  state = state ^ W[0..3]\\n  for r = 1 to 9:\\n    state = AddRoundKey(MixColumns(ShiftRows(SubBytes(state, S_box))), W[4*r .. 4*r+3])\\n  state = AddRoundKey(ShiftRows(SubBytes(state, S_box)), W[40..43])\\n  return state\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%134\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Non-linear byte substitution (SubBytes) using 256-byte S_box table lookup indexed by state values.\"\n    },\n    {\n      \"location\": \"%184\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Galois Field GF(2^8) multiplication by {02} implemented via conditional XOR with 0x1B on bit-shift overflow in MixColumns.\"\n    },\n    {\n      \"location\": \"%328\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"XOR addition of expanded round keys into state array across iterative round blocks.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"AES cipher function f(x) non-linearly expands key material using S-box lookups and iteratively mixes round keys into state across 10 rounds of SubBytes, ShiftRows, MixColumns, and AddRoundKey, demonstrating STRONG key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"AES cipher function f(x) non-linearly expands key material using S-box lookups and iteratively mixes round keys into state across 10 rounds of SubBytes, ShiftRows, MixColumns, and AddRoundKey, demonstrating STRONG key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 35176,
+    "candidatesTokenCount": 527,
+    "totalTokenCount": 37285,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35176
+      }
+    ],
+    "thoughtsTokenCount": 1582,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 31.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:48:47+00:00"
+}

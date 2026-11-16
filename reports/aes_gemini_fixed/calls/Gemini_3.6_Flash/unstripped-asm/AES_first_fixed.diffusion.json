@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "56bde52b19441b7dd554346a76cb7be6bfeb13813dcade6e2a8cb1db67f48c6f",
+  "prompt_chars": 28102,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x101385\",\n      \"what\": \"byte multiplication and addition combining state bytes rdi[0..3]\",\n      \"spread\": \"multiplication and addition spread single bit changes across carry bits and byte outputs\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x101766\",\n      \"what\": \"data-dependent byte permutation indexing state array rdi\",\n      \"spread\": \"state byte bits dynamically determine byte locations, spreading byte positions across state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x10115a\",\n      \"what\": \"ten repeated rounds combining AddRoundKey, paddb, and ShiftRows\",\n      \"spread\": \"iterative mixing rapidly multiplies active bits across all output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Iterative arithmetic multiplication, byte additions, and dynamic row shifting achieve strong bit diffusion across the entire 128-bit state buffer.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Iterative arithmetic multiplication, byte additions, and dynamic row shifting achieve strong bit diffusion across the entire 128-bit state buffer."
+  },
+  "usage": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 332,
+    "totalTokenCount": 17906,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "thoughtsTokenCount": 2090,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 15.2,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:47:06+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "137f71424f5ce429905437bbdf0276b27ad348c63796e8ad9f2bf3e9f574d8f0",
+  "prompt_chars": 72298,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 Encryption/Key Expansion Pipeline: Operates on a 16-byte state array via 10 rounds of SubBytes (using S-box array @10), ShiftRows, MixColumns (utilizing Galois field multiplication), and AddRoundKey. Includes key schedule expansion logic derived from Rcon array @12.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%15\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"Implements AES SubBytes step via constant S-box table lookups from global array @10.\"\n    },\n    {\n      \"location\": \"%215\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Implements AES MixColumns using conditional Galois field multiplication (xoring with 27 on sign bit).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 encryption algorithm containing SubBytes, ShiftRows, MixColumns, and key expansion routines. It features high structural confusion due to S-box lookups and Galois field arithmetic. Key dependence is INDIRECT as the key material is pre-expanded into state structures.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 encryption algorithm containing SubBytes, ShiftRows, MixColumns, and key expansion routines. It features high structural confusion due to S-box lookups and Galois field arithmetic. Key dependence is INDIRECT as the key material is pre-expanded into state structures.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37892,
+    "candidatesTokenCount": 380,
+    "totalTokenCount": 38272,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37892
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:40:00+00:00"
+}

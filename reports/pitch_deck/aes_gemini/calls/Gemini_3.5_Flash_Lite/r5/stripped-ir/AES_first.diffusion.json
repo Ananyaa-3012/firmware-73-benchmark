@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "69a346a5ced9c93e65a6f49fe011c59dd7d40007f8bee9852b3725adedce0001",
+  "prompt_chars": 31602,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"mul and add operations combining state bytes and key bytes\",\n      \"spread\": \"Linear mixing spreads individual byte changes across adjacent bytes\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@7\",\n      \"what\": \"Iterative calls to @8 interspersed with vector shuffles\",\n      \"spread\": \"Multi-stage cascading ensures full-state avalanche of bit dependencies\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n  },\n  \"summary\": \"Multi-stage arithmetic mixing and cascading operations achieve strong structural diffusion across the state array.\"\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "Multi-stage arithmetic mixing and cascading operations achieve strong structural diffusion across the state array."
+  },
+  "usage": {
+    "promptTokenCount": 16253,
+    "candidatesTokenCount": 228,
+    "totalTokenCount": 16481,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 22.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:45:08+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "54f8bb073c6f1b0ed6484fb4feb9815abcd23873e80aa312291ae0b9999f4686",
+  "prompt_chars": 66619,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption routine processing plaintext blocks via 10 iterative rounds involving SubBytes (S-box non-linear lookups), ShiftRows, MixColumns (finite field arithmetic over GF(2^8)), and AddRoundKey operations derived from an expanded key schedule.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process_aes\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Extensive use of S-box lookups ([256 x i8] @S_box) providing non-linear substitution across state bytes.\"\n    },\n    {\n      \"location\": \"AES_Process_aes\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Multi-round iterative mixing loops featuring polynomial mixing (MixColumns) and state permutation.\"\n    },\n    {\n      \"location\": \"key_schedule.exit\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Explicit XOR composition of round-key bytes into state variables combining key material directly.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES-128 cipher algorithm featuring visible S-box substitutions, MixColumns finite-field arithmetic, and explicit key mixing via XOR operations. This yields exceptionally high structural confusion and explicit strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES-128 cipher algorithm featuring visible S-box substitutions, MixColumns finite-field arithmetic, and explicit key mixing via XOR operations. This yields exceptionally high structural confusion and explicit strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 35176,
+    "candidatesTokenCount": 440,
+    "totalTokenCount": 35616,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35176
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 79.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:58:12+00:00"
+}

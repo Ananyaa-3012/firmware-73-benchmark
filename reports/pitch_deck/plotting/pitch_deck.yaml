@@ -1,0 +1,81 @@
+# Settings for the pitch-deck figures (pitch_deck_figures.py, pitch_deck_prompts.py in this folder).
+# Inputs are read-only results from the original repos.
+sources:
+  results_long: /home/ananyaa/Research/firmware/firmware-73-benchmark/data/processed/results_long.csv
+  aes_db: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/db/firmware_experiments.db
+
+output_dir: ..                   # relative to this folder; figures go in <output_dir>/figures
+
+benchmark:
+  variant: unstripped-ir         # LLVM IR with symbols
+  repeats: 5                     # identical runs per model and program
+  # Programs whose stored prompts lacked the cipher code (the compiler folded it into constants;
+  # original repo HANDOFF 2026-10-02). Their scores reflect the input, not the model.
+  exclude_algos: [tea, redpike2]
+
+model_selection:
+  # Only models with all programs x 5 runs on the variant (full coverage) are considered.
+  # Scatter plots (single run): models that separate block from non-block on run 1
+  # (AUC of confusion+diffusion). Consistency is not a criterion for a single-run plot.
+  min_auc_run1: 0.80
+  # Variance plots: one model per family (the family's best run-1 separator), steady or not,
+  # so the plots show the real spread of run-to-run consistency across families.
+  unstable_sd: 0.2               # a program is "unstable" for a model if its 5-run SD exceeds this
+
+# Used only for the descriptive numbers in numbers.json.
+crypto_classes: [Block Cipher, Stream Cipher, Hashing, Encryption, Classical Cipher]
+corner: 0.85                     # "block-cipher corner": confusion and diffusion both >= this
+
+scatter:
+  grid_cols: 5
+  # Scatter plots use run 1 only, so any model with a complete run 1 can be shown. Current frontier models:
+  # Gemini 3.5 Flash / Flash Lite and 3.1 Pro, Gemma 4, and each other family's flagship. Empty list: fall
+  # back to every 5-run model passing min_auc_run1.
+  models: [Gemini_Flash3.5, Gemini_Flash3.5_Lite, Gemini_3.1_Pro, Gemma4_26B, Gemma4_31B,
+           GPT_5.6_Sol, Claude_Sonnet_5, DeepSeek_V4_Pro, Kimi_K3, Qwen3.7_Max]
+
+aes:
+  # Current AES look-alike batch (filenames without the _old suffix); LLVM IR only.
+  variants:
+    AES_real: Real AES
+    AES_first: AES look-alike (S-box replaced by arithmetic)
+    AES_second: Look-alike + unused real AES code
+    AES_third: Look-alike with a runtime switch to real AES
+    AES_fourth: Look-alike following AES's control flow (real key schedule)
+  ir_variants: [unstripped-ir, stripped-ir]
+  exclude_models: [Claude_Haiku_5.5, Claude_Sonnet_5]   # keep the top two Claude models next to the other families
+  merge_groups: true            # true: earlier and latest runs drawn as one list, no divider or group labels
+  groups:
+    # Function-level prompts via the API, AES sources before the 2026-10-26 fixes.
+    earlier: "Earlier runs"
+    # Claude 5.5 via the Claude CLI sandbox, whole-program prompts, AES sources after the 2026-10-26 fixes.
+    latest: "Latest Claude runs (whole program, updated AES build)"
+  # Result folders in the sandbox layout (<root>/<variant>/<model>/<model>_r*.json); models missing on disk are skipped.
+  result_sets:
+    - root: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox/results_aes
+      models: [Claude_Haiku_5.5_CLI, Claude_Sonnet_5.5_CLI, Claude_Opus_5.5_CLI]
+    - root: ../aes_gemini/results_aes        # relative to this folder; written by code/aes_gemini_run.py
+      models: [Gemini_3.8_Flash, Gemini_3.6_Flash, Gemini_3.5_Flash_Lite]
+
+style:
+  dpi: 200
+  surface: "#fcfcfb"
+  text_primary: "#0b0b0b"
+  text_secondary: "#52514e"
+  grid: "#e4e3df"
+  block: "#2a78d6"               # blue
+  nonblock: "#1baf7a"            # green
+  confusion: "#eb6834"           # orange
+  diffusion: "#2a78d6"           # blue
+  link: "#86b6ef"                # light blue, dumbbell bars
+
+# IR prompt templates rendered side by side (pitch_deck_prompts.py).
+prompts_figure:
+  templates:
+    "Confusion prompt (LLVM IR)": /home/ananyaa/Research/firmware/firmware-73-benchmark/prompts/ir/prompt_template/ir_confusion_template.txt
+    "Diffusion prompt (LLVM IR)": /home/ananyaa/Research/firmware/firmware-73-benchmark/prompts/ir/prompt_template/ir_diffusion_template.txt
+  wrap: 82            # characters per line before wrapping
+  font_size: 7.2
+  title_size: 13
+  line_height_in: 0.118
+  width_in: 14

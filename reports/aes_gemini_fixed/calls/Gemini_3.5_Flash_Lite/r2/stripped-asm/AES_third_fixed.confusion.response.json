@@ -1,0 +1,101 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-128 Encryption / Dec"
+          },
+          {
+            "text": "ryption rounds involving SubBytes, ShiftRows, MixColumns (or inverse MixColumns via custom polynomial multiplication), and AddRoundKey.\","
+          },
+          {
+            "text": "\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \""
+          },
+          {
+            "text": "observed_patterns\": [\n    {\n      \"addr\": \"0x00101563"
+          },
+          {
+            "text": "\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,"
+          },
+          {
+            "text": "\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"AES S-box"
+          },
+          {
+            "text": " substitutions (SubBytes) providing high non-linear confusion.\"\n    },\n    {\n      \"addr\": \"0x001"
+          },
+          {
+            "text": "01290\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_"
+          },
+          {
+            "text": "dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification"
+          },
+          {
+            "text": "\": \"MixColumns matrix multiplication using conditional Galois field multiplications by 2 (xtime).\"\n    },\n    {\n      \"addr\": \""
+          },
+          {
+            "text": "0x00101868\",\n      \"pattern\": \"iterative_mixing\",\n      "
+          },
+          {
+            "text": "\"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": "
+          },
+          {
+            "text": "2,\n      \"justification\": \"Custom/alternative non-linear diffusion layers using iterative byte multiplications.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x001017f0\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"linear_only\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false"
+          },
+          {
+            "text": ",\n      \"degree\": 1,\n      \"justification\": \"AddRoundKey operation implemented via direct byte-wise"
+          },
+          {
+            "text": " XOR.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR"
+          },
+          {
+            "text": "\",\n    \"analysis\": \"The binary implements a full AES-128 structure containing S-box lookups, ShiftRows,"
+          },
+          {
+            "text": " MixColumns, and AddRoundKey. Key dependence is INDIRECT due to pre-expanded round keys being loaded and mixed across multiple"
+          },
+          {
+            "text": " rounds without direct inline key material visibility.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TqIkVwQpCtfD43qLRMDR00jqjcfmrdTuzoicg2ewDZcjAjQBDTxTSaeR9Il7R9T8wbUhRIdRNvQndU3VZb1nABZ7lh4aqPD15Q5AmsC5tafQW9ncNdaAGK5s="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 29365,
+    "candidatesTokenCount": 501,
+    "totalTokenCount": 29866,
+    "cachedContentTokenCount": 26595,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29365
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26595
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "PMLiatbdIIbC694P7svP0Qc"
+}

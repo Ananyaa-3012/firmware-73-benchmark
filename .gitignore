@@ -10,3 +10,4 @@ experiments/logs/
 .claude/hooks
 experiments/*/runs/*/checkpoints/
 reports/ledgers.xlsx
+reports/f73_textbook/overleaf/

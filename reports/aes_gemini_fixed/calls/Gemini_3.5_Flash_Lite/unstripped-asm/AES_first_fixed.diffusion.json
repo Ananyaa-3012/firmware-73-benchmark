@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "56bde52b19441b7dd554346a76cb7be6bfeb13813dcade6e2a8cb1db67f48c6f",
+  "prompt_chars": 28102,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101383\",\n      \"what\": \"mul and add chains across byte elements\",\n      \"spread\": \"Single input bit multiplies and accumulates into multiple adjacent state bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101760\",\n      \"what\": \"AES_ShiftRows index-dependent byte permutations\",\n      \"spread\": \"Permutes and scatters input bit dependencies across the entire 16-byte state.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101164\",\n      \"what\": \"paddb constant vector addition\",\n      \"spread\": \"Introduces constant offsets to propagate changes across packed vector lanes.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Strong avalanche effect achieved via ten rounds of chained byte multiplications, additions, and complex index-based permutations.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong avalanche effect achieved via ten rounds of chained byte multiplications, additions, and complex index-based permutations."
+  },
+  "usage": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 317,
+    "totalTokenCount": 15801,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:46:37+00:00"
+}

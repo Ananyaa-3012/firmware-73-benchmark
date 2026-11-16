@@ -1,0 +1,2 @@
+algo,mean,std,min,max,count,cls
+chacha20,0.45,,0.45,0.45,1,stream

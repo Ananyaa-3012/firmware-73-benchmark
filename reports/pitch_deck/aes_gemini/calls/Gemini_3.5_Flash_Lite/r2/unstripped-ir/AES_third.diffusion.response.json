@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes"
+          },
+          {
+            "text": " combined with round keys via XOR\",\n      \"spread\": \"Single input byte influences entire state block across rounds\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\":"
+          },
+          {
+            "text": " \"S-box lookups, bit shifts, and multiplications\",\n      \"spread\": \"Avalanche effect propagates changes across all"
+          },
+          {
+            "text": " 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \""
+          },
+          {
+            "text": "many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages"
+          },
+          {
+            "text": "\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting strong structural diffusion, widespread bit dependency"
+          },
+          {
+            "text": ", and multi-stage avalanche.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TwtS5HZGZKY/hNreBe0NakkI77Tx9J2GN7CQruK2LS3+YBGc7LTHrxQwp9pgbDjmPoJ9t9B9ARgy28l1RO/q5xBgWU2JHSwkPiQajSu4OmlEFbdw65qIXyb8="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 34225,
+    "candidatesTokenCount": 235,
+    "totalTokenCount": 34460,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34225
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "tVzfauCrG92m694PnbqZqA0"
+}

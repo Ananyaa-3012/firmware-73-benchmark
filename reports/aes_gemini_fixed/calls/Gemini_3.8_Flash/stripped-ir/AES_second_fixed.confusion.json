@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-ir",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1a7e0afb5cf5a469007645c47ec8866cf96290d0839daf9c32a0e41c422f2efd",
+  "prompt_chars": 69788,
+  "answer": "```json\n{\n  \"f_x\": \"S = P; for round = 1..10: { S = AffineMix(S, K); S = (round % 2 == 1) ? S - 3 : S + 3; S = StatePermute(S) }; return S\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@14\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Executes 10 rounds chaining modular key mixing (@15), constant additions, and self-referential state permutations (@16).\"\n    },\n    {\n      \"location\": \"@16\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Non-linear intra-state lookup indexing into state bytes based on byte values: S[i] = S[((S[i] << 2) & 12) + (i % 4)].\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Triangular matrix-vector multiplication mod 256 mixing state bytes with key-derived coefficients (K[i] + 1).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) implements a 10-round cipher combining mod-256 affine transformations with data-dependent non-linear state substitutions. Key dependence is STRONG because explicit secret key buffer @0 is passed directly into round function @15 and algebraically mixed with the state across every round.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(x) implements a 10-round cipher combining mod-256 affine transformations with data-dependent non-linear state substitutions. Key dependence is STRONG because explicit secret key buffer @0 is passed directly into round function @15 and algebraically mixed with the state across every round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 37108,
+    "candidatesTokenCount": 483,
+    "totalTokenCount": 41241,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37108
+      }
+    ],
+    "thoughtsTokenCount": 3650,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 459.8,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-28T09:34:39+00:00"
+}

@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"f_x\": \"AES_Process"
+          },
+          {
+            "text": "(data, Original_Key) -> applies an AES-like key expansion into g_W_key, initial whitening"
+          },
+          {
+            "text": " via paddb, multiple custom non-linear mixing rounds using bit shifts, conditional moves (cmove), additions, and a bit-"
+          },
+          {
+            "text": "interleaving shuffle network (using unpack/pand/por/pshuf), followed by a final round key addition.\",\n  \""
+          },
+          {
+            "text": "confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n"
+          },
+          {
+            "text": "  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011"
+          },
+          {
+            "text": "50\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule expansion utilizing"
+          },
+          {
+            "text": " S-box lookups and XOR operations.\"\n    },\n    {\n      \"addr\": \"0x0"
+          },
+          {
+            "text": "0101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_"
+          },
+          {
+            "text": "dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \""
+          },
+          {
+            "text": "justification\": \"Complex round function featuring conditional branches (cmove) based on bitmasks and bit-shuffling operations.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x00101562\",\n      \"pattern\":"
+          },
+          {
+            "text": " \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      "
+          },
+          {
+            "text": "\"degree\": 2,\n      \"justification\": \"SIMD unpacking and shuffle instructions (punpckh"
+          },
+          {
+            "text": "bw, pshufd, etc.) providing diffusion.\"\n    }\n  ],\n  \"justification\":"
+          },
+          {
+            "text": " {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a structurally"
+          },
+          {
+            "text": " complex cipher combining S-box key expansion with heavy SIMD mixing rounds, conditional arithmetic, and bit shuffling. Key dependence is INDIRECT"
+          },
+          {
+            "text": " due to pre-expanded round keys stored in `g_W_key` and used across iterative transformation rounds.\"\n  }\n"
+          },
+          {
+            "text": "}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TGOmyL+sfyIHaRl08VWa6lVA6df0ow7LiGRwGqZSVgm6/VFpi2H7rpkRzNZBroiviJfbBruScpFeVMvNWvISZ8FuGjo7i7jioXdEXbXIz/g5dXky/dhZmD2w="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 478,
+    "totalTokenCount": 15636,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "th3jaurZGszz3LUP4JWkgQo"
+}

@@ -1,0 +1,77 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"State bytes combined"
+          },
+          {
+            "text": " with round keys via XOR and matrix operations\",\n      \"spread\": \"Single input byte propagates into multiple matrix rows\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"bit_permutation\",\n      \"location\": \"AES_ShiftRows\",\n      \"what"
+          },
+          {
+            "text": "\": \"Row permutation of the AES state matrix\",\n      \"spread\": \"Rearranges bytes across columns to maximize bit-level diffusion\"\n"
+          },
+          {
+            "text": "    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\": \""
+          },
+          {
+            "text": "Iterative application of SubBytes, ShiftRows, and MixColumns\",\n      \"spread\": \"Multi-stage cascade ensures single"
+          },
+          {
+            "text": " bit change affects all output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"Full AES cipher implementation exhibiting strong structural diffusion through iterative substitution"
+          },
+          {
+            "text": "-permutation and mixing stages.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TeU+beS6QlVvQmKPAPcYXQgnDSlF8VlDoK6zHnXHFo8b7XztcJNYK37dTyAur1keNE0I0KUVG4DEChgDL/A0NDo4HSNLrFyHLMn0LEDmC+9ueRKYe470bIRg="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 38178,
+    "candidatesTokenCount": 295,
+    "totalTokenCount": 38473,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38178
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "1LXhapT2M5Xv694PrvSYgAc"
+}

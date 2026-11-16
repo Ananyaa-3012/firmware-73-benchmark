@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "299efdd2a7d9e006aa3492cc9a691b70e806217f7c4a09545d55007bf75adf18",
+  "prompt_chars": 25583,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \"what\": \"S-box lookups and xor chaining on state bytes\",\n      \"spread\": \"nonlinear substitution spreads one bit across multiple state bytes\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101249\",\n      \"what\": \"vector additions and multiplications over xmm registers\",\n      \"spread\": \"repeated additions accumulate changes across parallel byte lanes\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"bit shuffling sequences with pshufb/pshuflw\",\n      \"spread\": \"complex bit permutations mix bits throughout the 128-bit block\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation featuring rounds of S-box substitution, linear mixing, shifts, and key additions providing strong avalanche effect.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES implementation featuring rounds of S-box substitution, linear mixing, shifts, and key additions providing strong avalanche effect."
+  },
+  "usage": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 322,
+    "totalTokenCount": 15428,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 13.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:13:38+00:00"
+}

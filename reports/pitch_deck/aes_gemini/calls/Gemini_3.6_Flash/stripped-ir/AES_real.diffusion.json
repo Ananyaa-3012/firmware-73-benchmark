@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "e725244ab9546af8ae9baef7edb80d835d7892325cd84e55c37732fad858a16f",
+  "prompt_chars": 39133,
+  "answer": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"100\",\n      \"what\": \"State bytes mixed using GF(2^8) matrix multiplication and XOR operations\",\n      \"spread\": \"One input byte influences four output bytes within a column per round\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"288\",\n      \"what\": \"Byte rearrangement across matrix columns implementing AES ShiftRows mapping\",\n      \"spread\": \"Distributes column-mixed bytes across all state columns for inter-column diffusion\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"100\",\n      \"what\": \"Sequential repetition of substitution, permutation, linear mixing, and key XOR\",\n      \"spread\": \"Achieves full avalanche, making each output bit depend on all input bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES-128 encryption implementation providing complete block-wide bit dependency spread and strong avalanche potential across ten iterative round stages.\"\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Full AES-128 encryption implementation providing complete block-wide bit dependency spread and strong avalanche potential across ten iterative round stages."
+  },
+  "usage": {
+    "promptTokenCount": 19941,
+    "candidatesTokenCount": 317,
+    "totalTokenCount": 21458,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 19941
+      }
+    ],
+    "thoughtsTokenCount": 1200,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 31.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:54:07+00:00"
+}

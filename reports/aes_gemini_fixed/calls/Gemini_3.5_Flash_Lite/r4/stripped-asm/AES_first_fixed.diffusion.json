@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "2b88074f4e8b307cfaa7c56908360c759dcce7570704794bcf2015a76658948e",
+  "prompt_chars": 28356,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.85,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101380\",\n      \"what\": \"Multiplication, byte additions, and index updates across state buffer\",\n      \"spread\": \"A single input byte multiplies and accumulates across multiple state bytes iteratively.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00101164\",\n      \"what\": \"SIMD parallel byte additions (`paddb`) with round constants\",\n      \"spread\": \"Constant additions shift all state bytes simultaneously in each round.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101760\",\n      \"what\": \"Non-linear byte indexing and masking (`and`, `lea`, `shl`, `xor`)\",\n      \"spread\": \"Shuffles and substitutes bytes based on intermediate values, spreading bit dependencies.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary\": \"Iterative multi-stage mixing via arithmetic multiplications, constant additions, and non-linear byte permutations achieves strong avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "Iterative multi-stage mixing via arithmetic multiplications, constant additions, and non-linear byte permutations achieves strong avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 341,
+    "totalTokenCount": 16341,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 1.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:52:05+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "180495a2efc1345f197a3e37410da9d245d195e8397a92c12e860267f7a10a04",
+  "prompt_chars": 65142,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128 encryption implementation where @7 represents the S-box, @8 is the expanded key storage, @9 is the Rcon array, function @13/@17 performs key expansion, and function @15/@14 performs polynomial matrix mixing (MixColumns/ShiftRows/SubBytes).\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Substitution-box (S-box) implemented as a 256-byte static lookup table providing cryptographic non-linearity.\"\n    },\n    {\n      \"location\": \"@13\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AES key schedule expansion loop combining table lookups, round constants, and XOR operations across 44 words.\"\n    },\n    {\n      \"location\": \"@15\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Finite field arithmetic ($\\\\text{GF}(2^8)$ multiplication via conditional shifts and XORs) used in MixColumns.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements standard AES-128 encryption with explicit S-boxes, MixColumns, and key expansion logic. Key dependence is classified as INDIRECT because the secret key material is pre-expanded and stored in internal buffers rather than passed as explicit raw parameters at each round function level.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements standard AES-128 encryption with explicit S-boxes, MixColumns, and key expansion logic. Key dependence is classified as INDIRECT because the secret key material is pre-expanded and stored in internal buffers rather than passed as explicit raw parameters at each round function level.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 34714,
+    "candidatesTokenCount": 461,
+    "totalTokenCount": 35175,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34714
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 37.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:50:31+00:00"
+}

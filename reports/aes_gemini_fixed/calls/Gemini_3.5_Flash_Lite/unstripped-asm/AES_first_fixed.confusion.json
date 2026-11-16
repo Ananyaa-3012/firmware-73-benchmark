@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "af472d6f4afc56555e51979e360335cb42883da4a82d671fe253a0f2d00946a2",
+  "prompt_chars": 28394,
+  "answer": "```json\n{\n  \"f_x\": \"For each round: block = ShiftRows(block) + constant; block = AddRoundKey(block, key)\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x0010115a\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AES_AddRoundKey mixes byte multiplications and accumulations dependent on the key pointer (rsi) and block data (rdi).\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"AES_ShiftRows performs index calculations and byte lookups based on the data block's contents.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round mixing function combining custom non-linear byte multiplications in AES_AddRoundKey and data-dependent permutations in AES_ShiftRows. The key passed via rsi directly participates in every mixing round, establishing strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round mixing function combining custom non-linear byte multiplications in AES_AddRoundKey and data-dependent permutations in AES_ShiftRows. The key passed via rsi directly participates in every mixing round, establishing strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15536,
+    "candidatesTokenCount": 339,
+    "totalTokenCount": 15875,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15536
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:46:28+00:00"
+}

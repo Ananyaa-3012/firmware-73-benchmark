@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+  "prompt_chars": 36567,
+  "answer": "{\n  \"f_x\": \"function encrypt(state[16], key[16]):\\n  for round = 0 to 9:\\n    state = mix_columns_mod256(state, key) // @8: 4x4 matrix-like modular add/mul\\n    state = (round == 0) ? (state - 3) : ((round % 2 == 1) ? (state - 3) : (state + 3))\\n    state = data_dependent_permute(state)  // @9: state[i] = state[((state[i] << 2) & 12) + (i % 4)]\\n    if round > 0:\\n      state = (round % 2 == 1) ? (state + 3) : (state - 3)\\n  state = mix_columns_mod256(state, key)\\n  return state\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs modular multiplication and addition in Z_256 combining round state and key bytes (%21 = mul i8 %20, %18).\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Computes load indices based on state values (%5 = and (shl state[i], 2), 12) creating non-linear data-dependent shuffling.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Executes 10 iterative rounds chaining modular arithmetic block mixing (@8), constant additions, and state-dependent shuffling (@9).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm implements a 10-round cipher f(x, k) explicitly mixing key `@0` into state `@1` via modular multiplication/addition (@8) and data-dependent permutations (@9). The explicit key participation in repeated non-linear rounds confirms STRONG key dependence.\"\n  }\n}",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm implements a 10-round cipher f(x, k) explicitly mixing key `@0` into state `@1` via modular multiplication/addition (@8) and data-dependent permutations (@9). The explicit key participation in repeated non-linear rounds confirms STRONG key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18731,
+    "candidatesTokenCount": 611,
+    "totalTokenCount": 21284,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18731
+      }
+    ],
+    "thoughtsTokenCount": 1942,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 2,
+  "wall_s": 1251.8,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-28T09:21:46+00:00"
+}

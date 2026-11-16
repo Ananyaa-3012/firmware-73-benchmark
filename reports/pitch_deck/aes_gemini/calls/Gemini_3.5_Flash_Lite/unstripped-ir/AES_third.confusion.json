@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_third",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "1260d0a6bb5876b2d0dab08eb6ad5e3b25e8f4ab13fa1b694867f04dec98e321",
+  "prompt_chars": 66074,
+  "answer": "```json\n{\n  \"f_x\": \"state = AES_AddRoundKey(state, subkey); for i = 1 to 9: state = MixColumns(ShiftRows(SubBytes(state))) ^ subkey; state = ShiftRows(SubBytes(state)) ^ subkey; (Where SubBytes utilizes an explicit 256-byte S-box table, and key schedule generates round keys via S-box/Rcon iterations.)\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process / key_schedule\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"S-box substitutions provide non-linear confusion via table lookups indexed by state and key bytes.\"\n    },\n    {\n      \"location\": \"AES_AddRoundKey / AES_Process\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Multi-round iterative mixing (SubBytes, ShiftRows, MixColumns, AddRoundKey) non-linearly diffuses state and explicitly integrates round-key material via XOR operations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a complete AES cipher (encryption/decryption modes via flag) with visible key schedule, S-box table lookups, and multi-round structural mixing. Secret key bytes from @Original_Key are non-linearly combined into state via round keys.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a complete AES cipher (encryption/decryption modes via flag) with visible key schedule, S-box table lookups, and multi-round structural mixing. Secret key bytes from @Original_Key are non-linearly combined into state via round keys.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 34310,
+    "candidatesTokenCount": 417,
+    "totalTokenCount": 34727,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34310
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 28.5,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:44:38+00:00"
+}

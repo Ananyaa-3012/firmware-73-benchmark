@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6a1e3b7de50938a51da83a83af9ef37360b69025d891fcb04d011a28bad384ef",
+  "prompt_chars": 39994,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_Process.AES_GetRoundKey.exit\",\n      \"what\": \"State bytes combined via shifts, selects, and XORs.\",\n      \"spread\": \"Single input bit affects entire block through mixing.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"AES_Process.AES_GetRoundKey.exit\",\n      \"what\": \"S_box lookups and extractelement vectors.\",\n      \"spread\": \"Non-linear substitution cascades into adjacent bytes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process.key_schedule.exit\",\n      \"what\": \"Multi-round key expansion and sub-byte XORs.\",\n      \"spread\": \"Avalanche effect spreads dependencies across 10 rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES implementation exhibiting strong structural diffusion with extensive multi-round bit mixing and avalanche potential.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES implementation exhibiting strong structural diffusion with extensive multi-round bit mixing and avalanche potential."
+  },
+  "usage": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 305,
+    "totalTokenCount": 20576,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 25.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:54:40+00:00"
+}

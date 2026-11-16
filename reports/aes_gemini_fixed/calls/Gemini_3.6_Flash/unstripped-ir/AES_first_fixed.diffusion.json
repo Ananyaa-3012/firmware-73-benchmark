@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "a33afda39b7bd41bd8e09bc72f40a75e8c1a5c2a0509a426619776a3281f9879",
+  "prompt_chars": 36916,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%26 in @AES_AddRoundKey\",\n      \"what\": \"%25 and %21 combining multiple array elements via multiplication and addition\",\n      \"spread\": \"Single byte modification propagates across adjacent byte values through arithmetic accumulation\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"%6 in @AES_ShiftRows\",\n      \"what\": \"Byte values shifted and masked to compute GEP offsets for permutations\",\n      \"spread\": \"Shifts byte positions across the 16-byte state vector\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Repeated sequence of AES_AddRoundKey, vector additions, and AES_ShiftRows\",\n      \"spread\": \"Cascades local byte mixing across all 16 state bytes over multiple rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Sequential rounds of multi-byte arithmetic mixing and permutation create extensive bit-dependency cascade across all output bytes.\"\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "Sequential rounds of multi-byte arithmetic mixing and permutation create extensive bit-dependency cascade across all output bytes."
+  },
+  "usage": {
+    "promptTokenCount": 18870,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 20365,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18870
+      }
+    ],
+    "thoughtsTokenCount": 1168,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 15.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:40:18+00:00"
+}

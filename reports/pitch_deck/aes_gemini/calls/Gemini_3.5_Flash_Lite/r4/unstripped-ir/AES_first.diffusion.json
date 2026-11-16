@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "93ff68dbff68063f3252007fcfbaaae304dc9048cd7e3598ccc01528dc94e6de",
+  "prompt_chars": 32483,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@AES_AddRoundKey\",\n      \"what\": \"Multiplies and adds key bytes with state bytes\",\n      \"spread\": \"Single input byte influences entire 16-byte state block\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Iterates AES_AddRoundKey across multiple rounds\",\n      \"spread\": \"Cascades bit-level dependencies through numerous sequential stages\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"@AES_Process\",\n      \"what\": \"Vector shufflevector duplicating vector elements\",\n      \"spread\": \"Broadcasts values to widen bit dependency across vector lanes\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n  },\n  \"summary\": \"Strong avalanche effect achieved via heavy multi-stage arithmetic mixing and round-key cascading.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Strong avalanche effect achieved via heavy multi-stage arithmetic mixing and round-key cascading."
+  },
+  "usage": {
+    "promptTokenCount": 16506,
+    "candidatesTokenCount": 291,
+    "totalTokenCount": 16797,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16506
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 17.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:58:51+00:00"
+}

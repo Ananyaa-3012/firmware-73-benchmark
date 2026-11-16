@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"For each round: block = Shift"
+          },
+          {
+            "text": "Rows(block) + constant; block = AddRoundKey(block, key)\",\n  \"confusion_score\": 0.85"
+          },
+          {
+            "text": ",\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    "
+          },
+          {
+            "text": "{\n      \"addr\": \"0x0010115a\",\n      \"pattern\": \"iterative_mixing\","
+          },
+          {
+            "text": "\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree"
+          },
+          {
+            "text": "\": 2,\n      \"justification\": \"AES_AddRoundKey mixes state bytes with key bytes via multiplications and"
+          },
+          {
+            "text": " cumulative additions.\"\n    },\n    {\n      \"addr\": \"0x0010176"
+          },
+          {
+            "text": "0\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\":"
+          },
+          {
+            "text": " \"AES_ShiftRows uses data bytes as indices/offsets into the state matrix.\"\n    }\n  ],\n  \"justification\":"
+          },
+          {
+            "text": " {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an iterative block"
+          },
+          {
+            "text": " cipher structure using rounds of byte-level multiplications and dependent indexing (ShiftRows and AddRoundKey). Key dependence is INDIRECT"
+          },
+          {
+            "text": " through multi-byte round key propagation and mixed arithmetic.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TNrSZuGwKN4d2Guj5jCvFUrL8negwSdM4K6JKXghGwTxn2YuzGYhNdNrVkaZ3rnP0c3UDJRn0vV06TSFFa3T/O/5sBHLwAN2LydUX9tEt/OnRx4eGvwovsco="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15536,
+    "candidatesTokenCount": 318,
+    "totalTokenCount": 15854,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15536
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "S8LiatSTBKWT694P2Jim2Ac"
+}

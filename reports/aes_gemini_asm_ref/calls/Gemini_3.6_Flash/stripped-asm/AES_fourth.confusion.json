@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+  "prompt_chars": 26266,
+  "answer": "```json\n{\n  \"f_x\": \"AES-like block cipher encryption: f(x, K) = FinalRound( IterativeRounds( AddRoundKey(x, RK_0), RK_{1..9} ) ), where RK = KeyExpand(K, SBox, Rcon)\",\n  \"confusion_score\": 0.90,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x1011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Key schedule expansion uses non-linear AES S-box lookup table DAT_00104040 indexed by key bytes.\"\n    },\n    {\n      \"addr\": \"0x101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"10-round iterative mixing transformation operating on 128-bit SIMD registers with round key additions.\"\n    },\n    {\n      \"addr\": \"0x101274\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Conditional finite field GF(2^8) polynomial reduction via CMOVE based on high-bit mask extracted from state byte.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES-style block cipher featuring full key expansion (S-box table lookups + Rcon) and 10 round transformations with non-linear finite field modular arithmetic and conditional reductions. Key reliance is STRONG as the raw key is explicitly expanded and mixed per round.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES-style block cipher featuring full key expansion (S-box table lookups + Rcon) and 10 round transformations with non-linear finite field modular arithmetic and conditional reductions. Key reliance is STRONG as the raw key is explicitly expanded and mixed per round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 470,
+    "totalTokenCount": 18673,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "thoughtsTokenCount": 2550,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 4,
+  "wall_s": 216.4,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:21:19+00:00"
+}

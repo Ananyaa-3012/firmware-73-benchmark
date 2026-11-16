@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "299efdd2a7d9e006aa3492cc9a691b70e806217f7c4a09545d55007bf75adf18",
+  "prompt_chars": 25583,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001011f1\",\n      \"what\": \"S_box substitution combined via xor across state bytes\",\n      \"spread\": \"single input bit spreads to multiple byte columns via S-box non-linearity\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101249\",\n      \"what\": \"Repeated paddb and conditional adds across 10 rounds\",\n      \"spread\": \"avalanche effect propagates changes across entire 128-bit state matrix\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"SIMD pack, unpack, and shuffle instructions (pshuflw, pshufhw, pshufd)\",\n      \"spread\": \"scrambles bits across vector elements for maximal diffusion\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibiting strong structural diffusion through iterative S-box substitution, linear mixing, and SIMD shuffles.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES cipher implementation exhibiting strong structural diffusion through iterative S-box substitution, linear mixing, and SIMD shuffles."
+  },
+  "usage": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 15451,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 8.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:19:52+00:00"
+}

@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n"
+          },
+          {
+            "text": "      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101380\",\n      "
+          },
+          {
+            "text": "\"what\": \"multiplications and accumulated byte additions across state and input\",\n      \"spread\": \"single input bit spreads"
+          },
+          {
+            "text": " to multiple byte outcomes via cascading multiplication additions\"\n    },\n    {\n      \"type\": \"cascade\",\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101760\",\n      \"what\": \"index-based"
+          },
+          {
+            "text": " byte reordering and logical mask operations\",\n      \"spread\": \"recombines diffused bytes positionally, intensifying bit"
+          },
+          {
+            "text": " dependency across the entire block\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0"
+          },
+          {
+            "text": "x0010115f\",\n      \"what\": \"vector additions (paddb) with constant"
+          },
+          {
+            "text": " tables interleaved with mixing functions\",\n      \"spread\": \"modifies all 16 state bytes repeatedly across multiple rounds,"
+          },
+          {
+            "text": " ensuring full avalanche\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 12\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Multi-round arithmetic mixing and byte permutations provide deep bit-dependency spread and strong"
+          },
+          {
+            "text": " avalanche potential across the state.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T2SSypXdJCF0tTxiJOmcAA6/KdVdNH8mElGzYVUV2rhZf22YLMgA2t6LYep2lIfgVd9FcLR0ZwJwlFFWWu7wijaMwunQVdTq9kkyOGaaDcjWoCTubMXZW4ZI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 334,
+    "totalTokenCount": 16334,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "ysHiap-9I9eUz7sPz7W8uQ0"
+}

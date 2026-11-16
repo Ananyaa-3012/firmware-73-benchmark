@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "5aada2626c439bf6a741f83b697a3759b0625bba217940feb17cdd679b4dfb89",
+  "prompt_chars": 25875,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(data, Original_Key) -> AES Encryption with expanded key schedule and custom non-linear mixing rounds\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Key schedule generation routine utilizing S-box lookups and XOR operations to derive round keys.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Complex SIMD-based diffusion and substitution layers mixing state bytes with conditional branches and bitwise operations.\"\n    },\n    {\n      \"addr\": \"0x001018a0\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"AES_GetRoundKey extracts pre-expanded key material linearly by index lookup.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements an AES encryption pipeline featuring S-box non-linear transformations, bitwise mixing, and a key expansion routine. Key dependence is classified as INDIRECT because the algorithm operates on pre-expanded key blocks stored in g_W_key rather than directly referencing the original key stream during rounds.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements an AES encryption pipeline featuring S-box non-linear transformations, bitwise mixing, and a key expansion routine. Key dependence is classified as INDIRECT because the algorithm operates on pre-expanded key blocks stored in g_W_key rather than directly referencing the original key stream during rounds.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 427,
+    "totalTokenCount": 15585,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 6.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:16:44+00:00"
+}

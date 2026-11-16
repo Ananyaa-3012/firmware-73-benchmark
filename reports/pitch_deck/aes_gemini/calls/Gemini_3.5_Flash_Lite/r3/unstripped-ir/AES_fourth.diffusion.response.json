@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"Vector loads, additions"
+          },
+          {
+            "text": ", shifts, and sbox lookups\",\n      \"spread\": \"Single input byte cascades across entire 16-"
+          },
+          {
+            "text": "byte state via multi-round mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"key_schedule\",\n      \"what\": \"Sbox substitutions and XOR operations\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Key bits spread diffusely across all expanded round keys\"\n    }\n  ],\n  \"metrics\": {"
+          },
+          {
+            "text": "\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full"
+          },
+          {
+            "text": " AES round structure exhibits strong avalanche potential, spreading every input bit across multiple output bytes.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TBBBCdrH0gsefDoVx3hqnThQw3Ql3T2RwT9gg+Llq293NAf4y/yCqow6lETkI7+Zs758cuMpMGkrx8DKLwz4MrypyoqsKzY8Hf9pCdGf9ONdv1R15zpnVD9E="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 236,
+    "totalTokenCount": 16971,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "OWPfaofuFvaf4t4PoJXZ6As"
+}

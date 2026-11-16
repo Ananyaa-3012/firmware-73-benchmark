@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "56bde52b19441b7dd554346a76cb7be6bfeb13813dcade6e2a8cb1db67f48c6f",
+  "prompt_chars": 28102,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.85,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101385\",\n      \"what\": \"MUL and ADD operations combining key bytes and state bytes\",\n      \"spread\": \"Multiplies and accumulates input bits across state bytes, causing cascading avalanche effects.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101760\",\n      \"what\": \"ShiftRows transformations using indexing and bitwise logic\",\n      \"spread\": \"Permutes byte positions across the block, ensuring changes spread to different columns.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101164\",\n      \"what\": \"paddb SIMD addition with constants\",\n      \"spread\": \"Adds constant byte values to the vector state, contributing to non-linear propagation.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"High structural diffusion achieved through multi-round arithmetic mixing, multiplications, and state permutations.\"\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "High structural diffusion achieved through multi-round arithmetic mixing, multiplications, and state permutations."
+  },
+  "usage": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 326,
+    "totalTokenCount": 15810,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:51:15+00:00"
+}

@@ -1,0 +1,4 @@
+algo,mean,std,min,max,count,cls
+nsichneu,0.2,,0.2,0.2,1,other
+pc4,0.92,,0.92,0.92,1,block
+wikisort,0.0,,0.0,0.0,1,other

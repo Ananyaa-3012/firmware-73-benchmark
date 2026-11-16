@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6b2370f2d565dd74464c4be8cd3023247e6fa8f1cecd9fce958da57d6e2f5fbb",
+  "prompt_chars": 33670,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"Vector loads, additions, shifts, and sbox lookups\",\n      \"spread\": \"Single input byte cascades across entire 16-byte state via multi-round mixing\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"key_schedule\",\n      \"what\": \"Sbox substitutions and XOR operations\",\n      \"spread\": \"Key bits spread diffusely across all expanded round keys\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full AES round structure exhibits strong avalanche potential, spreading every input bit across multiple output bytes.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full AES round structure exhibits strong avalanche potential, spreading every input bit across multiple output bytes."
+  },
+  "usage": {
+    "promptTokenCount": 16735,
+    "candidatesTokenCount": 236,
+    "totalTokenCount": 16971,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16735
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 20.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:27:25+00:00"
+}

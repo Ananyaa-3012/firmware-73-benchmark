@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "addr\": \"0x001011b0\",\n      \"what\": \"AES SubBytes and Shift"
+          },
+          {
+            "text": "Rows equivalents via iterative XOR operations\",\n      \"spread\": \"Single input byte cascades through multiple state matrix columns via XOR accumulation"
+          },
+          {
+            "text": "\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101868\",\n      \"what\": \"Multiplication-based Galois field operations mixed with matrix state"
+          },
+          {
+            "text": " bytes\",\n      \"spread\": \"Multiplication instruction (MUL) expands single-bit inputs across entire 8-bit"
+          },
+          {
+            "text": " output bytes\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \""
+          },
+          {
+            "text": "0x001012d0\",\n      \"what\": \"Conditional arithmetic shifts and bitwise XORs ("
+          },
+          {
+            "text": "MixColumns)\",\n      \"spread\": \"Feedback loops combine multiple bytes into single output bits producing avalanche effect\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    "
+          },
+          {
+            "text": "\"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },"
+          },
+          {
+            "text": "\n  \"summary\": \"AES-like block cipher implementation with robust S-box, ShiftRows, and MixColumns providing maximal"
+          },
+          {
+            "text": " avalanche spread.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T/bSfctcc7iYE7JdO04lbI0sJbRDp+VUKeCabdYOAnu47xSNcJ2SZHOAJcz13URxeMtD/L2Z1lx0xEgIQy505bYuPLG/xBkCJAgHZ19vcWjCmGf3BzAkIymE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 29313,
+    "candidatesTokenCount": 330,
+    "totalTokenCount": 29643,
+    "cachedContentTokenCount": 26594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 29313
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 26594
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "pMLiasjsEv6Wz7sPn9Ch0Aw"
+}

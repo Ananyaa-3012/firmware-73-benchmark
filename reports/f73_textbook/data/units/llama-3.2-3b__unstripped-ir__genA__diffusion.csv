@@ -1,0 +1,9 @@
+algo,mean,std,min,max,count,cls
+autokey,0.7,,0.7,0.7,1,stream
+blowfish,0.7,,0.7,0.7,1,block
+firmware_bitscrambler_verse1,0.8,,0.8,0.8,1,other
+md5sum,0.8,,0.8,0.8,1,hash
+minver,0.8,,0.8,0.8,1,other
+picojpeg,0.7,,0.7,0.7,1,other
+slre,0.8,,0.8,0.8,1,other
+tea,0.8,,0.8,0.8,1,block

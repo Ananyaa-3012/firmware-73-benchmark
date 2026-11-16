@@ -1,0 +1,103 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES-like Cipher State Transformation"
+          },
+          {
+            "text": " combining S-Box substitution (DAT_00104040), MixColumns/ShiftRows-like operations, addition mixing"
+          },
+          {
+            "text": " steps, and bit/shuffle permutations on 16-byte blocks using expanded key streams.\",\n  \"confusion_"
+          },
+          {
+            "text": "score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \""
+          },
+          {
+            "text": "observed_patterns\": [\n    {\n      \"addr\": \"0x00101190\",\n      \""
+          },
+          {
+            "text": "pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_"
+          },
+          {
+            "text": "linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Linear key expansion or round"
+          },
+          {
+            "text": "-key generation loop involving XOR and byte shifts.\"\n    },\n    {\n      \"addr\": \"0x00"
+          },
+          {
+            "text": "1011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_"
+          },
+          {
+            "text": "data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n"
+          },
+          {
+            "text": "      \"justification\": \"Substitution box (S-box) byte lookup using table DAT_00104"
+          },
+          {
+            "text": "040, introducing strong non-linearity.\"\n    },\n    {\n      \"addr\": \"0x001"
+          },
+          {
+            "text": "01240\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_"
+          },
+          {
+            "text": "dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\":"
+          },
+          {
+            "text": " \"Complex iterative byte/vector additions (paddb) combined with conditional data-dependent routing (cmove) and bit"
+          },
+          {
+            "text": " masking.\"\n    },\n    {\n      \"addr\": \"0x00101562"
+          },
+          {
+            "text": "\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"SIMD"
+          },
+          {
+            "text": " unpacking, bitwise masking (pand, pandn, por), and explicit shuffle permutations (pshufd, pshuflw)"
+          },
+          {
+            "text": " mixing state bits.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON"
+          },
+          {
+            "text": "-LINEAR\",\n    \"analysis\": \"Heavy use of S-box lookups, conditional moves driven by bitmasks"
+          },
+          {
+            "text": ", and SIMD shuffles provide exceptionally high structural confusion. Key dependence is INDIRECT due to structured round keys derived from expansion"
+          },
+          {
+            "text": " routines.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TUeisY5Mn/60ZLFUnDTeCBYYqIaOKS9/hivLx8pMFY5KlD4iLeMFgmy/1/Lc1Yzjcx0Dxl3ie5A6btWME1AIVX7kse5p/VfaAXq+Himo/r1iEp+GsQKsqcsk="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 555,
+    "totalTokenCount": 16208,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "chzjaqHUOO7C694P8KGioAE"
+}

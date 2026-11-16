@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_third_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c8a1f8ea27fe34ca8a3dc942e395bae55680f1224bb90508d8add6a1e7fc8deb",
+  "prompt_chars": 73410,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(ptr data, ptr key): performs AES key expansion (using S_box and Rcon) followed by multi-round block transformation involving SubBytes, ShiftRows, MixColumns (or inverse equivalents based on 'flag'), and AddRoundKey.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"AES_Process entry / key_schedule\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 256,\n      \"justification\": \"S-box substitutions implemented via array indexing based on byte values during key expansion and state updates.\"\n    },\n    {\n      \"location\": \"AES_Process round loop\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Ten rounds of non-linear state transformations (SubBytes, ShiftRows, MixColumns/AddRoundKey) combining the data block and explicit round keys derived from 'Original_Key'.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the complete Advanced Encryption Standard (AES) cipher. It features explicit S-box non-linear substitutions, round-based iterative mixing, and explicit key material ('Original_Key') expanded and mixed non-linearly into the state via XOR and table lookups, resulting in high structural confusion and strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements the complete Advanced Encryption Standard (AES) cipher. It features explicit S-box non-linear substitutions, round-based iterative mixing, and explicit key material ('Original_Key') expanded and mixed non-linearly into the state via XOR and table lookups, resulting in high structural confusion and strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 38263,
+    "candidatesTokenCount": 390,
+    "totalTokenCount": 38653,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 38263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 4.6,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:39:11+00:00"
+}

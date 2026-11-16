@@ -1,0 +1,77 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion"
+          },
+          {
+            "text": "_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear"
+          },
+          {
+            "text": "_mixing\",\n      \"location\": \"@8\",\n      \"what\": \"Nested multiplications and additions combining state and key bytes\",\n      "
+          },
+          {
+            "text": "\"spread\": \"Multiplication propagates input bits across adjacent bytes in 16-byte block\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"bit_permutation\",\n      \"location\": \"@9\",\n      \"what\":"
+          },
+          {
+            "text": " \"Shift, XOR, and index calculations based on byte values\",\n      \"spread\": \"Value-dependent indexing spreads"
+          },
+          {
+            "text": " input bits to disparate byte offsets\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"@7\",\n      \"what\": \"Iterative sequence of 10 mixing rounds combining @8 and @9\","
+          },
+          {
+            "text": "\n      \"spread\": \"Full avalanche effect across all 128 output bits after multiple stages\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Multi-round mixing network with value-dependent permutations and linear combinations achieving strong avalanche diffusion.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T0nS9Mprbp1c6KLBA9zhlUEoJqssYR9Kblh+8rKrNWRN3egvreqnv1ei5Q8D2kSR/M/hJ25UzbsYM/kRmLuw6WOgFfQLcAl+SbL9eIMV2aAW9UBawR4E7FKE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 18646,
+    "candidatesTokenCount": 295,
+    "totalTokenCount": 18941,
+    "cachedContentTokenCount": 16355,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18646
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16355
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "J7XhasPWCpLN1_oPlb6X6Q8"
+}

@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json\n{\n  \"f_x\": \"For"
+          },
+          {
+            "text": " round i from 1 to 11: apply mixing function FUN_00101380 using"
+          },
+          {
+            "text": " key bytes from rsi, add round constant (paddb), then apply S-box/permutation layer FUN_0010"
+          },
+          {
+            "text": "1760.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence"
+          },
+          {
+            "text": "_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \""
+          },
+          {
+            "text": "0x00101380\",\n      \"pattern\": \"iterative_mixing\",\n      \"is"
+          },
+          {
+            "text": "_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,"
+          },
+          {
+            "text": "\n      \"justification\": \"Multiplies state bytes by key bytes (mul instruction), introducing arithmetic non-linearity and strong"
+          },
+          {
+            "text": " key mixing.\"\n    },\n    {\n      \"addr\": \"0x00101760\","
+          },
+          {
+            "text": "\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n"
+          },
+          {
+            "text": "      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs byte indexing"
+          },
+          {
+            "text": " and masking operations based on state values, implementing a substitution/permutation network.\"\n    },\n    {\n      \"addr\":"
+          },
+          {
+            "text": " \"0x00101154\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data"
+          },
+          {
+            "text": "_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \""
+          },
+          {
+            "text": "justification\": \"Vector additions (paddb) with round constants from .rodata tables across multiple rounds.\"\n    }\n"
+          },
+          {
+            "text": "  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \""
+          },
+          {
+            "text": "analysis\": \"The algorithm implements a multi-round substitution-permutation network combining byte-level multiplications (key dependence) with data-dependent"
+          },
+          {
+            "text": " table indices and vector constant additions. High non-linear confusion and indirect key schedule integration are structurally evident.\"\n  }\n}"
+          },
+          {
+            "text": "\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TqmdAMgDpcvccNCX8dcKiEAfvqPooACpPO0Tr6pinujPtNrMOOKkZfZ8NOrQ2k6oB8o7kA4DjOmd8Pq1XG88MommRdwWCK9fa1dnlcuX9KqDXuOx75Ua0v5M="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 452,
+    "totalTokenCount": 16504,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "HsLiar_LIuei694Py_PK8AQ"
+}

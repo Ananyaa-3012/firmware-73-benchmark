@@ -1,0 +1,70 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"S-box table look"
+          },
+          {
+            "text": "ups and XOR combinations over data block\",\n      \"spread\": \"Single input byte propagates to multiple output bytes via wide"
+          },
+          {
+            "text": " mixing loops\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@1"
+          },
+          {
+            "text": "6\",\n      \"what\": \"Multi-round arithmetic mixing, multiplications, and additions\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Iterative round application ensures avalanche spread across all 16 bytes\"\n    },\n    {\n      \"type"
+          },
+          {
+            "text": "\": \"bit_permutation\",\n      \"location\": \"%116\",\n      \"what\": \"Shuffle vectors and byte"
+          },
+          {
+            "text": " remappings across 10 rounds\",\n      \"spread\": \"Ensures complete bit dependency propagation over multi-stage"
+          },
+          {
+            "text": " rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many"
+          },
+          {
+            "text": "(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n"
+          },
+          {
+            "text": "  },\n  \"summary\": \"Multi-stage iterative mixing routines provide wide bit-dependency spread and avalanche characteristics.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TuvL2voOJ9V3ty4UgvWxSn1OJ459sm2Ip0Uc9t/edG510ZjR5wuT54fP+t5d74ovOyq6maXVv97R/VTWJNTRE3YZOo3LVjKlpcEHUSIsyQ4I1yOZg397d4cw="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33816,
+    "candidatesTokenCount": 296,
+    "totalTokenCount": 34112,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "zlrfarutKN_A694Pwa3kgQg"
+}

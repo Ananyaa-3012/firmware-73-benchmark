@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "cascade\",\n      \"addr\": \"0x001014e0\",\n      \"what\": \"x"
+          },
+          {
+            "text": "mm0, S_box, MixColumns\",\n      \"spread\": \"AES round function substitutes bytes and mixes columns achieving"
+          },
+          {
+            "text": " full avalanche.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \""
+          },
+          {
+            "text": "0x00101600\",\n      \"what\": \"rcx, rdx, r"
+          },
+          {
+            "text": "bp, rdi\",\n      \"spread\": \"GF(2^8) multiplication and XOR combinations spread bit changes across columns"
+          },
+          {
+            "text": ".\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101440\",\n      \"what\": \"rcx, S_box, Rcon\",\n      \"spread"
+          },
+          {
+            "text": "\": \"Key schedule operations combine bytes using S-box and XOR to diffuse key bits.\"\n    }\n  ],\n  \"metrics\":"
+          },
+          {
+            "text": " {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input"
+          },
+          {
+            "text": "\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \""
+          },
+          {
+            "text": "AES cipher implementation provides strong avalanche effect and high structural diffusion across ten rounds.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TiNC8Nr5cK63K8CBSH0dLisFHUTRk/KO4fGxAWvdEFFb/1TSi9IJ19Gcn+x9ID13SjBYmW/PDKIgYK1c3VUpBT7S7av5KuDFeafpUmq7nGsh89KGEQYpPh28="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16476,
+    "candidatesTokenCount": 321,
+    "totalTokenCount": 16797,
+    "cachedContentTokenCount": 14308,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16476
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 14308
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "-hzjaueiG6zC694Pt7z0mAM"
+}

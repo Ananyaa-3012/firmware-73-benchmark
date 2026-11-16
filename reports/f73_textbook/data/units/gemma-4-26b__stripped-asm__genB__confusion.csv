@@ -1,0 +1,5 @@
+algo,mean,std,min,max,count,cls
+huffbench,0.88,,0.88,0.88,1,other
+pc4,0.95,0.0,0.95,0.95,2,block
+picojpeg,0.88,,0.88,0.88,1,other
+qrduino,0.88,,0.88,0.88,1,other

@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"AES_AddRoundKey\",\n      \"what\": \"%7, %6"
+          },
+          {
+            "text": " (xor byte mixing)\",\n      \"spread\": \"Single byte changes spread across entire state via XOR operations\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\":"
+          },
+          {
+            "text": " \"S_box lookups and MixColumns\",\n      \"spread\": \"Non-linear substitutions combined with linear mixing"
+          },
+          {
+            "text": " achieve full avalanche\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\":"
+          },
+          {
+            "text": " \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \""
+          },
+          {
+            "text": "stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibiting strong structural diffusion with multi-stage nonlinear"
+          },
+          {
+            "text": " substitution and linear mixing.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TiwnLv3xgO5q+hhel2R15aqz5fSaC5QW3esiZK7VcZL09oUf760QDXntCedd5ub6gURAaAz9VnqMs4ONzKEMlK2ZQC8wh1mYLjLRT6jqMREjLOIsWLN/NP0s="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 34225,
+    "candidatesTokenCount": 229,
+    "totalTokenCount": 34454,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34225
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "9HLfauKzLIrF694Pu9jh4AY"
+}

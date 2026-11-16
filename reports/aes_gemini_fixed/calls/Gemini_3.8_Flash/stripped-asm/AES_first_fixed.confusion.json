@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c44b220f05ee507502076c7609021b6e7e87ce6deab9bd4ef9c90ab77884ab93",
+  "prompt_chars": 28648,
+  "answer": "```json\n{\n  \"f_x\": \"state = input; for r in 0..9: { state = LinearMix(state, K); state = (state + 0xFD) mod 256; state = DataDepLookup(state); if r > 0: state = (state + 0x03) mod 256; }; state = LinearMix(state, K)\",\n  \"confusion_score\": 0.70,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101150\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Iterates an SPN-style loop across 10 rounds chaining key mixing, byte additions, and substitutions.\"\n    },\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Computes triangular/matrix multiply-accumulate operations over Z_256 directly combining state and key bytes.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs self-referential non-linear indexing where 2 bits of each state byte select replacement bytes from the state.\"\n    },\n    {\n      \"addr\": \"0x00101164\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Applies SIMD byte-wise modular addition (paddb) with constant round offsets.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"Non-linearity originates from data-dependent lookups in FUN_00101760 iterating within f(x). Key dependence is STRONG because key buffer DAT_00104020 is explicitly supplied as the multiplicand matrix to FUN_00101380 across every round.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.7,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"Non-linearity originates from data-dependent lookups in FUN_00101760 iterating within f(x). Key dependence is STRONG because key buffer DAT_00104020 is explicitly supplied as the multiplicand matrix to FUN_00101380 across every round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 593,
+    "totalTokenCount": 19931,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "thoughtsTokenCount": 3286,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 60.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T04:12:20+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "8b0b827a1069e83b684a3710f997f35e12685cd430a92e466f82fc13d1735fb2",
+  "prompt_chars": 37236,
+  "answer": "```json\n{\n  \"f_x\": \"State vector `data` (16 bytes) undergoes multiple rounds in `@AES_Process`. Each round consists of `@AES_AddRoundKey` (multiplying state bytes with key bytes + 1 in a custom non-linear mixing pattern), constant vector additions (`add <16 x i8>`), and `@AES_ShiftRows` (data-dependent index shifting).\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@AES_AddRoundKey\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies key bytes and state bytes explicitly across multiple state indices, non-linearly mixing secret key material into the state vector.\"\n    },\n    {\n      \"location\": \"@AES_ShiftRows\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Uses zero-extended state byte values to compute shift offsets and pointer offsets via bitwise shifts, masks, and XORs.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a block-cipher-like round function operating on state blocks with explicit key integration via `@AES_AddRoundKey`. Because the secret key `@Original_Key` is explicitly referenced and non-linearly multiplied and mixed into the state alongside data-dependent permutations, the key dependence is STRONG and structural confusion is high.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a block-cipher-like round function operating on state blocks with explicit key integration via `@AES_AddRoundKey`. Because the secret key `@Original_Key` is explicitly referenced and non-linearly multiplied and mixed into the state alongside data-dependent permutations, the key dependence is STRONG and structural confusion is high.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18955,
+    "candidatesTokenCount": 405,
+    "totalTokenCount": 19360,
+    "cachedContentTokenCount": 16356,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18955
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 3.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:40:17+00:00"
+}

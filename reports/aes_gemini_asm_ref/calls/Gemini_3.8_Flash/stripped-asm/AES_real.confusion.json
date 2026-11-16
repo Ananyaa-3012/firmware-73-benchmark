@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_real",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "65fdac43780836f12a55d37588b42410df40e44f8f6028eeff67c4cf4f447d39",
+  "prompt_chars": 29400,
+  "answer": "```json\n{\n  \"f_x\": \"AES-128-Encrypt(P, K): W = KeyExpansion(K); S = P ^ W[0]; for r = 1 to 9 { S = AddRoundKey(MixColumns(ShiftRows(SubBytes(S))), W[r]); } S = AddRoundKey(ShiftRows(SubBytes(S)), W[10]); return S\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001014ef\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Byte substitution via Rijndael S-box table lookup at DAT_00104040 (inversion in GF(2^8) with affine mapping).\"\n    },\n    {\n      \"addr\": \"0x001015a5\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"MixColumns field multiplication by 2 (xtime) modulo irreducible polynomial x^8 + x^4 + x^3 + x + 1 (reduction constant 0x1b).\"\n    },\n    {\n      \"addr\": \"0x001014e0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"9-round iterative loop combining non-linear SubBytes, ShiftRows permutation, MixColumns diffusion, and AddRoundKey.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"FUN_00101400 implements standard AES-128 encryption. The 128-bit key is directly supplied from DAT_00104020, expanded into 11 round keys via non-linear Rcon/S-box scheduling, and applied iteratively across 10 rounds, exhibiting strong key dependence and high structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"FUN_00101400 implements standard AES-128 encryption. The 128-bit key is directly supplied from DAT_00104020, expanded into 11 round keys via non-linear Rcon/S-box scheduling, and applied iteratively across 10 rounds, exhibiting strong key dependence and high structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 17030,
+    "candidatesTokenCount": 545,
+    "totalTokenCount": 19462,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17030
+      }
+    ],
+    "thoughtsTokenCount": 1887,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 2,
+  "wall_s": 91.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:29:21+00:00"
+}

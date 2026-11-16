@@ -1,0 +1,101 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Encrypt(State, Key"
+          },
+          {
+            "text": ")\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \""
+          },
+          {
+            "text": "INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101c"
+          },
+          {
+            "text": "50\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multi"
+          },
+          {
+            "text": "plication-based MixColumns equivalent operations mixing state bytes non-linearly.\"\n    },\n    {\n      \"addr\": \"0x"
+          },
+          {
+            "text": "00101370\",\n      \"pattern\": \"data_dependent_lookup\",\n      \""
+          },
+          {
+            "text": "is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1"
+          },
+          {
+            "text": ",\n      \"justification\": \"SubBytes operation utilizing standard AES S-box located at DAT_001"
+          },
+          {
+            "text": "05040.\"\n    },\n    {\n      \"addr\": \"0x0010"
+          },
+          {
+            "text": "2030\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_"
+          },
+          {
+            "text": "dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \""
+          },
+          {
+            "text": "justification\": \"ShiftRows/Permutation structure rearranging state bytes non-linearly.\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"addr\": \"0x00101200\",\n      \"pattern\": \"iterative_"
+          },
+          {
+            "text": "mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      "
+          },
+          {
+            "text": "\"degree\": 2,\n      \"justification\": \"Key schedule expansion routine generating round keys from initial cipher key"
+          },
+          {
+            "text": ".\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \""
+          },
+          {
+            "text": "analysis\": \"The code implements a full AES encryption structure featuring S-box substitutions, MixColumns, ShiftRows, and a"
+          },
+          {
+            "text": " key schedule routine. High structural diffusion and confusion are achieved through iterative S-box lookups and polynomial multiplications, exhibiting indirect"
+          },
+          {
+            "text": " key dependence via pre-expanded round keys.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TI2UQk6KTX8ZxD4hgMb79IVviSXzaYnojl+4rDYSWpPX4g6p8zWS6u4Njsfuzg6vybFT286IClphoZRo9X35E3N5Ayz7NXngNiQzwTXOrydVruRPGv3fqOUE="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33336,
+    "candidatesTokenCount": 486,
+    "totalTokenCount": 33822,
+    "cachedContentTokenCount": 30690,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33336
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30690
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "6sLiat-AJ5v0694P-7jf4Ac"
+}

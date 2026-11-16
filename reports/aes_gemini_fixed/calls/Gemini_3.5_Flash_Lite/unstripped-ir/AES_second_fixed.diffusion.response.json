@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \""
+          },
+          {
+            "text": "STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location"
+          },
+          {
+            "text": "\": \"AES_Process\",\n      \"what\": \"S-box lookups and MixColumns xor matrices\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Single byte change spreads across entire state block.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location"
+          },
+          {
+            "text": "\": \"AES_Process\",\n      \"what\": \"10 rounds of iterative shift rows and sub bytes\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Avalanche effect covers all 128 output bits.\"\n    }\n  ],\n  \"metrics\":"
+          },
+          {
+            "text": " {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation demonstrating strong"
+          },
+          {
+            "text": " cryptographic diffusion with extensive multi-stage mixing across all bits.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TOy5Iku6jqInwKQCjeSaXepf3PsyussLb+v7Lu1zKQdmXh27fsFV4Xf2eI9BTqUsc9m4Vu9q3boiRqIqUnkk2We1o2v84orjCqeJFPWhWyLK171TuLj7rteI="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37455,
+    "candidatesTokenCount": 224,
+    "totalTokenCount": 37679,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37455
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "o7ThaqPANvi5694PxuiP8AU"
+}

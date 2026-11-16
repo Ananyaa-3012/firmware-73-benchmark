@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"State vector S of 16 bytes undergoes 12 repeated rounds (via function @7 and @8) combining fixed byte arrays @0 and @1 using serial multiplication-accumulation loops and vector shuffle permutations.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Function @8 performs dense byte-wise multiplication and accumulation chains over a 16-byte state, representing a custom block cipher round function.\"\n    },\n    {\n      \"location\": \"@7\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Vector addition constants and shufflevector instructions continuously transform the internal state between rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round block transformation operating on internal buffers (@0, @1) with high algebraic complexity, chaining numerous 8-bit multiplications and vector permutations. The key dependence is classified as INDIRECT due to the strong round-based mixing structure acting on hidden constant arrays.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round block transformation operating on internal buffers (@0, @1) with high algebraic complexity, chaining numerous 8-bit multiplications and vector permutations. The key dependence is classified as INDIRECT due to the strong round-based mixing structure acting on hidden constant arrays.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 16683,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 30.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:49:37+00:00"
+}

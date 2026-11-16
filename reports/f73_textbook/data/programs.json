@@ -1,0 +1,367 @@
+[
+ {
+  "algo": "3des",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "RC2",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "RC5",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "RC6",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "a51",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "adler32",
+  "ctype": "Checksum",
+  "cls": "other"
+ },
+ {
+  "algo": "aes_one_round",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "aha-mont64",
+  "ctype": "Numerical Methods",
+  "cls": "other"
+ },
+ {
+  "algo": "autokey",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "blowfish",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "bzip2",
+  "ctype": "Compression",
+  "cls": "other"
+ },
+ {
+  "algo": "camellia",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "cast128",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "chacha20",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "clefia",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "crc32",
+  "ctype": "Checksum",
+  "cls": "other"
+ },
+ {
+  "algo": "cubic",
+  "ctype": "Numerical Methods",
+  "cls": "other"
+ },
+ {
+  "algo": "des",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "dragon",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "edn",
+  "ctype": "Digital Signal Processing",
+  "cls": "other"
+ },
+ {
+  "algo": "firmware_bitscrambler_verse1",
+  "ctype": "Bit Manipulation",
+  "cls": "other"
+ },
+ {
+  "algo": "firmware_bitxor_verse1",
+  "ctype": "Bit Manipulation",
+  "cls": "other"
+ },
+ {
+  "algo": "firmware_rc4_encrypt_verse1",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "gost2",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "grain",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "hc256",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "hill_cipher",
+  "ctype": "Classical Cipher",
+  "cls": "other"
+ },
+ {
+  "algo": "huffbench",
+  "ctype": "Compression",
+  "cls": "other"
+ },
+ {
+  "algo": "idea",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "kn_cipher",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "lzw",
+  "ctype": "Compression",
+  "cls": "other"
+ },
+ {
+  "algo": "matmult-int",
+  "ctype": "Matrix Manipulation",
+  "cls": "other"
+ },
+ {
+  "algo": "mcrypton_96keys_64plaintext",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "md5sum",
+  "ctype": "Hashing",
+  "cls": "hash"
+ },
+ {
+  "algo": "minver",
+  "ctype": "Matrix Manipulation",
+  "cls": "other"
+ },
+ {
+  "algo": "nbody",
+  "ctype": "Scientific Computing",
+  "cls": "other"
+ },
+ {
+  "algo": "nettle-aes",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "nettle-sha256",
+  "ctype": "Hashing",
+  "cls": "hash"
+ },
+ {
+  "algo": "newdes",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "noekeon",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "nsichneu",
+  "ctype": "Formal Methods & Simulation",
+  "cls": "other"
+ },
+ {
+  "algo": "pc4",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "piccolo_80",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "picojpeg",
+  "ctype": "Image Processing",
+  "cls": "other"
+ },
+ {
+  "algo": "present",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "primecount",
+  "ctype": "Number Theory",
+  "cls": "other"
+ },
+ {
+  "algo": "prince",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "qrduino",
+  "ctype": "Image Processing",
+  "cls": "other"
+ },
+ {
+  "algo": "rabbit",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "redpike2",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "rsa",
+  "ctype": "Encryption",
+  "cls": "other"
+ },
+ {
+  "algo": "salsa20",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "seed",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "serpent",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "sglib-combined",
+  "ctype": "Data Structures & Libraries",
+  "cls": "other"
+ },
+ {
+  "algo": "sha1",
+  "ctype": "Hashing",
+  "cls": "hash"
+ },
+ {
+  "algo": "simon128_128",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "slre",
+  "ctype": "Text Processing",
+  "cls": "other"
+ },
+ {
+  "algo": "sm4",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "speck96_96",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "st",
+  "ctype": "Statistical Analysis",
+  "cls": "other"
+ },
+ {
+  "algo": "statemate",
+  "ctype": "State Machines & Control",
+  "cls": "other"
+ },
+ {
+  "algo": "tarfind",
+  "ctype": "Sorting & Searching",
+  "cls": "other"
+ },
+ {
+  "algo": "tea",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "threefish",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "treyfer",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "twofish",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "ud",
+  "ctype": "Matrix Manipulation",
+  "cls": "other"
+ },
+ {
+  "algo": "whirlpool",
+  "ctype": "Hashing",
+  "cls": "hash"
+ },
+ {
+  "algo": "wikisort",
+  "ctype": "Sorting & Searching",
+  "cls": "other"
+ },
+ {
+  "algo": "xor_cipher",
+  "ctype": "Stream Cipher",
+  "cls": "stream"
+ },
+ {
+  "algo": "xtea",
+  "ctype": "Block Cipher",
+  "cls": "block"
+ },
+ {
+  "algo": "zlib",
+  "ctype": "Compression",
+  "cls": "other"
+ }
+]

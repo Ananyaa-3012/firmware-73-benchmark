@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "816150c7ff50372303b1440d849fc309ad7ccfe7df38ae2d9da13137bd178317",
+  "prompt_chars": 32922,
+  "answer": "{\n  \"diffusion_score\": 0.92,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"%43, %44, %45, %46, %67, %68, %69, %70\",\n      \"what\": \"Multiple byte loads from state array combined via XOR with S-box table lookups.\",\n      \"spread\": \"Single input byte propagates across multiple output bytes via table index lookup and XOR chains.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%103, %104, %121, %128, %136\",\n      \"what\": \"Vector multiplication by 3, additions, and conditional bit shifts.\",\n      \"spread\": \"Linear and conditional arithmetic over 16-byte vectors spreads bit changes across adjacent lanes.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%100 (loop), %246\",\n      \"what\": \"Multi-round iterative updates combined with shufflevector permutations.\",\n      \"spread\": \"Ten iterative rounds plus permutation ensure an input bit avalanche affects nearly all output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 11\n  },\n  \"summary\": \"Multi-round iterative structure featuring substitution, XOR diffusion networks, and vector arithmetic providing strong avalanche spreading.\"\n}",
+  "parsed": {
+    "score": 0.92,
+    "level": "STRONG",
+    "text": "Multi-round iterative structure featuring substitution, XOR diffusion networks, and vector arithmetic providing strong avalanche spreading."
+  },
+  "usage": {
+    "promptTokenCount": 16454,
+    "candidatesTokenCount": 368,
+    "totalTokenCount": 16822,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 8.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:52:28+00:00"
+}

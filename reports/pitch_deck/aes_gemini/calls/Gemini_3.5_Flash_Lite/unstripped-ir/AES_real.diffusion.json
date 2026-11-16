@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6a1e3b7de50938a51da83a83af9ef37360b69025d891fcb04d011a28bad384ef",
+  "prompt_chars": 39994,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"non_linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S_box substitution and key xor mixing\",\n      \"spread\": \"Changes in a single input byte propagate through substitution and shift rows to affect entire state.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"what\": \"MixColumns operations via shifts, XORs, and conditional selects\",\n      \"spread\": \"Each input bit influences multiple output bits across multiple adjacent columns.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_Process\",\n      \"what\": \"Multi-round iterative state updates\",\n      \"spread\": \"Repeated non-linear and linear mixing cascades bit changes across 10 full rounds.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES implementation featuring robust 10-stage avalanche effect, strong bit diffusion, and deep variable mixing.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES implementation featuring robust 10-stage avalanche effect, strong bit diffusion, and deep variable mixing."
+  },
+  "usage": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 311,
+    "totalTokenCount": 20582,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 2,
+  "wall_s": 26.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T13:41:04+00:00"
+}

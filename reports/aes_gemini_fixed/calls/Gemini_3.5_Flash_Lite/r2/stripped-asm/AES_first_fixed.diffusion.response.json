@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.85,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "arithmetic_mixing\",\n      \"addr\": \"0x00101380\",\n      "
+          },
+          {
+            "text": "\"what\": \"Multiplies bytes from input buffer and state via mul and add instructions\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Each input bit multiplies and accumulates into multiple state bytes across iterations\"\n    },\n    {\n      \"type\":"
+          },
+          {
+            "text": " \"linear_mixing\",\n      \"addr\": \"0x00101164\",\n      \"what"
+          },
+          {
+            "text": "\": \"Vector addition using paddb with constant vectors DAT_00102010 and DAT_00102"
+          },
+          {
+            "text": "020\",\n      \"spread\": \"Constant vector additions interleave with multiplication stages to prevent bit cancellation\"\n    },\n    "
+          },
+          {
+            "text": "{\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010176"
+          },
+          {
+            "text": "0\",\n      \"what\": \"Bit-indexed table lookup and masking using and, lea, and shift instructions\","
+          },
+          {
+            "text": "\n      \"spread\": \"Non-linear indexing spreads local byte dependencies across wide bit positions\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per"
+          },
+          {
+            "text": "_input\": \"many(6+)\",\n    \"stages\": 12\n  },\n  \"summary"
+          },
+          {
+            "text": "\": \"Multi-stage arithmetic mixing and table indexing heavily spread input bit dependencies across the entire 16-byte state block.\"\n"
+          },
+          {
+            "text": "}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T+NPT+rEuuv6ADFh+zzB6/2HQjU4QqqmePsKnYtJpEySef8uyPiX8flzfLXUbpYtrhd9yATWY0K6lpon9nMvwpPQijUoGsVwjVPb930xg0zdGRPyjx+ohid0="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 353,
+    "totalTokenCount": 16353,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "JsLiapeoBoSM694Plt2MkAc"
+}

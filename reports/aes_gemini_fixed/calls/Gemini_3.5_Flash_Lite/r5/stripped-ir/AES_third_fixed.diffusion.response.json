@@ -1,0 +1,77 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"diffusion_score\": 0.95,\n  \""
+          },
+          {
+            "text": "diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \""
+          },
+          {
+            "text": "linear_mixing\",\n      \"location\": \"@15\",\n      \"what\": \"State array, S-box table"
+          },
+          {
+            "text": " @10, XOR operations\",\n      \"spread\": \"Full-state avalanche through S-box substitution and linear mixing.\""
+          },
+          {
+            "text": "\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@16\",\n"
+          },
+          {
+            "text": "      \"what\": \"Matrix multiplication and inner state blocks\",\n      \"spread\": \"Extensive multi-byte spreading"
+          },
+          {
+            "text": " across 10 rounds.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      "
+          },
+          {
+            "text": "\"location\": \"@17\",\n      \"what\": \"Shift/extract sequences and row/column rotations\",\n      \"spread\":"
+          },
+          {
+            "text": " \"Diffuses individual bytes across entire 16-byte state.\"\n    }\n  ],\n  \"metrics"
+          },
+          {
+            "text": "\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_"
+          },
+          {
+            "text": "input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\":"
+          },
+          {
+            "text": " \"AES-like cipher structure featuring strong multi-stage substitution, linear mixing, and heavy bit diffusion.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0T0RApAEGMztyjmG9iBajbwFzZeeKHuf4XmnKBjwDfRxOL68EfsfdHc4r8x163G5MWYKnJzczF8DVX996nhVSsGgELdq4zZUgaBIdczggihsh5vVuJ1Rdwc2w="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 37807,
+    "candidatesTokenCount": 293,
+    "totalTokenCount": 38100,
+    "cachedContentTokenCount": 34786,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 37807
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "a7bhavbZELvW3LUPwO79mAY"
+}

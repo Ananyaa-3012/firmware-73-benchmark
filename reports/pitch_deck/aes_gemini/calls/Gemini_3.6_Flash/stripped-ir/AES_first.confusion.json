@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "AES_first",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "f069ec3c157cec981ab916dbdf0b923233e64b9f4c7029b51570352b86b3a9e8",
+  "prompt_chars": 31922,
+  "answer": "```json\n{\n  \"f_x\": \"f(S, K) = R^10(S, K), where R(S, K) applies 16-byte block mixing via byte-wise modular arithmetic S_i = (S_i * (K_j + 1) + ...) mod 256, followed by vectorized subtraction (-3) and broadcast shuffle permutations.\",\n  \"confusion_score\": 0.82,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%21\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte multiplication mod 256 between state element %18 and key argument byte %20 in function @8.\"\n    },\n    {\n      \"location\": \"%56\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector shuffle broadcast and constant modification repeated over 10 round iterations in main.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(S,K) uses 10 rounds of iterative modular multiplications and additions over 16-byte blocks intermingled with vector shuffles. STRONG key dependence is evidenced by explicit non-linear mixing (byte multiplication) between key parameter K (@0) and state S (@1).\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.82,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"f(S,K) uses 10 rounds of iterative modular multiplications and additions over 16-byte blocks intermingled with vector shuffles. STRONG key dependence is evidenced by explicit non-linear mixing (byte multiplication) between key parameter K (@0) and state S (@1).\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16338,
+    "candidatesTokenCount": 377,
+    "totalTokenCount": 18233,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16338
+      }
+    ],
+    "thoughtsTokenCount": 1518,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 21.4,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-26T14:01:47+00:00"
+}

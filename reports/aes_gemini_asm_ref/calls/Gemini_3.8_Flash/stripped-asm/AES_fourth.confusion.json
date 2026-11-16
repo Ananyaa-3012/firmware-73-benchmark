@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c34b52844e0e7671a34e253506fa2734c669e87eeeb5a5f12269e2662ada0285",
+  "prompt_chars": 26266,
+  "answer": "```json\n{\n  \"f_x\": \"AES-like custom block cipher: State = P + K_0; for round = 1 to 9: State = MixColumns_mod256(Affine_mod256(State)) + K_round; State = BytePermute(Affine_mod256(State)) + K_10\",\n  \"confusion_score\": 0.75,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"AES S-box lookup (DAT_00104040) during Rijndael key expansion introduces high GF(2^8) non-linearity.\"\n    },\n    {\n      \"addr\": \"0x00101249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Byte-wise addition modulo 256 (paddb) computing 3*x + 7 introduces carry propagation non-linear over GF(2).\"\n    },\n    {\n      \"addr\": \"0x00101270\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Conditional modular reduction (cmov based on MSB) simulating xtime over Z_256 introduces non-linear step behavior.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"10-round iterative substitution-permutation loop mixing state columns and round keys.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm implements a 10-round block cipher with a full AES-128 key schedule, non-linear carry chains via modular addition mod 256, conditional reduction steps, and direct mixing of round keys derived from the master key.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.75,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm implements a 10-round block cipher with a full AES-128 key schedule, non-linear carry chains via modular addition mod 256, conditional reduction steps, and direct mixing of round keys derived from the master key.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15653,
+    "candidatesTokenCount": 589,
+    "totalTokenCount": 20061,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15653
+      }
+    ],
+    "thoughtsTokenCount": 3819,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 248.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:43:30+00:00"
+}

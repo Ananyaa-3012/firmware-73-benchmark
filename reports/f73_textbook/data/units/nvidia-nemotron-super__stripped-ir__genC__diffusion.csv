@@ -1,0 +1,6 @@
+algo,mean,std,min,max,count,cls
+lzw,0.0,,0.0,0.0,1,other
+pc4,0.9,,0.9,0.9,1,block
+prince,0.9,,0.9,0.9,1,block
+slre,0.8,,0.8,0.8,1,other
+st,0.4,,0.4,0.4,1,other

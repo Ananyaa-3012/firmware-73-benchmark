@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "299efdd2a7d9e006aa3492cc9a691b70e806217f7c4a09545d55007bf75adf18",
+  "prompt_chars": 25583,
+  "answer": "```json\n{\n  \"diffusion_score\": 1.0,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001012a5\",\n      \"what\": \"Column bytes combined via conditional xtime doublings and additions\",\n      \"spread\": \"Single input byte propagates across four output bytes in each column\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010158e\",\n      \"what\": \"pshufd, pshuflw, and pshufhw permuting quadwords and bytes\",\n      \"spread\": \"Transposes bytes across column positions to distribute dependencies across state\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101544\",\n      \"what\": \"Nine iterative rounds repeating non-linear mapping, column mixing, and transposition\",\n      \"spread\": \"Bit differences propagate globally across all 128 output bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Iterated substitution, linear column mixing, and row shifting achieve complete 128-bit avalanche diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 1.0,
+    "level": "STRONG",
+    "text": "Iterated substitution, linear column mixing, and row shifting achieve complete 128-bit avalanche diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 15106,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 16689,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15106
+      }
+    ],
+    "thoughtsTokenCount": 1248,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 131.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:27:37+00:00"
+}

@@ -1,0 +1,92 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Process(data, Original"
+          },
+          {
+            "text": "_Key) -> AES Encryption with expanded key schedule and custom non-linear mixing rounds\",\n  \"confusion_score\": 0.9"
+          },
+          {
+            "text": "5,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x00101190\",\n      \"pattern\": \"iterative_"
+          },
+          {
+            "text": "mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      "
+          },
+          {
+            "text": "\"degree\": 2,\n      \"justification\": \"Key schedule generation routine utilizing S-box lookups and XOR"
+          },
+          {
+            "text": " operations to derive round keys.\"\n    },\n    {\n      \"addr\": \"0x001012"
+          },
+          {
+            "text": "40\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\":"
+          },
+          {
+            "text": " true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification"
+          },
+          {
+            "text": "\": \"Complex SIMD-based diffusion and substitution layers mixing state bytes with conditional branches and bitwise operations.\"\n    },\n"
+          },
+          {
+            "text": "    {\n      \"addr\": \"0x001018a0\",\n      \"pattern\": \"linear"
+          },
+          {
+            "text": "_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n"
+          },
+          {
+            "text": "      \"degree\": 1,\n      \"justification\": \"AES_GetRoundKey extracts pre-expanded key"
+          },
+          {
+            "text": " material linearly by index lookup.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON"
+          },
+          {
+            "text": "-LINEAR\",\n    \"analysis\": \"The code implements an AES encryption pipeline featuring S-box non-linear transformations"
+          },
+          {
+            "text": ", bitwise mixing, and a key expansion routine. Key dependence is classified as INDIRECT because the algorithm operates on pre-expanded key blocks"
+          },
+          {
+            "text": " stored in g_W_key rather than directly referencing the original key stream during rounds.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TJrFr9BDjjoYDuziOSg7dAUSa5Bo87APdXpXABMXBG8o0FFePJQsv/Xi1lS2w/QsY112zGnK8gVBS2RERzpvjPZnwxg08KLf/Hzs90Jwc+QpERP7I96Ss2Bk="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 427,
+    "totalTokenCount": 15585,
+    "cachedContentTokenCount": 12262,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Bh3jav_1MOG4juMPseymIQ"
+}

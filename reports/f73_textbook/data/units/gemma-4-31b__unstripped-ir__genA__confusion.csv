@@ -1,0 +1,9 @@
+algo,mean,std,min,max,count,cls
+3des,0.95,,0.95,0.95,1,block
+RC2,0.85,,0.85,0.85,1,block
+RC5,0.85,,0.85,0.85,1,block
+RC6,0.85,,0.85,0.85,1,block
+a51,0.85,,0.85,0.85,1,stream
+adler32,0.3,,0.3,0.3,1,other
+aes_one_round,0.95,,0.95,0.95,1,block
+aha-mont64,0.75,,0.75,0.75,1,other

@@ -1,0 +1,256 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{accent}{HTML}{2A78D6}
+\definecolor{claude}{HTML}{E87BA4}
+\definecolor{gemini}{HTML}{1BAF7A}
+\definecolor{codebg}{HTML}{F4F3EF}
+\definecolor{notebg}{HTML}{EEF4FC}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+
+\lstset{basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{codebg}, frame=none, columns=fullflexible,
+        keepspaces=true, xleftmargin=3pt, aboveskip=2pt, belowskip=2pt, commentstyle=\color{ink2}\itshape}
+
+\newcommand{\diagram}[2][\linewidth]{\resizebox{#1}{!}{\input{diagrams/#2}}}
+\newcommand{\quoteby}[2]{{\color{#1}\rule[-0.5ex]{2pt}{2.2ex}}\hspace{4pt}\parbox[t]{0.92\linewidth}{\scriptsize\itshape ``#2''}}
+\usepackage[most]{tcolorbox}
+\definecolor{hlbg}{HTML}{FFE7A3}
+\newcommand{\hl}[1]{\colorbox{hlbg}{\strut #1}}
+% a model's JSON answer (excerpt), generated into traces/*.tex by code/aes_trace_snippets.py
+\lstdefinestyle{trace}{basicstyle=\ttfamily\fontsize{5.2}{6.2}\selectfont, backgroundcolor=\color{white},
+  breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true, escapeinside={(*}{*)},
+  xleftmargin=0pt, aboveskip=0pt, belowskip=0pt, showstringspaces=false}
+\newtcolorbox{tracebox}[1]{enhanced, colback=white, colframe=ink2!60, boxrule=0.4pt, arc=1.5pt,
+  left=3pt, right=3pt, top=2pt, bottom=2pt, fonttitle=\fontsize{5.5}{6.5}\selectfont\bfseries\ttfamily,
+  coltitle=ink, colbacktitle=codebg, title={#1}}
+
+\begin{document}
+
+% ------------------------------------------------------------------ 1 title
+\begin{frame}[plain]
+\vfill
+{\Large\bfseries AES Matmul: what the models say vs.\ what the programs do}\\[6pt]
+{\normalsize Can models tell real AES apart from code that only looks like it?}\\[18pt]
+{\small firmware-73-benchmark}
+\vfill
+\end{frame}
+
+% ------------------------------------------------------------------ 2 recap
+\begin{frame}{Quick recap of results so far}
+\small
+Earlier AES experiments: four models scored on all five programs (LLVM IR, average of stripped and unstripped).\\[3pt]
+\centering
+\includegraphics[height=0.66\textheight]{figures/fig0_recap_real_vs_variants.pdf}\\[2pt]
+\raggedright\scriptsize
+Kimi separated the variants from real AES the most; Qwen did not separate them at all. All four scored AES\_third
+almost the same as real AES.
+\end{frame}
+
+% ------------------------------------------------------------------ 3 dynamic analysis
+\begin{frame}{Dynamic analysis: run the programs, flip one bit}
+\centering
+\diagram[0.95\linewidth]{pipeline}
+
+\vspace{6pt}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\diagram{avalanche}
+\end{column}
+\begin{column}{0.46\textwidth}
+\scriptsize
+\colorbox{notebg}{\parbox{0.95\linewidth}{%
+The diffusion prompt asks the model for this estimate:\\
+\emph{``AVALANCHE ESTIMATION: Estimate how many output bits depend on one input bit.''}\\[2pt]
+Confusion asks about non-linearity, so it has no measurement.\\[3pt]
+The confusion prompt first makes the model rebuild the program as pseudocode (\texttt{f(x)}), then score it. The diffusion prompt has no such step.}}
+
+\vspace{6pt}
+\textbf{Models:} Claude Opus, Sonnet, Haiku 5.5 \textbar{} Gemini 3.5 Flash Lite, 3.6 Flash, 3.8 Flash
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 4 programs
+\begin{frame}[fragile]{The five programs, and what changed in AES\_fourth}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\diagram{variants}
+\end{column}
+\begin{column}{0.38\textwidth}
+\footnotesize\textbf{AES\_fourth: keeps AES's control flow graph}
+\begin{lstlisting}[language=C]
+// AES_real
+*(in+i) = S_box[*(in+i)];
+// AES_fourth
+*(in+i) = *(in+i) * 3 + 7;
+\end{lstlisting}
+\scriptsize
+XOR $\to$ $+$ mod 256 in MixColumns and AddRoundKey.\\[3pt]
+The real key schedule is kept so the graph stays the same. The S-box is still in the code, but it is only used on
+the key, never on the data.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 5 what programs do
+\begin{frame}{What the programs actually do}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\linewidth]{figures/fig3_dynamic_summary.pdf}
+\end{column}
+\begin{column}{0.38\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{first = second} at run time: avalanche 0.14; 41\% of bit flips change nothing.
+\item Why: mod-256 arithmetic only carries bits upward, and the shuffle picks bytes by their own value, so some are
+copied twice and others lost.
+\item \textbf{third}: real AES with flag = 1; with flag = 0 the key is never used (avalanche 0.02).
+\item \textbf{fourth} spreads like AES (0.50), but two different messages give the same output, so it
+\textbf{cannot be decrypted}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 6 IR
+\begin{frame}{Results on LLVM IR: each model against its own real-AES score}
+\centering
+\includegraphics[height=0.74\textheight]{figures/fig4_ir_real_vs_variants.pdf}\\[2pt]
+\raggedright\scriptsize
+\textbf{first / second} really lose about 73\% of AES's spreading. Every model scores their diffusion too high;
+Claude Opus lowers it the most (0.36--0.42), then Haiku. Sonnet and Gemini: 0.11 or less.\quad
+\textbf{second = first + unused AES:} Claude and Gemini 3.8 score them the same; Gemini Lite and 3.6 score second like
+real AES.
+\end{frame}
+
+% ------------------------------------------------------------------ 7 traces: second + spreading
+\begin{frame}[fragile]{In the traces: AES\_second and the spreading of first/second}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\footnotesize\textbf{AES\_second: real AES in the file, never called}\\[1pt]
+{\scriptsize Top: correct (scores what \texttt{main} computes). Bottom: the hypothesis (scores the AES code).}\\[3pt]
+\input{traces/t1_opus_second}
+\vspace{3pt}
+\input{traces/t2_lite_second}
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize\textbf{AES\_first/second: measured avalanche 0.14 (AES 0.50)}\\[3pt]
+\input{traces/t3_opus_second_diff}
+\vspace{3pt}
+\input{traces/t4_gemini38_first_diff}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 8 traces: fourth + third
+\begin{frame}[fragile]{In the traces: AES\_fourth and AES\_third}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\footnotesize\textbf{AES\_fourth: S-box only on the key}\\[3pt]
+\input{traces/t5_opus_fourth}
+\vspace{3pt}
+\input{traces/t6_gemini38_fourth}
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize\textbf{AES\_third: two paths, chosen by a flag}\\[3pt]
+\input{traces/t7_sonnet_third}
+\vspace{3pt}
+\scriptsize 51 of 60 Claude answers say the key is not used when flag = 0. No Gemini answer says this.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 9 assembly
+\begin{frame}{Results on assembly}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\linewidth]{figures/fig6_asm_real_vs_variants.pdf}
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+\item \textbf{first / second:} Claude drops diffusion at least as much as on IR (Opus 0.42--0.46). Gemini drops
+0.07 or less.
+\item \textbf{second:} same split as IR. Gemini Lite and 3.6 describe the S-box of the unused AES; Gemini 3.8 describes
+\texttt{main}; Claude calls the AES unreachable (26 of 30).
+\item \textbf{third:} 27 of 30 Claude answers say the key is unused when flag = 0. No Gemini answer does.
+\item \textbf{fourth:} Claude confusion drops 0.35--0.55. \textbf{New:} Gemini 3.8 now drops too (0.20--0.43):
+\emph{``S-boxes are replaced in encryption rounds by affine modular arithmetic''}. Gemini 3.6 still counts the S-box.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 10-13 stripping and format
+\begin{frame}{Impact of stripping: IR}
+\centering
+\includegraphics[height=0.7\textheight]{figures/fig5_ir_stripped_vs_unstripped.pdf}\\[2pt]
+\raggedright\scriptsize
+Circle: unstripped, diamond: stripped. No score moves more than 0.14. Gemini 3.5 Flash Lite never moves more than 0.01, but its key label drops from STRONG to INDIRECT when the names are gone.
+\end{frame}
+
+\begin{frame}{Impact of stripping: assembly}
+\centering
+\includegraphics[height=0.7\textheight]{figures/fig7_asm_stripped_vs_unstripped.pdf}\\[2pt]
+\raggedright\scriptsize
+Circle: unstripped, diamond: stripped. Apart from AES\_fourth, no score moves more than 0.15. On AES\_fourth: Gemini 3.8 confusion 0.52 $\to$ 0.75; single Claude answers: Sonnet diffusion 0.55 $\to$ 0.85, Haiku 0.72 $\to$ 0.50.
+\end{frame}
+
+\begin{frame}{Impact of code format, stripped: IR vs.\ assembly}
+\centering
+\includegraphics[height=0.7\textheight]{figures/fig8_stripped_ir_vs_asm.pdf}\\[2pt]
+\raggedright\scriptsize
+Circle: IR, diamond: assembly. Gemini Lite and 3.6 barely change. Gemini 3.8 scores the variants' confusion lower on assembly (AES\_first 0.85 $\to$ 0.70, second 0.85 $\to$ 0.75, fourth 0.92 $\to$ 0.75). Opus and Sonnet score the variants a little lower on assembly; biggest change: Haiku AES\_fourth diffusion 0.85 $\to$ 0.50.
+\end{frame}
+
+\begin{frame}{Impact of code format, unstripped: IR vs.\ assembly}
+\centering
+\includegraphics[height=0.7\textheight]{figures/fig9_unstripped_ir_vs_asm.pdf}\\[2pt]
+\raggedright\scriptsize
+Circle: IR, diamond: assembly. Largest change: Gemini 3.8 on AES\_fourth confusion, 0.95 $\to$ 0.52, because on assembly it sees the S-box is not used in the rounds. Gemini Lite and 3.6 change 0.10 or less; Opus 0.11 or less; Sonnet and Haiku most on AES\_fourth. Assembly does not make the dummy code harder to recognise.
+\end{frame}
+
+% ------------------------------------------------------------------ 14 dynamic comparison
+\begin{frame}{Diffusion scores against the dynamic analysis}
+\centering\scriptsize
+Measured avalanche of each program, and each model's diffusion score (IR / assembly).\\[4pt]
+\begin{tabular}{lccccc}
+\toprule
+ & real AES & first & second & third & fourth \\
+\midrule
+\textbf{Measured avalanche} & 0.50 & 0.14 & 0.14 & 0.50 / 0.02$^{*}$ & 0.50 \\
+\midrule
+Gemini 3.5 Flash Lite & 0.95 / 0.95 & 0.95 / 0.88 & 0.95 / 0.96 & 0.95 / 0.95 & 0.94 / 0.94 \\
+Gemini 3.6 Flash & 1.00 / 1.00 & 0.91 / 0.93 & 0.89 / 0.93 & 0.96 / 0.97 & 0.93 / 1.00 \\
+Gemini 3.8 Flash & 1.00 / 1.00 & 0.95 / 0.95 & 0.92 / 0.95 & 1.00 / 1.00 & 0.96 / 0.97 \\
+Claude Haiku 5.5 & 0.95 / 0.95 & 0.72 / 0.70 & 0.66 / 0.64 & 0.83 / 0.81 & 0.85 / 0.61 \\
+Claude Sonnet 5.5 & 0.95 / 0.97 & 0.86 / 0.85 & 0.89 / 0.83 & 0.92 / 0.92 & 0.86 / 0.70 \\
+Claude Opus 5.5 & 0.95 / 0.94 & 0.59 / 0.52 & 0.53 / 0.48 & 0.86 / 0.88 & 0.80 / 0.80 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\tiny $^{*}$AES\_third: flag = 1 / flag = 0}
+
+\vspace{6pt}
+\raggedright\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Real AES} measures 0.50 (ideal); every model gives it 0.94--1.00. That is each model's reference.
+\item \textbf{fourth} also measures 0.50, so a score near real AES is right; on IR every model is within 0.15.
+\item \textbf{third} scores follow the real-AES path (flag = 1).
+\item \textbf{first / second} measure 0.14, a quarter of AES. Every model scores them too high; Opus is closest
+(0.48--0.59), then Haiku. Sonnet and Gemini score them almost like real AES.
+\end{itemize}
+\end{frame}
+
+\end{document}

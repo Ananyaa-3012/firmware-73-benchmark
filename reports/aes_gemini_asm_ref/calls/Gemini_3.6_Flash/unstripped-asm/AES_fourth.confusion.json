@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_fourth",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "5aada2626c439bf6a741f83b697a3759b0625bba217940feb17cdd679b4dfb89",
+  "prompt_chars": 25875,
+  "answer": "```json\n{\n  \"f_x\": \"AES_Process(State, Key): g_W_key = KeyExpand(Key, S_box, Rcon); State = State + g_W_key[0..15]; for r = 1 to 9: State = MixColumns_Custom(State) + g_W_key[r*16..(r+1)*16]; State = SubBytes_Unpack(State) + g_W_key[160..175]\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001011f1\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"S-box table lookup indexed by intermediate key byte during round key expansion.\"\n    },\n    {\n      \"addr\": \"0x00101240\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Iterative round transformation loop executing state byte mixing, bitwise masking, conditional moves, and round key addition.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements an AES cipher pipeline combining S-box byte substitution, conditional GF-like arithmetic shifts, and round key additions across 10 rounds, establishing high non-linearity and strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements an AES cipher pipeline combining S-box byte substitution, conditional GF-like arithmetic shifts, and round key additions across 10 rounds, establishing high non-linearity and strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 15158,
+    "candidatesTokenCount": 399,
+    "totalTokenCount": 17180,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15158
+      }
+    ],
+    "thoughtsTokenCount": 1623,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 12.0,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T10:14:00+00:00"
+}

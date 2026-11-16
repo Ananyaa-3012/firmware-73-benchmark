@@ -1,0 +1,6 @@
+Gemini_3.8_Flash -> models/gemini-3.8-flash
+  Gemini_3.8_Flash: using GEMINI_API_KEY_1
+  Gemini_3.8_Flash       unstripped-ir  AES_real    confusion score=1.0
+  Gemini_3.8_Flash       unstripped-ir  AES_real    diffusion FAILED: connection lost or stalled (The read operation timed out); partial stream kept in AES_real.diffusion.stream.jsonl
+  Gemini_3.8_Flash: request failed on GEMINI_API_KEY_1
+  Gemini_3.8_Flash: using GEMINI_API_KEY_2

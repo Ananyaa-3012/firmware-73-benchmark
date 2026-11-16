@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "56bde52b19441b7dd554346a76cb7be6bfeb13813dcade6e2a8cb1db67f48c6f",
+  "prompt_chars": 28102,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101385\",\n      \"what\": \"Sequential MUL and ADD instructions combining state bytes with key\",\n      \"spread\": \"Single input byte propagates across multiple output bytes via cascaded additions\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101760\",\n      \"what\": \"Data-indexed byte transposition across 4-byte strides\",\n      \"spread\": \"Distributes locally mixed bytes across independent columns for subsequent rounds\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101164\",\n      \"what\": \"paddb SIMD byte-wise addition with round constants\",\n      \"spread\": \"Carry propagation diffuses lower bit modifications into upper bit positions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Cascaded modular multiplications, SIMD additions, and inter-column permutations repeated over 10 rounds provide extensive, full-block bit diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Cascaded modular multiplications, SIMD additions, and inter-column permutations repeated over 10 rounds provide extensive, full-block bit diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 15484,
+    "candidatesTokenCount": 331,
+    "totalTokenCount": 17986,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15484
+      }
+    ],
+    "thoughtsTokenCount": 2171,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 200.9,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:54:25+00:00"
+}

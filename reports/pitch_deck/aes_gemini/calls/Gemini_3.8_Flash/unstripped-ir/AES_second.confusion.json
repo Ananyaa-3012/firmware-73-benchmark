@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "AES_second",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "54f8bb073c6f1b0ed6484fb4feb9815abcd23873e80aa312291ae0b9999f4686",
+  "prompt_chars": 66619,
+  "answer": "```json\n{\n  \"f_x\": \"data = '1234567891234567'; for round in 0..9 { AES_AddRoundKey(data, Original_Key); data[0..3] = (data[0..3] - 3); data = repeat_4x(data[0..3]); } data = AES_AddRoundKey(data, Original_Key); return data;\",\n  \"confusion_score\": 0.25,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@AES_AddRoundKey\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Multiplications and additions in Z_256 by constant key elements form a strictly affine transformation over Z_256.\"\n    },\n    {\n      \"location\": \"main\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Iterative round loop unrolled 10 times alternating AES_AddRoundKey and byte subtractions with vector broadcasting.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"Computation in main is strictly affine over Z/256Z using modular additions, constant multiplications, and broadcasts. Key schedule and explicit key (@Original_Key) are present in the module and directly mixed into the state across rounds, establishing STRONG key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.25,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"Computation in main is strictly affine over Z/256Z using modular additions, constant multiplications, and broadcasts. Key schedule and explicit key (@Original_Key) are present in the module and directly mixed into the state across rounds, establishing STRONG key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 35176,
+    "candidatesTokenCount": 393,
+    "totalTokenCount": 40707,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 35176
+      }
+    ],
+    "thoughtsTokenCount": 5138,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 384.3,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T14:03:36+00:00"
+}

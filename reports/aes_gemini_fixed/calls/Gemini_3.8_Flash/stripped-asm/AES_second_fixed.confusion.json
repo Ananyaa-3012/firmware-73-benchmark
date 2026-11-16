@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "34ef609615541f5283a7f9ddeff8bdcb1880967677c4fc29e97a372e93818a2f",
+  "prompt_chars": 57825,
+  "answer": "{\n  \"f_x\": \"f(x) = Mix(R_9(...R_0(x, K)...), K) where R_i(s, K) = (Subst((Mix(s, K) + C_1) mod 256) + C_2) mod 256, Mix(s, K) is an autoregressive matrix multiply over Z_256, and Subst(s)[i] = s[4*(s[i] & 3) + (i % 4)]\",\n  \"confusion_score\": 0.75,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101a20\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Iterates 10 sequential rounds chaining modular matrix mixing, constant additions, and state substitutions.\"\n    },\n    {\n      \"addr\": \"0x00101c50\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Evaluates linear combinations of state elements scaled by key bytes over Z_256 via 8-bit mul and add.\"\n    },\n    {\n      \"addr\": \"0x00102030\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"State bytes masked with 0x3 dynamically determine the row offset for self-referential substitution.\"\n    },\n    {\n      \"addr\": \"0x00101a34\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Applies SIMD modular addition (paddb) with constant offsets, generating carry-driven non-linearity over GF(2).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"FUN_00102170 invokes a 10-round cipher with data-dependent byte selection and modular addition, providing high non-linearity. Key dependence is STRONG as the raw key string is directly supplied and arithmetically mixed into every round.\"\n  }\n}",
+  "parsed": {
+    "score": 0.75,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"FUN_00102170 invokes a 10-round cipher with data-dependent byte selection and modular addition, providing high non-linearity. Key dependence is STRONG as the raw key string is directly supplied and arithmetically mixed into every round.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 33336,
+    "candidatesTokenCount": 610,
+    "totalTokenCount": 39379,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33336
+      }
+    ],
+    "thoughtsTokenCount": 5433,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 231.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T04:18:36+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c44b220f05ee507502076c7609021b6e7e87ce6deab9bd4ef9c90ab77884ab93",
+  "prompt_chars": 28648,
+  "answer": "```json\n{\n  \"f_x\": \"For round i from 1 to 11: apply mixing function FUN_00101380 using key bytes from rsi, add round constant (paddb), then apply S-box/permutation layer FUN_00101760.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101380\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies state bytes by key bytes (mul instruction), introducing arithmetic non-linearity and strong key mixing.\"\n    },\n    {\n      \"addr\": \"0x00101760\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Performs byte indexing and masking operations based on state values, implementing a substitution/permutation network.\"\n    },\n    {\n      \"addr\": \"0x00101154\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Vector additions (paddb) with round constants from .rodata tables across multiple rounds.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The algorithm implements a multi-round substitution-permutation network combining byte-level multiplications (key dependence) with data-dependent table indices and vector constant additions. High non-linear confusion and indirect key schedule integration are structurally evident.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The algorithm implements a multi-round substitution-permutation network combining byte-level multiplications (key dependence) with data-dependent table indices and vector constant additions. High non-linear confusion and indirect key schedule integration are structurally evident.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 16052,
+    "candidatesTokenCount": 452,
+    "totalTokenCount": 16504,
+    "cachedContentTokenCount": 12263,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16052
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 12263
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.7,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:48:48+00:00"
+}

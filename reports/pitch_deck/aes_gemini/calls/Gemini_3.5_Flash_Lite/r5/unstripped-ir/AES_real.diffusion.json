@@ -1,0 +1,33 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "unstripped-ir",
+  "program": "AES_real",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "6a1e3b7de50938a51da83a83af9ef37360b69025d891fcb04d011a28bad384ef",
+  "prompt_chars": 39994,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"AES_Process\",\n      \"what\": \"S-box lookups and xor mixing\",\n      \"spread\": \"Single byte changes spread across entire state via MixColumns and ShiftRows.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"AES_GetRoundKey.exit\",\n      \"what\": \"10 rounds of S-box, ShiftRows, MixColumns, and AddRoundKey\",\n      \"spread\": \"Multi-stage avalanche effect ensures full bit dependency across 16 bytes.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"key_schedule\",\n      \"what\": \"Key expansion S-box rotations and xor chains\",\n      \"spread\": \"Input key bits diffuse across all expanded round keys.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES cipher implementation exhibiting strong structural diffusion and complete avalanche effect across multiple rounds.\"\n}\n```",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "AES cipher implementation exhibiting strong structural diffusion and complete avalanche effect across multiple rounds."
+  },
+  "usage": {
+    "promptTokenCount": 20271,
+    "candidatesTokenCount": 306,
+    "totalTokenCount": 20577,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 20271
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 26.2,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-26T15:29:28+00:00"
+}

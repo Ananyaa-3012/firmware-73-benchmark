@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "AES_first_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "2b88074f4e8b307cfaa7c56908360c759dcce7570704794bcf2015a76658948e",
+  "prompt_chars": 28356,
+  "answer": "{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x101380\",\n      \"what\": \"state bytes and key bytes combined via byte multiplications and additions\",\n      \"spread\": \"multiplication and addition spread single-bit changes across byte and block boundaries\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x101760\",\n      \"what\": \"state byte values mask-indexed to select and swap byte positions\",\n      \"spread\": \"data-dependent byte selection permutes state bytes across four-byte block boundaries\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x101150\",\n      \"what\": \"ten rounds combining arithmetic mixing, SIMD additions, and byte permutations\",\n      \"spread\": \"multi-round feedback amplifies local byte modifications to full state avalanche\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Multi-round cipher loop using arithmetic byte multiplications, additions, and permuting lookups achieves strong diffusion across the 16-byte state.\"\n}",
+  "parsed": {
+    "score": 0.9,
+    "level": "STRONG",
+    "text": "Multi-round cipher loop using arithmetic byte multiplications, additions, and permuting lookups achieves strong diffusion across the 16-byte state."
+  },
+  "usage": {
+    "promptTokenCount": 16000,
+    "candidatesTokenCount": 330,
+    "totalTokenCount": 18175,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16000
+      }
+    ],
+    "thoughtsTokenCount": 1845,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 11.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-10-29T03:51:06+00:00"
+}

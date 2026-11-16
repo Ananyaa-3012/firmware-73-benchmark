@@ -1,0 +1,220 @@
+{
+  "variant": "unstripped-ir",
+  "excluded_programs": [
+    "tea",
+    "redpike2"
+  ],
+  "full_coverage_models": [
+    "DeepSeek V4 Flash",
+    "DeepSeek V4 Pro",
+    "GPT 5 Mini",
+    "GPT 5 Nano",
+    "GPT 5.6 Sol",
+    "GPT OSS 20b",
+    "Gemini Flash 3.5",
+    "Gemini Flash 3.5 Lite",
+    "Gemma 3 4B Local",
+    "Gemma 4 26B",
+    "Nemotron Nano 30B",
+    "Nemotron Super 120B",
+    "Nemotron Ultra 550B",
+    "Qwen3.7 Flash",
+    "Qwen3.7 Plus"
+  ],
+  "selection_rule": {
+    "min_auc_run1": 0.8,
+    "unstable_sd": 0.2
+  },
+  "scatter_models": [
+    "Gemini Flash 3.5",
+    "Gemini Flash 3.5 Lite",
+    "Gemini 3.1 Pro",
+    "Gemma 4 26B",
+    "Gemma 4 31B",
+    "GPT 5.6 Sol",
+    "Claude Sonnet 5",
+    "DeepSeek V4 Pro",
+    "Kimi K3",
+    "Qwen3.7 Max"
+  ],
+  "lollipop_models": [
+    "Gemini Flash 3.5",
+    "GPT 5 Mini",
+    "Gemma 4 26B",
+    "Qwen3.7 Plus",
+    "DeepSeek V4 Flash",
+    "Nemotron Super 120B"
+  ],
+  "per_model": {
+    "DeepSeek V4 Flash": {
+      "auc_run1": 0.86,
+      "unstable_share": 0.34,
+      "block_in_corner_share": 1.0,
+      "nonblock_in_corner": 15,
+      "nonblock_in_corner_crypto": 12,
+      "block_steady_share": 0.47
+    },
+    "DeepSeek V4 Pro": {
+      "auc_run1": 0.85,
+      "unstable_share": 0.32,
+      "block_in_corner_share": 0.87,
+      "nonblock_in_corner": 13,
+      "nonblock_in_corner_crypto": 11,
+      "block_steady_share": 0.4
+    },
+    "Gemini Flash 3.5": {
+      "auc_run1": 0.88,
+      "unstable_share": 0.03,
+      "block_in_corner_share": 1.0,
+      "nonblock_in_corner": 12,
+      "nonblock_in_corner_crypto": 11,
+      "block_steady_share": 0.53
+    },
+    "Gemini Flash 3.5 Lite": {
+      "auc_run1": 0.86,
+      "unstable_share": 0.0,
+      "block_in_corner_share": 1.0,
+      "nonblock_in_corner": 14,
+      "nonblock_in_corner_crypto": 12,
+      "block_steady_share": 0.77
+    },
+    "Gemma 3 4B Local": {
+      "auc_run1": 0.68,
+      "unstable_share": 0.04,
+      "block_in_corner_share": 0.07,
+      "nonblock_in_corner": 1,
+      "nonblock_in_corner_crypto": 1,
+      "block_steady_share": 0.5
+    },
+    "Gemma 4 26B": {
+      "auc_run1": 0.82,
+      "unstable_share": 0.11,
+      "block_in_corner_share": 0.87,
+      "nonblock_in_corner": 12,
+      "nonblock_in_corner_crypto": 11,
+      "block_steady_share": 0.83
+    },
+    "GPT 5 Mini": {
+      "auc_run1": 0.88,
+      "unstable_share": 0.04,
+      "block_in_corner_share": 0.8,
+      "nonblock_in_corner": 9,
+      "nonblock_in_corner_crypto": 8,
+      "block_steady_share": 0.77
+    },
+    "GPT 5 Nano": {
+      "auc_run1": 0.84,
+      "unstable_share": 0.07,
+      "block_in_corner_share": 0.6,
+      "nonblock_in_corner": 8,
+      "nonblock_in_corner_crypto": 6,
+      "block_steady_share": 0.1
+    },
+    "GPT 5.6 Sol": {
+      "auc_run1": 0.84,
+      "unstable_share": 0.01,
+      "block_in_corner_share": 0.93,
+      "nonblock_in_corner": 12,
+      "nonblock_in_corner_crypto": 10,
+      "block_steady_share": 0.93
+    },
+    "GPT OSS 20b": {
+      "auc_run1": 0.85,
+      "unstable_share": 0.37,
+      "block_in_corner_share": 0.63,
+      "nonblock_in_corner": 7,
+      "nonblock_in_corner_crypto": 6,
+      "block_steady_share": 0.53
+    },
+    "Nemotron Nano 30B": {
+      "auc_run1": 0.66,
+      "unstable_share": 0.23,
+      "block_in_corner_share": 0.87,
+      "nonblock_in_corner": 26,
+      "nonblock_in_corner_crypto": 13,
+      "block_steady_share": 0.47
+    },
+    "Nemotron Super 120B": {
+      "auc_run1": 0.83,
+      "unstable_share": 0.46,
+      "block_in_corner_share": 0.63,
+      "nonblock_in_corner": 8,
+      "nonblock_in_corner_crypto": 8,
+      "block_steady_share": 0.17
+    },
+    "Nemotron Ultra 550B": {
+      "auc_run1": 0.82,
+      "unstable_share": 0.13,
+      "block_in_corner_share": 0.9,
+      "nonblock_in_corner": 12,
+      "nonblock_in_corner_crypto": 10,
+      "block_steady_share": 0.43
+    },
+    "Qwen3.7 Flash": {
+      "auc_run1": 0.81,
+      "unstable_share": 0.28,
+      "block_in_corner_share": 0.93,
+      "nonblock_in_corner": 13,
+      "nonblock_in_corner_crypto": 12,
+      "block_steady_share": 0.63
+    },
+    "Qwen3.7 Plus": {
+      "auc_run1": 0.85,
+      "unstable_share": 0.14,
+      "block_in_corner_share": 0.97,
+      "nonblock_in_corner": 11,
+      "nonblock_in_corner_crypto": 10,
+      "block_steady_share": 0.57
+    }
+  },
+  "aes_ir": {
+    "Gemini Flash 3.5 Lite": {
+      "real_c": 0.96,
+      "look_c": 0.91,
+      "real_d": 0.97,
+      "look_d": 0.95
+    },
+    "Kimi K2.7 Code": {
+      "real_c": 0.93,
+      "look_c": 0.53,
+      "real_d": 0.94,
+      "look_d": 0.63
+    },
+    "Qwen3.7 Flash": {
+      "real_c": 0.95,
+      "look_c": 0.95,
+      "real_d": 0.95,
+      "look_d": 0.92
+    },
+    "Claude Sonnet 5.5": {
+      "real_c": 0.95,
+      "look_c": 0.5,
+      "real_d": 0.95,
+      "look_d": 0.82
+    },
+    "Claude Opus 5.5": {
+      "real_c": 0.95,
+      "look_c": 0.5,
+      "real_d": 0.95,
+      "look_d": 0.64
+    },
+    "Gemini 3.8 Flash": {
+      "real_c": 1.0,
+      "look_c": 0.63,
+      "real_d": 1.0,
+      "look_d": 0.92
+    },
+    "Gemini 3.6 Flash": {
+      "real_c": 0.95,
+      "look_c": 0.92,
+      "real_d": 1.0,
+      "look_d": 0.9
+    },
+    "Gemini 3.5 Flash Lite": {
+      "real_c": 0.95,
+      "look_c": 0.92,
+      "real_d": 0.95,
+      "look_d": 0.95
+    }
+  }
+}

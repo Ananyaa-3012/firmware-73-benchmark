@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 1.0,\n  \"diffusion"
+          },
+          {
+            "text": "_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arith"
+          },
+          {
+            "text": "metic_mixing\",\n      \"addr\": \"0x00101c50\",\n      \"what\": \"state"
+          },
+          {
+            "text": " bytes combined via multiplication and add\",\n      \"spread\": \"one input bit affects 8+ output bits across adjacent bytes\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00"
+          },
+          {
+            "text": "101370\",\n      \"what\": \"S-box substitution combined with GF(2^8"
+          },
+          {
+            "text": ") shift-mix operations\",\n      \"spread\": \"single bit change avalanches through column mixing to all output bits\"\n    "
+          },
+          {
+            "text": "},\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010"
+          },
+          {
+            "text": "1a20\",\n      \"what\": \"10 rounds of keyed-like state updates and nonlinear mixing\",\n      \"spread"
+          },
+          {
+            "text": "\": \"full avalanche effect spanning 128 bits of state space\"\n    }\n  ],\n  \"metrics\":"
+          },
+          {
+            "text": " {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many("
+          },
+          {
+            "text": "6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"AES-like cipher implementation featuring"
+          },
+          {
+            "text": " strong non-linear S-box substitution and arithmetic mixing yielding complete avalanche diffusion.\"\n}"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0Tx2VChSxvQqtZ5tMGU3wVNP5azE49M8t7jlCWXrz2h2s9q+wba+z32RN2siFVNOBuzvTG7F4Y3dF5gLSTgqe0ROgWwZlJcZFqG3EOQjoY65coSoll5Ovws+U="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33284,
+    "candidatesTokenCount": 322,
+    "totalTokenCount": 33606,
+    "cachedContentTokenCount": 30690,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33284
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30690
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "8sLiasfLFqbN694PisHH-QY"
+}

@@ -1,0 +1,6 @@
+algo,mean,std,min,max,count,cls
+chacha20,1.0,,1.0,1.0,1,stream
+clefia,0.95,,0.95,0.95,1,block
+salsa20,1.0,,1.0,1.0,1,stream
+serpent,1.0,,1.0,1.0,1,block
+sha1,1.0,,1.0,1.0,1,hash

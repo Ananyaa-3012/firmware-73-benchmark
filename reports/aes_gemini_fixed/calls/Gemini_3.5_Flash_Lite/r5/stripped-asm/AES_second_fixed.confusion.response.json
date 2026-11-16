@@ -1,0 +1,107 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "```json"
+          },
+          {
+            "text": "\n{\n  \"f_x\": \"AES_Encrypt(State, Key"
+          },
+          {
+            "text": ") with SubBytes (S-box at 0x00105040), ShiftRows, MixColumns (using"
+          },
+          {
+            "text": " GF(2^8) multiplication via conditional shifts/XORs), and AddRoundKey over 10 iterative"
+          },
+          {
+            "text": " rounds\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\":"
+          },
+          {
+            "text": " \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001012"
+          },
+          {
+            "text": "00\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Key schedule generation"
+          },
+          {
+            "text": " and initial round application mixing data and key bytes through XOR and S-box lookups.\"\n    },\n    {\n      \"addr"
+          },
+          {
+            "text": "\": \"0x00101370\",\n      \"pattern\": \"data_dependent_lookup"
+          },
+          {
+            "text": "\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \""
+          },
+          {
+            "text": "degree\": 8,\n      \"justification\": \"SubBytes transformation using explicit S-box table DAT_00105"
+          },
+          {
+            "text": "040 providing strong non-linearity.\"\n    },\n    {\n      \"addr\": \"0x001"
+          },
+          {
+            "text": "01c50\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true"
+          },
+          {
+            "text": ",\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\":"
+          },
+          {
+            "text": " \"Multiplication-heavy mixing functions acting as the MixColumns equivalent in Galois Field GF(2^8).\"\n    },\n    {\n"
+          },
+          {
+            "text": "      \"addr\": \"0x00102030\",\n      \"pattern\": \"data_"
+          },
+          {
+            "text": "dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,"
+          },
+          {
+            "text": "\n      \"degree\": 2,\n      \"justification\": \"ShiftRows/permutation patterns realized via indexed byte"
+          },
+          {
+            "text": " routing and conditional bit masking.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-"
+          },
+          {
+            "text": "LINEAR\",\n    \"analysis\": \"The binary implements standard AES block cipher encryption. It features deep non-linear S-box"
+          },
+          {
+            "text": " substitutions, Galois field MixColumns operations, and iterative round key additions. Key dependence is INDIRECT because the key schedule and round"
+          },
+          {
+            "text": " keys are fully pre-expanded and iteratively integrated into the cipher state.\"\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EmAKXgFpFH0TTXrYA5sUzOsbUoOnkZHBm+SSyo0myq4FRvDZIstj74rJtw63mRhU/TfFq+Z+QS+h00rRdaTiWqbApPfvF3hMH9iWVOIrTbWvvhHvY5hel0uxtr3l9qIIaa4="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 33336,
+    "candidatesTokenCount": 558,
+    "totalTokenCount": 33894,
+    "cachedContentTokenCount": 30690,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33336
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30690
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "QcPiauqDFarv694Pq_OfoAg"
+}

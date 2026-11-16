@@ -1,0 +1,3 @@
+algo,mean,std,min,max,count,cls
+pc4,0.8375,0.025,0.8,0.85,4,block
+picojpeg,0.8125,0.075,0.7,0.85,4,other

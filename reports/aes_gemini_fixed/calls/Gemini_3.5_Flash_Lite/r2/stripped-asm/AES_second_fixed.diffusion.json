@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-asm",
+  "program": "AES_second_fixed",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "deedb39502d09a1205f79a23a4e267fb1761e32d5f6c622128a7432cfd6ac34b",
+  "prompt_chars": 57533,
+  "answer": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101c50\",\n      \"what\": \"multiplication and cumulative add across state bytes\",\n      \"spread\": \"a single bit modification multiplies and cascades through all output bytes\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x001013d2\",\n      \"what\": \"GF(2^8) MixColumns operations using shifts and conditional xor\",\n      \"spread\": \"spreads single bit changes across entire block via polynomial operations\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101a20\",\n      \"what\": \"iterative rounds of substitution, shift, and multiply\",\n      \"spread\": \"full avalanche effect achieved across multiple rounds of diffusion\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 10\n  },\n  \"summary\": \"Full cryptographic block cipher implementation (AES-like) achieving complete structural avalanche and bit-dependency spread.\"\n}",
+  "parsed": {
+    "score": 0.95,
+    "level": "STRONG",
+    "text": "Full cryptographic block cipher implementation (AES-like) achieving complete structural avalanche and bit-dependency spread."
+  },
+  "usage": {
+    "promptTokenCount": 33284,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 33598,
+    "cachedContentTokenCount": 30690,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 33284
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 30690
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.8,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-29T03:49:10+00:00"
+}

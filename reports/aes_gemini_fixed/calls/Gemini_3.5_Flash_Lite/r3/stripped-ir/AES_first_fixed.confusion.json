@@ -1,0 +1,40 @@
+{
+  "model_label": "Gemini_3.5_Flash_Lite",
+  "model_id": "models/gemini-3.5-flash-lite",
+  "variant": "stripped-ir",
+  "program": "AES_first_fixed",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "cce117ec216f86a624ca7153c40701eb7ca017a644b1572129d53d3260e3451e",
+  "prompt_chars": 36567,
+  "answer": "```json\n{\n  \"f_x\": \"Iterative application of 10 rounds of state transformation function @7. Each round mixes block state @1 with key/constant data @0 using matrix-like multiplication/addition steps (@8) combined with data-dependent index permutation and byte substitution (@9), interlaced with vector addition constants.\",\n  \"confusion_score\": 0.85,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@8\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Multiplies bytes of state and key material iteratively across the block, creating non-linear algebraic combinations.\"\n    },\n    {\n      \"location\": \"@9\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Performs bit-shifts, masked bitwise operations, and indirect pointer offsets based on state values to substitute bytes.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a multi-round substitution-permutation network (SPN) cipher operating on a 16-byte state. It exhibits high structural confusion via data-dependent lookups, non-linear mixing, and modular arithmetic. The key input (@0) is explicitly mixed into the state during each round, yielding strong key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.85,
+    "level": "STRONG",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The code implements a multi-round substitution-permutation network (SPN) cipher operating on a 16-byte state. It exhibits high structural confusion via data-dependent lookups, non-linear mixing, and modular arithmetic. The key input (@0) is explicitly mixed into the state during each round, yielding strong key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 18731,
+    "candidatesTokenCount": 373,
+    "totalTokenCount": 19104,
+    "cachedContentTokenCount": 16356,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 18731
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 16356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "attempts": 1,
+  "wall_s": 2.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-10-28T08:42:41+00:00"
+}
