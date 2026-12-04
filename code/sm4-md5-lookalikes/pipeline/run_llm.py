@@ -81,11 +81,13 @@ def rotate_key(provider: str) -> str:
     return api_key(provider)[0]
 
 
-def call_openrouter(model_id: str, prompt: str) -> dict:
+def call_openrouter(model_id: str, prompt: str, routing: dict | None = None) -> dict:
     """Send one prompt to one model through OpenRouter's chat-completions API.
 
     Uses the config's temperature, top_p, max_output_tokens and the provider's reasoning switch
     ({"enabled": true}). The key goes in the Authorization header.
+    routing: the model's optional config `routing`, sent as OpenRouter's `provider` preferences
+    (e.g. {"ignore": ["Relace"]} = never route this model to Relace).
 
     Returns a dict with the same keys as call_aistudio:
       success: http=200, text (the answer), reasoning (reasoning text, "" if none returned), finish
@@ -96,6 +98,8 @@ def call_openrouter(model_id: str, prompt: str) -> dict:
     body = {"model": model_id, "messages": [{"role": "user", "content": prompt}],
             "temperature": CFG["temperature"], "top_p": CFG["top_p"],
             "max_tokens": CFG["max_output_tokens"], "reasoning": p["reasoning"]}
+    if routing:
+        body["provider"] = routing
     r = requests.post(f"{p['api_base']}/chat/completions", json=body, timeout=CFG["request_timeout_s"],
                       headers={"Authorization": f"Bearer {api_key('openrouter')[1]}"})
     j = r.json() if r.content else {}                                   # empty reply -> {} instead of a crash
@@ -108,7 +112,7 @@ def call_openrouter(model_id: str, prompt: str) -> dict:
             "tokens_in": u.get("prompt_tokens"), "tokens_out": u.get("completion_tokens")}
 
 
-def call_aistudio(model_id: str, prompt: str) -> dict:
+def call_aistudio(model_id: str, prompt: str, routing: dict | None = None) -> dict:
     """Send one prompt to one model through Google AI Studio's generateContent API (Gemini / Gemma).
 
     Uses the config's temperature, top_p (as topP), max_output_tokens (as maxOutputTokens) and the provider's
@@ -170,7 +174,7 @@ def call_with_retry(model: dict, prompt: str) -> dict:
             time.sleep(wait)                                            # respect the model's rate limit
         _last_call[model["label"]] = time.monotonic()
         try:
-            res = CALL[model["provider"]](model["model_id"], prompt)
+            res = CALL[model["provider"]](model["model_id"], prompt, model.get("routing"))
         except requests.RequestException as e:                          # network problem -> retryable
             res = {"http": None, "error": f"{type(e).__name__}: {e}"}
         res["attempts"] = attempt

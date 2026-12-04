@@ -180,7 +180,7 @@ def test_aistudio_key_rotation_on_429(rl, monkeypatch):
     """A 429 switches to the next AI Studio key at once (no wait); the call then succeeds."""
     used = []
 
-    def fake_call(model_id, prompt):
+    def fake_call(model_id, prompt, routing=None):
         used.append(rl.api_key("aistudio")[0])
         return {"http": 429, "error": "quota"} if len(used) == 1 else {"http": 200, "text": "ok"}
 
@@ -195,7 +195,7 @@ def test_aistudio_key_rotation_on_429(rl, monkeypatch):
 
 def test_openrouter_gives_up_after_max_attempts(rl, monkeypatch):
     calls = []
-    monkeypatch.setitem(rl.CALL, "openrouter", lambda m, p: calls.append(1) or {"http": 503, "error": "busy"})
+    monkeypatch.setitem(rl.CALL, "openrouter", lambda m, p, r=None: calls.append(1) or {"http": 503, "error": "busy"})
     res = rl.call_with_retry(MODEL, "p")
     assert res["http"] == 503 and len(calls) == rl.CFG["retry"]["max_attempts"]
 
@@ -217,3 +217,19 @@ def test_output_limit_is_16384():
     """max_output_tokens raised from 4096 (reasoning used the whole budget in the aborted first attempt)."""
     import yaml
     assert yaml.safe_load((ROOT / "config/sm4_md5.yaml").read_text())["max_output_tokens"] == 16384
+
+
+def test_openrouter_sends_model_routing(rl, monkeypatch):
+    """A model's config `routing` goes to OpenRouter as `provider`; without it, no `provider` field is sent."""
+    sent = []
+
+    class R:
+        status_code, content = 200, b"x"
+        def json(self):
+            return {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}], "usage": {}}
+
+    monkeypatch.setattr(rl.requests, "post", lambda url, json, **k: sent.append(json) or R())
+    monkeypatch.setattr(rl, "api_key", lambda p: ("K", "k"))
+    rl.call_openrouter("m", "p", {"ignore": ["Relace"]})
+    rl.call_openrouter("m", "p")
+    assert sent[0]["provider"] == {"ignore": ["Relace"]} and "provider" not in sent[1]

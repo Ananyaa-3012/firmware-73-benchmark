@@ -46,3 +46,11 @@ prepare (one commit each; restored afterwards). The first attempt's answers, log
 attempt1_*) and metrics summaries (attempt1_summary_*.json) were moved into them. The timestamped folders were
 deleted: 20261204-0827* (stopped first attempt, by then empty except framework files) and 20261204-0838* (prepared,
 never started). Their prepare commands remain listed in experiments/COMMANDS.md.
+
+## Failure analysis and retry with Relace excluded (2026-12-04)
+All 40 unanswered calls (DeepSeek V4 Pro and Gemma not counted) ended with HTTP 200 and finish_reason "length": the
+reasoning used the whole output budget (38 at 16384; 2 Kimi K2.7 Code calls at 8192, the cap of host SiliconFlow).
+All 8 DeepSeek V4 Flash failures were served by Relace, whose answers run ~3x longer (median 5.8k output tokens vs
+1.5-1.9k on DeepInfra / StreamLake / Venice, 0 failures in 108 calls). Decision (researcher): retry the failed calls
+with Relace excluded for DeepSeek V4 Flash (config `routing: {ignore: [Relace]}`, sent as OpenRouter `provider`).
+Retried calls may be served by a different host than the original ones; each call's JSON records served_by.
