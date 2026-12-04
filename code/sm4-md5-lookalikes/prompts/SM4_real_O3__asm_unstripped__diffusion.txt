@@ -12,32 +12,32 @@ main:
     001010a0  endbr64 
     001010a4  push    rbx
     001010a5  sub     rsp, 0x150
-    001010ac  movdqa  xmm1, xmmword ptr [0x00104090]
-    001010b4  movdqa  xmm0, xmmword ptr [0x00104110]
+    001010ac  movdqa  xmm1, xmmword ptr [0x00104070]
+    001010b4  movdqa  xmm0, xmmword ptr [0x001040f0]
     001010bc  mov     rax, qword ptr fs:[0x28]
     001010c5  mov     qword ptr [rsp + 0x148], rax
     001010cd  xor     eax, eax
     001010cf  mov     rbx, rsp
     001010d2  lea     rsi, [rsp + 0x110]
     001010da  movaps  xmmword ptr [rsp + 0x80], xmm1
-    001010e2  movdqa  xmm1, xmmword ptr [0x001040a0]
+    001010e2  movdqa  xmm1, xmmword ptr [0x00104080]
     001010ea  mov     rdi, rbx
     001010ed  movaps  xmmword ptr [rsp + 0x110], xmm0
     001010f5  movaps  xmmword ptr [rsp + 0x90], xmm1
-    001010fd  movdqa  xmm1, xmmword ptr [0x001040b0]
+    001010fd  movdqa  xmm1, xmmword ptr [0x00104090]
     00101105  movaps  xmmword ptr [rsp + 0x120], xmm0
-    0010110d  movdqa  xmm0, xmmword ptr [0x00104120]
+    0010110d  movdqa  xmm0, xmmword ptr [0x00104100]
     00101115  movaps  xmmword ptr [rsp + 0xa0], xmm1
-    0010111d  movdqa  xmm1, xmmword ptr [0x001040c0]
+    0010111d  movdqa  xmm1, xmmword ptr [0x001040a0]
     00101125  movaps  xmmword ptr [rsp + 0x130], xmm0
     0010112d  movaps  xmmword ptr [rsp + 0xb0], xmm1
-    00101135  movdqa  xmm1, xmmword ptr [0x001040d0]
+    00101135  movdqa  xmm1, xmmword ptr [0x001040b0]
     0010113d  movaps  xmmword ptr [rsp + 0xc0], xmm1
-    00101145  movdqa  xmm1, xmmword ptr [0x001040e0]
+    00101145  movdqa  xmm1, xmmword ptr [0x001040c0]
     0010114d  movaps  xmmword ptr [rsp + 0xd0], xmm1
-    00101155  movdqa  xmm1, xmmword ptr [0x001040f0]
+    00101155  movdqa  xmm1, xmmword ptr [0x001040d0]
     0010115d  movaps  xmmword ptr [rsp + 0xe0], xmm1
-    00101165  movdqa  xmm1, xmmword ptr [0x00104100]
+    00101165  movdqa  xmm1, xmmword ptr [0x001040e0]
     0010116d  movaps  xmmword ptr [rsp + 0xf0], xmm1
     00101175  call    0x00101420
     0010117a  lea     rsi, [rsp + 0x80]
@@ -46,7 +46,7 @@ main:
     0010118a  call    0x00101090
     0010118f  test    eax, eax
     00101191  jnz     0x0010122e
-    00101197  lea     rdi, [0x104028]
+    00101197  lea     rdi, [0x10401f]
     0010119e  call    0x00101070
     001011a3  lea     rdx, [rsp + 0x100]
     001011ab  lea     rsi, [rsp + 0x120]
@@ -58,9 +58,9 @@ main:
     001011d3  xor     rdx, qword ptr [rsp + 0x138]
     001011db  or      rax, rdx
     001011de  jz      0x0010121e
-    001011e0  lea     rdi, [0x104044]
+    001011e0  lea     rdi, [0x104036]
     001011e7  call    0x00101070
-    001011ec  lea     rdi, [0x10406e]
+    001011ec  lea     rdi, [0x104056]
     001011f3  or      ebx, 0xffffffff
     001011f6  call    0x00101070
     001011fb  nop     dword ptr [rax + rax*0x1]
@@ -71,11 +71,11 @@ main:
     0010121a  mov     eax, ebx
     0010121c  pop     rbx
     0010121d  ret     
-    0010121e  lea     rdi, [0x10405b]
+    0010121e  lea     rdi, [0x104048]
     00101225  xor     ebx, ebx
     00101227  call    0x00101070
     0010122c  jmp     0x00101200
-    0010122e  lea     rdi, [0x104008]
+    0010122e  lea     rdi, [0x104004]
     00101235  call    0x00101070
     0010123a  jmp     0x001011ec
     0010123c  call    0x00101080

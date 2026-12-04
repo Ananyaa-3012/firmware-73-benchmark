@@ -19,7 +19,7 @@ CFG = yaml.safe_load((ROOT / "config" / "sm4_md5.yaml").read_text())
 DATA = ROOT / CFG["data_dir"]                                           # data/ (bin/ in, ir/ out)
 RETDEC = CFG["retdec_bin"]                                              # ~/opt/retdec/bin/retdec-decompiler
 KINDS = ["unstripped", "stripped"]
-TIMEOUT_S = 1800                                                        # kill RetDec after 30 min on one binary
+TIMEOUT_S = CFG["retdec_timeout_s"]                                    # kill RetDec after this long on one binary
 
 
 META_REF = re.compile(r", !insn\.addr !\d+")                           # per-instruction address tag

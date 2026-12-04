@@ -17,3 +17,9 @@
 
 ## Negative results
 (none yet)
+
+## Implementation review round 1 (2026-12-04)
+Review of commit 5a16c7b: FAIL (no tests; SM4_real's printed "sms4" text in stripped IR; should-fixes). Fixed:
+SM4_real's test driver copy with neutral text (libsms4 unchanged); 21 tests; truncated answers re-sent; key
+rotation over the 3 AI Studio keys; settings moved to the config; RunContext for framework runs. Researcher:
+rpm stays at the default 10/min; Kimi and GPT 1 run each for now; AI Studio overloads retried until they go through.

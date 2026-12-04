@@ -1,12 +1,12 @@
 source_filename = "test"
 target datalayout = "e-m:e-p:64:64-i64:64-f80:128-n8:16:32:64-S128"
 
-@global_var_4110 = local_unnamed_addr constant [16 x i8] c"\01#Eg\89\AB\CD\EF\FE\DC\BA\98vT2\10"
-@global_var_4028 = constant [28 x i8] c"sms4 key scheduling passed!\00"
-@global_var_4044 = constant [23 x i8] c"sms4 encrypt not pass!\00"
-@global_var_406e = constant [24 x i8] c"some test vector failed\00"
-@global_var_405b = constant [19 x i8] c"sms4 encrypt pass!\00"
-@global_var_4008 = constant [32 x i8] c"sms4 key scheduling not passed!\00"
+@global_var_40f0 = local_unnamed_addr constant [16 x i8] c"\01#Eg\89\AB\CD\EF\FE\DC\BA\98vT2\10"
+@global_var_401f = constant [23 x i8] c"key scheduling passed!\00"
+@global_var_4036 = constant [18 x i8] c"encrypt not pass!\00"
+@global_var_4056 = constant [24 x i8] c"some test vector failed\00"
+@global_var_4048 = constant [14 x i8] c"encrypt pass!\00"
+@global_var_4004 = constant [27 x i8] c"key scheduling not passed!\00"
 @global_var_6120 = global i64 0
 @global_var_6020 = constant [256 x i8] c"\D6\90\E9\FE\CC\E1=\B7\16\B6\14\C2(\FB,\05+g\9Av*\BE\04\C3\AAD\13&I\86\06\99\9CBP\F4\91\EF\98z3T\0BC\ED\CF\ACb\E4\B3\1C\A9\C9\08\E8\95\80\DF\94\FAu\8F?\A6G\07\A7\FC\F3s\17\BA\83Y<\19\E6\85O\A8hk\81\B2qd\DA\8B\F8\EB\0FKpV\9D5\1E$\0E^cX\D1\A2%\22|;\01!x\87\D4\00FW\9F\D3'RL6\02\E7\A0\C4\C8\9E\EA\BF\8A\D2@\C78\B5\A3\F7\F2\CE\F9a\15\A1\E0\AE]\A4\9B4\1AU\AD\9320\F5\8C\B1\E3\1D\F6\E2.\82f\CA`\C0)#\AB\0DSNo\D5\DB7E\DE\FD\8E/\03\FFjrml[Q\8D\1B\AF\92\BB\DD\BC\7F\11\D9\5CA\1F\10Z\D8\0A\C11\88\A5\CD{\BD-t\D0\12\B8\E5\B4\B0\89i\97J\0C\96w~e\B9\F1\09\C5n\C6\84\18\F0}\EC:\DCM y\EE_>\D7\CB9H"
 @global_var_46140 = global i64 0
@@ -14,15 +14,15 @@ target datalayout = "e-m:e-p:64:64-i64:64-f80:128-n8:16:32:64-S128"
 @global_var_400 = global i64 0
 @global_var_8000 = local_unnamed_addr global i64 0
 @0 = external global i32
+@global_var_4070 = external local_unnamed_addr constant i128
+@global_var_4080 = external local_unnamed_addr constant i128
 @global_var_4090 = external local_unnamed_addr constant i128
+@global_var_4100 = external local_unnamed_addr constant i128
 @global_var_40a0 = external local_unnamed_addr constant i128
 @global_var_40b0 = external local_unnamed_addr constant i128
-@global_var_4120 = external local_unnamed_addr constant i128
 @global_var_40c0 = external local_unnamed_addr constant i128
 @global_var_40d0 = external local_unnamed_addr constant i128
 @global_var_40e0 = external local_unnamed_addr constant i128
-@global_var_40f0 = external local_unnamed_addr constant i128
-@global_var_4100 = external local_unnamed_addr constant i128
 @global_var_70e15 = global i32 0
 
 
@@ -42,7 +42,7 @@ dec_label_pc_10a0:
   %stack_var_-216 = alloca i128, align 8
   %stack_var_-72 = alloca i64, align 8
   %stack_var_-344 = alloca i64, align 8
-  %3 = load i128, i128* @global_var_4090, align 8
+  %3 = load i128, i128* @global_var_4070, align 8
   %4 = call i128 @__asm_movdqa(i128 %3)
   %5 = call i128 @__asm_movdqa(i128 21528975894082904090066538856997790465)
   %6 = call i64 @__readfsqword(i64 40)
@@ -51,33 +51,33 @@ dec_label_pc_10a0:
   %9 = call i64 @__asm_movaps(i128 %4)
   %10 = sext i64 %9 to i128
   store i128 %10, i128* %stack_var_-216, align 8
-  %11 = load i128, i128* @global_var_40a0, align 8
+  %11 = load i128, i128* @global_var_4080, align 8
   %12 = call i128 @__asm_movdqa(i128 %11)
   %13 = call i64 @__asm_movaps(i128 %5)
   store i64 %13, i64* %stack_var_-72, align 8
   %14 = call i64 @__asm_movaps(i128 %12)
-  %15 = load i128, i128* @global_var_40b0, align 8
+  %15 = load i128, i128* @global_var_4090, align 8
   %16 = call i128 @__asm_movdqa(i128 %15)
   %17 = call i64 @__asm_movaps(i128 %5)
   %18 = sext i64 %17 to i128
   store i128 %18, i128* %stack_var_-56, align 8
-  %19 = load i128, i128* @global_var_4120, align 8
+  %19 = load i128, i128* @global_var_4100, align 8
   %20 = call i128 @__asm_movdqa(i128 %19)
   %21 = call i64 @__asm_movaps(i128 %16)
-  %22 = load i128, i128* @global_var_40c0, align 8
+  %22 = load i128, i128* @global_var_40a0, align 8
   %23 = call i128 @__asm_movdqa(i128 %22)
   %24 = call i64 @__asm_movaps(i128 %20)
   %25 = call i64 @__asm_movaps(i128 %23)
-  %26 = load i128, i128* @global_var_40d0, align 8
+  %26 = load i128, i128* @global_var_40b0, align 8
   %27 = call i128 @__asm_movdqa(i128 %26)
   %28 = call i64 @__asm_movaps(i128 %27)
-  %29 = load i128, i128* @global_var_40e0, align 8
+  %29 = load i128, i128* @global_var_40c0, align 8
   %30 = call i128 @__asm_movdqa(i128 %29)
   %31 = call i64 @__asm_movaps(i128 %30)
-  %32 = load i128, i128* @global_var_40f0, align 8
+  %32 = load i128, i128* @global_var_40d0, align 8
   %33 = call i128 @__asm_movdqa(i128 %32)
   %34 = call i64 @__asm_movaps(i128 %33)
-  %35 = load i128, i128* @global_var_4100, align 8
+  %35 = load i128, i128* @global_var_40e0, align 8
   %36 = call i128 @__asm_movdqa(i128 %35)
   %37 = call i64 @__asm_movaps(i128 %36)
   %38 = call i64 @function_1420(i64 %7, i64 %8)
@@ -88,7 +88,7 @@ dec_label_pc_10a0:
   br i1 %42, label %dec_label_pc_122e, label %dec_label_pc_1197
 
 dec_label_pc_1197:                                ; preds = %dec_label_pc_10a0
-  %43 = call i32 @puts(i8* getelementptr inbounds ([28 x i8], [28 x i8]* @global_var_4028, i64 0, i64 0))
+  %43 = call i32 @puts(i8* getelementptr inbounds ([23 x i8], [23 x i8]* @global_var_401f, i64 0, i64 0))
   %44 = call i64 @function_2ec0(i64* nonnull %stack_var_-344, i128* nonnull %stack_var_-56, i64* nonnull %stack_var_-88)
   %45 = load i64, i64* %stack_var_-88, align 8
   %46 = icmp eq i64 %45, %24
@@ -97,12 +97,12 @@ dec_label_pc_1197:                                ; preds = %dec_label_pc_10a0
   br i1 %48, label %dec_label_pc_121e, label %dec_label_pc_11e0
 
 dec_label_pc_11e0:                                ; preds = %dec_label_pc_1197
-  %49 = call i32 @puts(i8* getelementptr inbounds ([23 x i8], [23 x i8]* @global_var_4044, i64 0, i64 0))
+  %49 = call i32 @puts(i8* getelementptr inbounds ([18 x i8], [18 x i8]* @global_var_4036, i64 0, i64 0))
   br label %dec_label_pc_11ec
 
 dec_label_pc_11ec:                                ; preds = %dec_label_pc_122e, %dec_label_pc_11e0
   %50 = ptrtoint i64* %stack_var_-1 to i64
-  %51 = call i32 @puts(i8* getelementptr inbounds ([24 x i8], [24 x i8]* @global_var_406e, i64 0, i64 0))
+  %51 = call i32 @puts(i8* getelementptr inbounds ([24 x i8], [24 x i8]* @global_var_4056, i64 0, i64 0))
   %phitmp = and i64 %50, 4294967288
   store i64 %phitmp, i64* %rbx.0.reg2mem
   br label %dec_label_pc_1200
@@ -118,12 +118,12 @@ dec_label_pc_1213:                                ; preds = %dec_label_pc_1200
   ret i64 %rbx.0.reload
 
 dec_label_pc_121e:                                ; preds = %dec_label_pc_1197
-  %55 = call i32 @puts(i8* getelementptr inbounds ([19 x i8], [19 x i8]* @global_var_405b, i64 0, i64 0))
+  %55 = call i32 @puts(i8* getelementptr inbounds ([14 x i8], [14 x i8]* @global_var_4048, i64 0, i64 0))
   store i64 0, i64* %rbx.0.reg2mem
   br label %dec_label_pc_1200
 
 dec_label_pc_122e:                                ; preds = %dec_label_pc_10a0
-  %56 = call i32 @puts(i8* getelementptr inbounds ([32 x i8], [32 x i8]* @global_var_4008, i64 0, i64 0))
+  %56 = call i32 @puts(i8* getelementptr inbounds ([27 x i8], [27 x i8]* @global_var_4004, i64 0, i64 0))
   br label %dec_label_pc_11ec
 
 dec_label_pc_123c:                                ; preds = %dec_label_pc_1200

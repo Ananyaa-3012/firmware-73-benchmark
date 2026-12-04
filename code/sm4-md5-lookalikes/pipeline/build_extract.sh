@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Build the 5 programs into data/bin/, check their exit codes, disassemble (pyghidra), lift to IR (RetDec),
 # and fill the prompt templates into prompts/ (40 prompts + manifest.csv).
-# Usage: bash code/sm4-md5-lookalikes/pipeline/build_and_extract.sh
+# Usage: bash code/sm4-md5-lookalikes/pipeline/build_extract.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-GHIDRA_PY="$HOME/miniconda3/envs/ghidra/bin/python"
-VARIANTS=(real first second third fourth)
+cfg() { sed -n "s/^$1: *\([^ #]*\).*/\1/p" config/sm4_md5.yaml; }   # read one plain setting from the config
+GHIDRA_PY="$(cfg python_ghidra)"                                      # env with pyghidra + pyyaml
+mapfile -t VARIANTS < <("$GHIDRA_PY" -c 'import yaml; print(*yaml.safe_load(open("config/sm4_md5.yaml"))["variants"], sep="\n")')
 
 echo "== build: unstripped"
 for v in "${VARIANTS[@]}"; do

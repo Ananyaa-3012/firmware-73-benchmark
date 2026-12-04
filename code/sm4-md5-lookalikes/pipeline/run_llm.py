@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Send every prompt in prompts/ to every model in the config, `runs` times. One JSON per call; every call is
 also traced in Langfuse. Resumable: calls that already have an ok answer are skipped.
-Output: $RP_RUN_DIR (framework run) or runs/pilot/ (pilot).  Env: firmware (langfuse 4.15.6, requests, pyyaml)."""
+Output: the framework run folder (RP_RUN_DIR, via RunContext) or runs/pilot/ (pilot).  Env: firmware (langfuse 4.15.6, requests, pyyaml)."""
 import argparse
 import csv
 import hashlib
@@ -16,9 +16,15 @@ from pathlib import Path
 import requests
 import yaml
 
-# ---- settings: experiment folder, config, filled prompts
+# ---- settings. Framework run (run.sh sets RP_RUN_DIR): config = the run's snapshot, outputs in the run folder's
+#      artifacts/, logs/, metrics/ (via RunContext). Pilot (no RP_RUN_DIR): config file, outputs in runs/pilot/.
 ROOT = Path(__file__).resolve().parents[1]                              # code/sm4-md5-lookalikes/
-CFG = yaml.safe_load((ROOT / "config" / "sm4_md5.yaml").read_text())   # every setting comes from here
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+CTX = None
+if os.environ.get("RP_RUN_DIR"):
+    from run_context import RunContext
+    CTX = RunContext.from_env()
+CFG = CTX.config() if CTX else yaml.safe_load((ROOT / "config" / "sm4_md5.yaml").read_text())
 PROMPTS = ROOT / CFG["prompts_dir"]                                     # the 40 filled prompts + manifest.csv
 
 
@@ -36,20 +42,43 @@ def load_env(path: Path) -> None:
 
 
 load_env(ROOT / CFG["env_file"])                                        # API keys + LANGFUSE_* (never printed)
-# Output folder: the framework's run folder when run through run.sh (RP_RUN_DIR), otherwise runs/pilot/
-OUT = Path(os.environ["RP_RUN_DIR"]) if os.environ.get("RP_RUN_DIR") else ROOT / CFG["runs_dir"] / "pilot"
-(OUT / "logs").mkdir(parents=True, exist_ok=True)
-
-# ---- per-process tag: with --models X the log and summary files are named after X, so models running in
-#      parallel (one tmux session each) never write to the same file
-TAG = sys.argv[sys.argv.index("--models") + 1].replace(",", "+") if "--models" in sys.argv else "all"
-
-# ---- logging: every message goes to logs/run_llm_<TAG>.log (appended across restarts) and to the terminal
+OUT = CTX.run_dir if CTX else ROOT / CFG["runs_dir"] / "pilot"
+CALLS = (CTX.path("artifacts") if CTX else OUT) / "calls"               # one JSON per call
+LOGS = CTX.path("logs") if CTX else OUT / "logs"
+METRICS = CTX.path("metrics") if CTX else OUT / "metrics"
 log = logging.getLogger("run_llm")
-log.setLevel(logging.INFO)
-for h in (logging.FileHandler(OUT / "logs" / f"run_llm_{TAG}.log"), logging.StreamHandler()):
-    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
-    log.addHandler(h)
+
+
+def setup_logging(tag: str) -> None:
+    """Send log messages to LOGS/run_llm_<tag>.log (appended across restarts) and to the terminal.
+
+    <tag> is the --models value (or "all"), so models running in parallel never share a log file.
+    """
+    LOGS.mkdir(parents=True, exist_ok=True)
+    log.setLevel(logging.INFO)
+    for h in (logging.FileHandler(LOGS / f"run_llm_{tag}.log"), logging.StreamHandler()):
+        h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        log.addHandler(h)
+
+
+_key_idx = {"openrouter": 0, "aistudio": 0}                             # which key each provider uses now
+
+
+def api_key(provider: str) -> tuple[str, str]:
+    """Return (variable name, key) of the provider's current key; the name is safe to log, the key is not.
+
+    key_vars in the config lists one or more .env variables; _key_idx picks the current one. rotate_key()
+    moves to the next, wrapping around after the last.
+    """
+    names = CFG["providers"][provider]["key_vars"]
+    name = names[_key_idx[provider] % len(names)]
+    return name, os.environ[name]
+
+
+def rotate_key(provider: str) -> str:
+    """Switch the provider to its next key (wraps around); return the new variable name for the log."""
+    _key_idx[provider] += 1
+    return api_key(provider)[0]
 
 
 def call_openrouter(model_id: str, prompt: str) -> dict:
@@ -68,7 +97,7 @@ def call_openrouter(model_id: str, prompt: str) -> dict:
             "temperature": CFG["temperature"], "top_p": CFG["top_p"],
             "max_tokens": CFG["max_output_tokens"], "reasoning": p["reasoning"]}
     r = requests.post(f"{p['api_base']}/chat/completions", json=body, timeout=CFG["request_timeout_s"],
-                      headers={"Authorization": f"Bearer {os.environ[p['key_vars'][0]]}"})
+                      headers={"Authorization": f"Bearer {api_key('openrouter')[1]}"})
     j = r.json() if r.content else {}                                   # empty reply -> {} instead of a crash
     if r.status_code != 200 or "choices" not in j:                      # HTTP error, or 200 without an answer
         return {"http": r.status_code, "error": str(j.get("error", r.text[:500]))}
@@ -95,13 +124,14 @@ def call_aistudio(model_id: str, prompt: str) -> dict:
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
     r = requests.post(f"{p['api_base']}/models/{model_id}:generateContent", json=body,
                       timeout=CFG["request_timeout_s"],
-                      headers={"x-goog-api-key": os.environ[p["key_vars"][0]]})
+                      headers={"x-goog-api-key": api_key("aistudio")[1]})
     j = r.json() if r.content else {}
     if r.status_code != 200 or not j.get("candidates"):
         return {"http": r.status_code, "error": str(j.get("error", r.text[:500]))}
     c, u = j["candidates"][0], j.get("usageMetadata", {})
     parts = c.get("content", {}).get("parts", [])
-    return {"http": 200, "text": "".join(x.get("text", "") for x in parts if not x.get("thought")),
+    return {"http": 200, "key_var": api_key("aistudio")[0],
+            "text": "".join(x.get("text", "") for x in parts if not x.get("thought")),
             "reasoning": "".join(x.get("text", "") for x in parts if x.get("thought")),
             "thought_tokens": u.get("thoughtsTokenCount"), "finish": c.get("finishReason"),
             "tokens_in": u.get("promptTokenCount"), "tokens_out": u.get("candidatesTokenCount")}
@@ -123,10 +153,14 @@ def call_with_retry(model: dict, prompt: str) -> dict:
     `retry_until_ok` (AI Studio), those HTTP codes are retried WITHOUT a limit (wait capped at max_wait_s), so a
     call to an overloaded Gemma/Gemini model waits until it goes through. Any other error (e.g. 400 bad
     request, 401 wrong key) is returned at once — retrying would not help.
+    On HTTP 429 with several keys (AI Studio: GEMINI_API_KEY_1..3), switches to the next key and retries at
+    once; only when every key has returned 429 in a row does it wait. Key NAMES are logged, never the keys.
     """
     rpm = model.get("rpm") or CFG["default_rpm"]
     prov = CFG["providers"][model["provider"]]
     until_ok = set(prov.get("retry_until_ok", []))                     # AI Studio: retry these without limit
+    n_keys = len(prov["key_vars"])
+    rotations = 0                                                      # key switches since the last wait
     res = {}
     attempt = 0
     while True:
@@ -142,6 +176,11 @@ def call_with_retry(model: dict, prompt: str) -> dict:
         res["attempts"] = attempt
         if res.get("http") == 200 or res.get("http") not in RETRY_HTTP | {None}:
             return res                                                  # success, or an error not worth retrying
+        if res.get("http") == 429 and n_keys > 1 and rotations < n_keys - 1:
+            rotations += 1
+            log.warning(f"{model['label']}: 429 on this key, switching to {rotate_key(model['provider'])}")
+            continue                                                    # retry at once with the next key
+        rotations = 0                                                   # every key tried: wait before the next round
         endless = res.get("http") in until_ok
         if not endless and attempt >= CFG["retry"]["max_attempts"]:
             return res                                                  # out of attempts: recorded as failed
@@ -169,11 +208,11 @@ def traced_call(model: dict, run: int, row: dict, prompt: str) -> tuple[dict, st
     whether reasoning came back; on failure it is marked level=ERROR with the error message.
     The trace id is returned so each saved JSON can point to its trace.
     """
-    name = f"{row['program']}/{row['view']}/{row['layer']}"
+    name = CFG["langfuse"]["trace_name_format"].format(**row)
     with langfuse.start_as_current_observation(as_type="span", name=name,
                                                input={"program": row["program"], "view": row["view"],
                                                       "layer": row["layer"], "run": run}) as root:
-        with propagate_attributes(session_id=f"sm4md5-{model['label']}-run{run}", trace_name=name,
+        with propagate_attributes(session_id=CFG["langfuse"]["session_format"].format(model=model["label"], run=run), trace_name=name,
                                   metadata={"model": model["label"], "provider": model["provider"],
                                             "program": row["program"], "view": row["view"],
                                             "layer": row["layer"], "run": str(run),
@@ -208,7 +247,7 @@ def run_one(model: dict, run: int, row: dict) -> str:
     Returns (status, failure): status is "ok", "failed", "truncated" (hit max_output_tokens) or "skipped";
     failure is None, or a dict (model, run, prompt, status, http, attempts, timeout, error) for the run summary.
     """
-    out = OUT / "calls" / model["label"] / f"run{run}" / row["file"].replace(".txt", ".json")
+    out = CALLS / model["label"] / f"run{run}" / row["file"].replace(".txt", ".json")
     if out.is_file() and json.loads(out.read_text()).get("status") == "ok":
         return "skipped", None                                          # already answered in an earlier start
     prompt = (PROMPTS / row["file"]).read_text()
@@ -216,7 +255,10 @@ def run_one(model: dict, run: int, row: dict) -> str:
         sys.exit(f"{row['file']} changed since build_prompts.py - rebuild the prompts")
     started = datetime.now(timezone.utc).isoformat()
     res, trace_id = traced_call(model, run, row, prompt)
+    trunc = str(res.get("finish")).lower() in ("length", "max_tokens")  # stopped at the output-token limit
     status = "ok" if res.get("http") == 200 and res.get("text") else "failed"   # ok needs 200 AND an answer
+    if status == "ok" and trunc:
+        status = "truncated"                                            # not "ok": resume re-sends it
     record = {"status": status, "model": model["label"], "model_id": model["model_id"],
               "provider": model["provider"], "run": run, "program": row["program"], "view": row["view"],
               "layer": row["layer"], "prompt_file": row["file"], "prompt_sha256": row["sha256"],
@@ -227,17 +269,16 @@ def run_one(model: dict, run: int, row: dict) -> str:
     tmp = out.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(record, indent=2, ensure_ascii=False))
     tmp.replace(out)                                                    # all-or-nothing write
-    trunc = str(res.get("finish")).lower() in ("length", "max_tokens")  # stopped at the output-token limit
     log.info(f"{status:<6} {model['label']:<22} run{run} {row['file']}  finish={res.get('finish')}"
              f"{'  TRUNCATED' if trunc else ''}  reasoning={'yes' if res.get('reasoning') else 'no'}"
              f"  tok={res.get('tokens_in')}/{res.get('tokens_out')}")
     fail = None
-    if status != "ok" or trunc:
-        fail = {"model": model["label"], "run": run, "prompt": row["file"], "status": "truncated" if trunc else status,
+    if status != "ok":
+        fail = {"model": model["label"], "run": run, "prompt": row["file"], "status": status,
                 "http": res.get("http"), "attempts": res.get("attempts"),
                 "timeout": "Timeout" in str(res.get("error", "")) or res.get("http") == 408,
                 "error": str(res.get("error", ""))[:300]}
-    return ("truncated" if trunc else status), fail
+    return status, fail
 
 
 def main() -> int:
@@ -256,6 +297,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, help="only the first N prompts (for a test)")
     ap.add_argument("--dry-run", action="store_true", help="count the calls, send nothing")
     a = ap.parse_args()
+    tag = a.models.replace(",", "+") if a.models else "all"
+    setup_logging(tag)
 
     rows = list(csv.DictReader(open(PROMPTS / "manifest.csv")))[: a.limit]          # the prompts, in manifest order
     models = [m for m in CFG["models"] if not a.models or m["label"] in a.models.split(",")]
@@ -279,11 +322,15 @@ def main() -> int:
                         failures.append(fail)
     finally:
         langfuse.flush()                                                # send traces still in the queue
-        (OUT / "metrics").mkdir(exist_ok=True)
-        (OUT / "metrics" / f"summary_{TAG}.json").write_text(
+        METRICS.mkdir(parents=True, exist_ok=True)
+        (METRICS / f"summary_{tag}.json").write_text(
             json.dumps({"counts": counts, "failures": failures}, indent=2))
+        tot = {k: sum(c.get(k, 0) for c in counts.values()) for k in ("ok", "failed", "truncated", "skipped")}
+        tot["timeouts"] = sum(f["timeout"] for f in failures)
+        if CTX:
+            CTX.save_final_metrics(**tot)                               # one row in the experiment ledger
         log.info(f"summary: {json.dumps(counts)} | {len(failures)} failed/truncated calls "
-                 f"({sum(f['timeout'] for f in failures)} timeouts) -> metrics/summary_{TAG}.json")
+                 f"({tot['timeouts']} timeouts) -> {METRICS / f'summary_{tag}.json'}")
     return 0
 
 

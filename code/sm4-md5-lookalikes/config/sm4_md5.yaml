@@ -4,10 +4,9 @@
 experiment_id: sm4-md5-lookalikes
 
 # ---- programs and builds (step 1-2)
-variants: [real, first, second, third, fourth]          # folders SM4_<v>/, binaries sm4_<v> and sm4_<v>_stripped
+variants: [real, first, second, third, fourth]          # folders SM4_<v>/ (read by build_extract.sh)
 programs: [SM4_real_O3, SM4_first_O3, SM4_second_O3, SM4_third_O3, SM4_fourth_O3]
-compiler: gcc                                           # gcc 13.3.0, same as the benchmark's sm4 binary
-cflags: [-O3]
+# compiler and flags live in each SM4_<v>/Makefile (gcc 13.3.0, -O3, same as the benchmark's sm4 binary)
 
 # ---- folders
 data_dir: data                                          # bin/, asm/, ir/, prompts/
@@ -18,6 +17,12 @@ runs_dir: runs                                          # one folder per LLM run
 # ---- tools (step 3-4)
 ghidra_install_dir: /home/ananyaa/miniconda3/envs/ghidra/opt/ghidra_12.2_PUBLIC   # conda env: ghidra
 retdec_bin: /home/ananyaa/opt/retdec/bin/retdec-decompiler                        # RetDec v5.0
+retdec_timeout_s: 1800                                  # kill RetDec after this long on one binary
+
+# ---- interpreters (read by the shell scripts)
+python_ghidra: /home/ananyaa/miniconda3/envs/ghidra/bin/python     # pyghidra + pyyaml: build_extract.sh
+python_llm: /home/ananyaa/miniconda3/envs/firmware/bin/python      # langfuse + requests + pyyaml: run_llm.py
+tmux_stagger_s: 2                                       # seconds between two model sessions (run_tmux.sh)
 
 # ---- prompts (step 5)
 views: [asm_unstripped, asm_stripped, ir_unstripped, ir_stripped]
@@ -30,7 +35,6 @@ runs: 5                                                 # per model; a model's o
 # Sampling settings — same as the 73-benchmark (configs/models.json: temperature 0.2, reasoning on), plus top_p 1.
 temperature: 0.2
 top_p: 1
-reasoning: true
 max_output_tokens: 4096
 retry: {max_attempts: 4, wait_s: 30}                    # 429 / 5xx / timeout: wait wait_s x attempt, then retry
 request_timeout_s: 900
@@ -72,8 +76,7 @@ models:
   - {label: GPT_5.6_Sol,                provider: openrouter, model_id: openai/gpt-5.6-sol,                  family: GPT,      rpm: null, runs: 1}
   # ---- AI Studio: Gemini
   - {label: Gemini_3.5_Flash_Lite,      provider: aistudio,   model_id: gemini-3.5-flash-lite,               family: Gemini,   rpm: 15}
-  # ---- AI Studio: Gemma (API, not local). IDs NOT confirmed: Gemma is not listed on aistudio.google.com/docs/models
-  #      (checked 2026-12-04); confirm with the API's model list before running.
+  # ---- AI Studio: Gemma (API, not local). IDs confirmed 2026-12-04 from the API's model list for this key.
   - {label: Gemma4_26B,                 provider: aistudio,   model_id: gemma-4-26b-a4b-it,                  family: Gemma,    rpm: null}
   - {label: Gemma4_31B,                 provider: aistudio,   model_id: gemma-4-31b-it,                      family: Gemma,    rpm: null}
 
