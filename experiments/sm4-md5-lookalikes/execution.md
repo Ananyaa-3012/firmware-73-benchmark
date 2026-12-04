@@ -60,3 +60,8 @@ First retry: DeepSeek V4 Flash 8/8, Qwen3.7 Plus 1/1, Nemotron Ultra 3/3, Nemotr
 Kimi K3 2/3 (the remaining one served by Relace), Kimi K2.7 Code 3/6 answered. Decision (researcher): retry the
 remaining failures with Relace excluded (config `routing: {ignore: [Relace]}` added for Nemotron Nano, Nemotron Super,
 Kimi K2.7 Code, Kimi K3). Runs <model>_retry2; answers moved in from <model>_retry, only non-ok calls re-sent.
+
+## DeepSeek V4 Pro retry, Relace excluded (2026-12-04)
+DeepSeek V4 Pro's run finished with 172/200 answered; all 28 failed/truncated calls were served by Relace (25 ASM, 3 IR
+stripped). Decision (researcher): retry them with `routing: {ignore: [Relace]}` (commit e0fbcd6; review round 6 PASS).
+Run DeepSeek_V4_Pro_retry; answers moved in from DeepSeek_V4_Pro, only non-ok calls re-sent.
