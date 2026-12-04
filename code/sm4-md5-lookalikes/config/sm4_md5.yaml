@@ -73,7 +73,7 @@ models:
   - {label: Nemotron_3_Ultra_550B,      provider: openrouter, model_id: nvidia/nemotron-3-ultra-550b-a55b,   family: Nemotron, rpm: null}
   # ---- OpenRouter: Kimi
   - {label: Kimi_K2.7_Code,             provider: openrouter, model_id: moonshotai/kimi-k2.7-code,           family: Kimi,     rpm: null, runs: 1,
-     routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
+     routing: {ignore: [Relace, SiliconFlow]}}   # 2026-12-04: Relace excluded; SiliconFlow too (caps output at 8192 tokens)
   - {label: Kimi_K3,                    provider: openrouter, model_id: moonshotai/kimi-k3,                  family: Kimi,     rpm: null, runs: 1,
      routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
   # ---- OpenRouter: GPT
