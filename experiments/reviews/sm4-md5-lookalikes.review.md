@@ -1,4 +1,4 @@
-reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67
+reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -128,3 +128,29 @@ None.
 - `git diff 54b4007..HEAD -- config/` -> the only change is the Kimi_K2.7_Code routing line.
 - `git diff --stat 54b4007..HEAD` (whole repo) -> config, review file, execution.md. No net project.yaml change.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.58s.
+
+# Round 8 — incremental review of 3fb7f20..525ed95
+reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551
+VERDICT: PASS
+(Header line 1 updated from 3fb7f20 to 525ed95. Rounds 1-7 cover everything up to 3fb7f20.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| DeepSeek_V4_Pro routing becomes `{ignore: [Relace, SiliconFlow]}` (525ed95) | yes | config/sm4_md5.yaml:62-63 | yes. Same routing mechanism as rounds 4-7. The researcher decided this on 2026-12-04 and it is logged in execution.md. |
+| Notebook now includes DeepSeek_V4_Pro (819eb39): EXCLUDE = {Gemma4_26B, Gemma4_31B} | yes | analysis/scatterplots.ipynb | Analysis only |
+| Ladder GIFs keep earlier variants faded and label points with values only (c6c72eb, f189a77) | yes | analysis/scatterplots.ipynb | Analysis only. Output paths are unchanged (no new savefig/save/open targets in the diff). |
+| project.yaml id_format commits (065e56e, c69b617) | n/a | project.yaml | No net change 3fb7f20..HEAD |
+
+## Blocking
+None.
+
+## Should fix
+None.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 3fb7f20..HEAD` -> notebook, config (+1/-1), review file, execution.md. No project.yaml change and no other code.
+- `git diff 3fb7f20..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro routing line.
+- Notebook diff grep for EXCLUDE/savefig/save/open -> only the EXCLUDE change. No new output targets.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.61s.
