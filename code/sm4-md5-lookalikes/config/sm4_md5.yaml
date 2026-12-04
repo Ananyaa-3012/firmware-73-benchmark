@@ -60,7 +60,7 @@ models:
   - {label: DeepSeek_V4_Flash,          provider: openrouter, model_id: deepseek/deepseek-v4-flash,          family: DeepSeek, rpm: null,
      routing: {ignore: [Relace]}}   # 2026-12-04: all 8 length-failures were on Relace (≈3x longer outputs)
   - {label: DeepSeek_V4_Pro,            provider: openrouter, model_id: deepseek/deepseek-v4-pro,            family: DeepSeek, rpm: null,
-     routing: {ignore: [Relace]}}   # 2026-12-04: all 28 failed/truncated calls were on Relace
+     routing: {ignore: [Relace, SiliconFlow]}}   # 2026-12-04: 28 failures on Relace; retry then hit SiliconFlow's output cap (13)
   # ---- OpenRouter: Qwen
   - {label: Qwen3.7_Flash,              provider: openrouter, model_id: qwen/qwen3.7-flash,                  family: Qwen,     rpm: null}
   - {label: Qwen3.7_Plus,               provider: openrouter, model_id: qwen/qwen3.7-plus,                   family: Qwen,     rpm: null}

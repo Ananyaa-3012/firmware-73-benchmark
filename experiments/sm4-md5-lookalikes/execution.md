@@ -70,3 +70,10 @@ Run DeepSeek_V4_Pro_retry; answers moved in from DeepSeek_V4_Pro, only non-ok ca
 First retry: 37/40 answered; remaining 3 = 1 failed on SiliconFlow (8192-token output cap), 1 failed + 1 truncated on
 Inceptron. Decision (researcher): exclude SiliconFlow as well as Relace (commit 3fb7f20; review round 7 PASS).
 Run Kimi_K2.7_Code_retry2; answers moved in from Kimi_K2.7_Code_retry, only non-ok calls re-sent.
+
+## Retry results and DeepSeek V4 Pro second retry, SiliconFlow also excluded (2026-12-04)
+Retries finished: Nemotron Nano 200/200, Kimi K3 40/40, Nemotron Super 199/200, Kimi K2.7 Code 38/40,
+DeepSeek V4 Pro 187/200. All 16 remaining calls ended with finish_reason "length": V4 Pro 13 (all ASM, served by
+SiliconFlow after Relace was excluded), Super 1 (DeepInfra), Kimi K2.7 Code 2 (Inceptron). Decision (researcher):
+retry V4 Pro once more with SiliconFlow also excluded (run DeepSeek_V4_Pro_retry2); the 3 Super / Kimi K2.7 Code
+calls stay missing (reasoning used the full 16384-token budget on two retries).
