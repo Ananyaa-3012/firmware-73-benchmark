@@ -1,4 +1,4 @@
-reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969
+reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -104,3 +104,27 @@ None.
 - `git diff 2b9b3cc..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro entry gaining `routing: {ignore: [Relace]}`.
 - Notebook diff grep for savefig/write/open -> outputs only to OUT (reports/.../figures/scatter) via savefig and PillowWriter. No pipeline code is touched.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.68s.
+
+# Round 7 — incremental review of 54b4007..3fb7f20
+reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67
+VERDICT: PASS
+(Header line 1 updated from 54b4007 to 3fb7f20. Rounds 1-6 cover everything up to 54b4007.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| Kimi_K2.7_Code routing becomes `{ignore: [Relace, SiliconFlow]}` (3fb7f20) | yes | config/sm4_md5.yaml:75-76 | yes. Same routing mechanism as rounds 4-6. The researcher decided this on 2026-12-04 because SiliconFlow caps output at 8192 tokens. |
+| project.yaml id_format commits (1b913d7, 30d7bcc, 71a399a, 4f9842e, e13f3e4) | n/a | project.yaml | Not under review paths. The net diff 54b4007..HEAD shows no project.yaml change (the id_format was restored). |
+
+## Blocking
+None.
+
+## Should fix
+- If execution.md doesn't record the SiliconFlow exclusion for Kimi_K2.7_Code yet, add it there.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 54b4007..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+1/-1).
+- `git diff 54b4007..HEAD -- config/` -> the only change is the Kimi_K2.7_Code routing line.
+- `git diff --stat 54b4007..HEAD` (whole repo) -> config, review file, execution.md. No net project.yaml change.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.58s.
