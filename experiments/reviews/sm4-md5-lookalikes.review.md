@@ -1,4 +1,4 @@
-reviewed_commit: f495423dcddff7e4df80b679c8eacfe58acadc99
+reviewed_commit: c04ff9bb827056d1f44d86d8f7e28e062a67fe95
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -29,3 +29,31 @@ None.
 - `run_llm.py --dry-run` -> "16 models, runs [1, 5] x 40 prompts = 2400 calls"; nothing sent.
 - Prompt sha256 vs manifest.csv -> 40/40 match.
 - No symbolic-verification spec needed: no formula changed.
+
+# Round 4 — incremental review of 32964a5 + c04ff9b (vs 8a1f169)
+reviewed_commit: c04ff9bb827056d1f44d86d8f7e28e062a67fe95
+VERDICT: PASS
+(Header line 1 updated from f495423 to c04ff9b; rounds 1-3 cover everything up to f495423.)
+
+## Plan coverage (table)
+| Item | Implemented | Where | As planned |
+|---|---|---|---|
+| Optional per-model `routing` -> OpenRouter `provider` | yes | pipeline/run_llm.py:84,101-102,177 | yes; ruling in execution.md "Failure analysis and retry with Relace excluded" |
+| DeepSeek_V4_Flash `routing: {ignore: [Relace]}` | yes | config/sm4_md5.yaml:60-61 | yes |
+| call_aistudio accepts/ignores routing | yes | pipeline/run_llm.py:115 | yes |
+| Test for routing | yes | tests/test_pipeline.py:222-235 | yes |
+
+## Blocking
+None.
+
+## Should fix
+None. Note: c04ff9b adds analysis notebooks only (code/*/analysis/scatterplots.ipynb). They read results and save figures, and they don't import or change the pipeline.
+
+## Verified (command -> result)
+- `git diff 8a1f169..32964a5 --stat` -> 4 files (config, run_llm.py, test_pipeline.py, execution.md); no drive-by edits.
+- `git diff 32964a5..c04ff9b --stat` -> 2 notebooks only.
+- `body["provider"]` is set only `if routing:`, so models without `routing` send exactly the same request as before.
+- Snapshot path: `CFG = CTX.config()` (run_llm.py:27) and models come from `CFG["models"]` (run_llm.py:327), so `routing` comes from the run's config snapshot.
+- `tools.runs.runs code-version` -> reviewed_commit c04ff9b..., uncommitted_reviewed_files [].
+- `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
+- No formula changed -> no symbolic-verification spec needed.
