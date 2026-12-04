@@ -6,7 +6,7 @@ runs:
   # API-only experiments (no training): no checkpoints/ or figures/. env/ is kept — the framework writes the git
   # commit, review status and data hashes there (reproducibility), not just platform/GPU info.
   subdirs: [logs, metrics, artifacts, env]
-  id_format: "Gemma4_26B"
+  id_format: "Gemma4_31B"
 
 project:
   name: firmware-73-benchmark
