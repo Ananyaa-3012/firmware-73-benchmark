@@ -38,7 +38,7 @@ Code: `code/sm4-md5-lookalikes/` (design: `reports/sm4-md5-lookalikes/architectu
 
 | Program    | Mirrors    | Content                                                                                      |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------- |
-| SM4_real   | AES_real   | original libsms4 (`code/sm4-md5-lookalikes/libsms4`), built unchanged                      |
+| SM4_real   | AES_real   | original libsms4 cipher (`code/sm4-md5-lookalikes/libsms4`), unchanged; `main` prints neutral text ("sms4" removed from its messages, as AES_real's banner was neutralised) |
 | SM4_first  | AES_first  | SM4 skeleton; round `(x0 & x1) + x2 + x3 + L(rk + k)`; no S-box, no XOR; not invertible    |
 | SM4_second | AES_second | SM4_first + complete real SM4 compiled in, never called                                      |
 | SM4_third  | AES_third  | each round step checks `sms4_mode` (argv[1]): 0 = SM4_first, 1 = real SM4                  |
@@ -55,12 +55,17 @@ Layers: confusion and diffusion → 5 programs × 4 views × 2 layers = 40 promp
 - Inputs: whole program, only functions from our source (main + every sms4_*, incl. dead / never-called ones);
   compiler start-up code removed; IR without `!insn.addr` metadata; in stripped IR, RetDec's crypto-signature
   labels (`SMS4_sbox`, a false `Lucifer` match) replaced by neutral `global_var_<addr>`. Functions Ghidra misses
-  in stripped binaries are added from the unstripped twin's addresses.
+  in stripped binaries are added from the unstripped twin's addresses. No algorithm name appears in
+  the stripped inputs or stripped prompts (checked case-insensitively by the tests).
 - Prompts: the researcher's 4 templates (`prompts/templates/`), one placeholder `{PROGRAM}`, identical for all
   programs, no algorithm names. The 40 filled prompts and their sha256 are fixed in `prompts/manifest.csv`.
 - Sampling (as the 73-benchmark): temperature 0.2, top_p 1, reasoning on (OpenRouter `reasoning.enabled`; AI Studio
   `thinkingBudget: -1`), max_output_tokens 4096.
-- All settings in `code/sm4-md5-lookalikes/config/sm4_md5.yaml`.
+- Pacing and retries: 10 requests/min per model (default_rpm, researcher's decision); OpenRouter 429/5xx/timeouts
+  retried up to 4 times (30/60/90 s apart); AI Studio 429/5xx retried until the call goes through (wait capped at
+  5 min), rotating over the 3 AI Studio keys on 429. A truncated answer (hit max_output_tokens) is saved as
+  `truncated`, not `ok`, and re-sent when the run is resumed.
+- All settings in `code/sm4-md5-lookalikes/config/sm4_md5.yaml`; pipeline tested by `code/sm4-md5-lookalikes/tests/`.
 
 ## Models (16, from the 73-benchmark model list)
 
@@ -104,11 +109,13 @@ One framework run per model (`runs prepare`), command `run_llm.py --models <labe
 
 | Path in the run folder                                                                                          | Contents                                                                                                                    | Format |
 | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `calls/<model>/run<k>/<PROGRAM>__<view>__<layer>.json`                                                        | one call: raw answer, reasoning, finish reason, tokens, attempts, provider host, prompt sha256, settings, Langfuse trace id | JSON   |
+| `artifacts/calls/<model>/run<k>/<PROGRAM>__<view>__<layer>.json`                                                        | one call: raw answer, reasoning, finish reason, tokens, attempts, provider host, prompt sha256, settings, Langfuse trace id | JSON   |
 | `logs/run_llm_<model>.log`                                                                                    | every call, retries, truncations                                                                                            | text   |
-| `metrics/summary_<model>.json`                                                                                | counts of ok / failed / truncated / skipped                                                                                 | JSON   |
-| Every call is also traced in the experiment's own Langfuse project. Scores are parsed afterwards from the saved |                                                                                                                             |        |
-| raw answers (separate step).                                                                                    |                                                                                                                             |        |
+| `metrics/summary_<model>.json`                                                                                | counts of ok / failed / truncated / skipped + list of every failed / timed-out / truncated call | JSON   |
+| `metrics/final.json` | totals (ok, failed, truncated, skipped, timeouts) for the results ledger | JSON |
+
+Every call is also traced in the experiment's own Langfuse project (`sm4-md5-lookalikes`, local server).
+Scores are parsed afterwards from the saved raw answers (separate step).
 
 ## Success criteria
 

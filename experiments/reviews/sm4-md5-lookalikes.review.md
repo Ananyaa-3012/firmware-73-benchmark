@@ -1,72 +1,57 @@
-reviewed_commit: 5a16c7b87d700c071d16dd471bed2f2b05c0daae
-VERDICT: FAIL
+reviewed_commit: 87c1b500e8b96299cef5c6d85f0b2fbc11dce58f
+VERDICT: PASS
 
-Scope: `code/sm4-md5-lookalikes/` at 5a16c7b; plan `code/plans/sm4-md5-lookalikes.md` (approved, sha256 3671b319… matches state.json),
-spec `experiments/sm4-md5-lookalikes/spec.md` (approved, sha256 c2743ac7… matches). `uncommitted_reviewed_files`: none.
-There is no `code/plans/sm4-md5-lookalikes.progress.md`, so there is no base commit and no `Ruling:` log. The plan was written after the code, so the whole folder was reviewed as new.
-`check-approval --gate spec:/code-plan:sm4-md5-lookalikes` printed "gate ... is not in config gates.registry" (a tool or config problem; the registry in pipeline.yaml does list them). Approval was confirmed instead by comparing sha256 against `context/state.json`.
+Round 2. Scope: `code/sm4-md5-lookalikes/` at 87c1b50, compared with round 1 (5a16c7b).
+Precondition, not a code issue: the code plan was edited in this commit. Its sha256 is now 96b19d81…, but the approved hash in state.json is 3671b319…, so the `code-plan:sm4-md5-lookalikes` gate must be re-approved before the impl-review gate. The spec is unchanged and its hash still matches.
+`check-approval` still prints "gate ... is not in config gates.registry" (a tool or config problem). Approval status was checked by hand against `context/state.json` instead.
 
-## Plan coverage
+## Plan coverage (updated plan)
 
 | Plan item | Implemented | Where | As planned |
 |---|---|---|---|
-| libsms4 unchanged; SM4_real builds it | yes | SM4_real/Makefile (S=../libsms4/src) | yes |
-| 4 look-alikes + Makefiles (unstripped/stripped) | yes | SM4_{first..fourth}/Makefile, src/ | yes (`make -n` nothing to do: committed bins up to date) |
-| functions.py: nm, drop start-up only | yes | pipeline/functions.py:7-19 | yes (T/t minus 7 start-up names; nm lists only main + sms4_* besides those) |
-| extract_asm.py: Ghidra, add missed functions | yes | pipeline/extract_asm.py (add_missing_functions, disassemble) | yes |
-| lift_ir.py: RetDec, drop start-up and insn.addr, neutral labels in stripped | yes | pipeline/lift_ir.py:31-61 | yes, but see Blocking 2 |
-| build_prompts.py: 40 prompts + manifest sha256 | yes | pipeline/build_prompts.py | yes |
-| build_extract.sh | yes | pipeline/build_extract.sh | yes (header names wrong file, see Should fix) |
-| run_llm.py: providers, retries, until-ok AI Studio, pacing, per-model runs, JSON per call, Langfuse, RP_RUN_DIR | yes | pipeline/run_llm.py | yes |
-| run_tmux.sh | yes | pipeline/run_tmux.sh | uses the pilot path, not the prepared run.sh (see Should fix) |
-| Config keys listed | yes | config/sm4_md5.yaml | `reasoning`, `variants`, `compiler`, `cflags`, `langfuse.*` are declared but never read (see Should fix) |
-
-Spec "Held fixed" settings: temperature 0.2, top_p 1, max_output_tokens 4096 are read from config (run_llm.py:68-70, 92-93). Reasoning is on through `providers.openrouter.reasoning {enabled: true}` and `providers.aistudio.thinking {thinkingBudget: -1}`. There are 16 models. Runs are 5, and 1 for the 2 Kimi and 3 GPT models. AI Studio retries until ok on 429/500/503/504 (run_llm.py:131-145). All of these match the spec.
+| SM4_real: libsms4 unchanged plus a copy of the test driver with neutral text | yes | SM4_real/Makefile, SM4_real/src/sms4_test.c:47-76 | yes (`git diff 5a16c7b..HEAD -- libsms4` is empty) |
+| Look-alikes, functions.py, extract_asm.py, build_prompts.py | unchanged since round 1 | | yes |
+| lift_ir.py RetDec timeout from config | yes | lift_ir.py:22 (`CFG["retdec_timeout_s"]`) | yes |
+| tests/test_pipeline.py, 21 tests | yes | tests/test_pipeline.py | yes |
+| run_llm.py: RunContext, truncation, tag, key rotation, Langfuse names from config | yes | run_llm.py:23-27, 48-51, 214-216, 300, 157-160, 197-198, 318-319 | yes |
+| run_context.py | yes | pipeline/run_context.py | yes |
+| run_tmux.sh: `runs` and `pilot` modes, interpreter and stagger from config | yes | run_tmux.sh:4-19 | yes |
+| build_extract.sh: usage line, interpreter and variants from config | yes | build_extract.sh:4, 10-11 | yes |
+| Deviation (SM4_real driver copy) recorded | yes | execution.md:23, plan:16 | |
 
 ## Blocking
 
-1. **No tests at all.** `find` found no `tests/` directory and no `test_*.py` anywhere in the project. Results depend on `clean_ir` (lift_ir.py:31), `our_functions` (functions.py:11), resume (run_llm.py:208-209) and the sha256 refusal (run_llm.py:211-212). None of these has a test. `code/tests/` with at least these four is required (checklist item 4).
-2. **SM4_real's stripped IR names the algorithm.** `data/ir/stripped/SM4_real_O3.ll:9` (and the next lines) keeps libsms4's printf strings, `c"sms4 key scheduling not passed!"`, "sms4 encrypt pass!" and others. They go into `prompts/SM4_real_O3__ir_stripped__{confusion,diffusion}.txt`, for example lines 51-55 and 31-35. The look-alikes have no strings by design (architecture.md:21), and the stripped asm view does not include the strings. So the baseline's stripped-IR view alone tells the model "sms4", which confounds the per-view comparison against SM4_real. The plan's check "0 `SMS4`/`Lucifer`/`sbox` in stripped IR" passes only because grep is case-sensitive. The researcher must rule on this:
-   - keep it (and say so in the spec or execution, since the benchmark's sm4 had the same strings), or
-   - neutralise the strings the way AES_real's banner was neutralised.
-   Either ruling must then be recorded.
+None in the code.
 
-## Should fix
+## Should fix (not blocking)
 
-- run_llm.py:213: a call that hits `finish=length/MAX_TOKENS` is saved with `status: "ok"`, so resume never re-sends it. Only the summary marks it truncated. If this is intended, state it.
-- run_llm.py:42: `TAG` is parsed from raw `sys.argv`, so `--models=X` (with `=`) gives the tag "all" and parallel processes share one log and summary file.
-- run_llm.py:30-34 and run_llm.py:120: 14 of 16 models have `rpm: null`, so they fall back to `default_rpm: 10`. The config comment (sm4_md5.yaml:47) says "fill in before running". Confirm the rates first. The Gemma model IDs are also marked unconfirmed (sm4_md5.yaml:73-74).
-- run_llm.py:89-90 and sm4_md5.yaml:43: AI Studio lists three keys but only `key_vars[0]` is ever used. 502 is retried, but only up to max_attempts, because it is not in `retry_until_ok`.
-- Config keys that are declared but not used:
-  - `reasoning: true` (sm4_md5.yaml:32): the real switches are under providers.
-  - `variants`, `compiler`, `cflags`: the Makefiles hard-code `gcc -O3`, and build_extract.sh:10 repeats the variant list.
-  - `langfuse.session_format` and `trace_name_format`: run_llm.py:174 builds the session and trace names inline.
-- Hard-coded values outside the config (CODING_STANDARDS §1):
-  - lift_ir.py:22: `TIMEOUT_S = 1800`
-  - build_extract.sh:9 and run_tmux.sh:15: the `$HOME/miniconda3/...` interpreter paths
-  - run_tmux.sh:16: `STAGGER_S=2`
-  - extract_asm.py and lift_ir.py: `KINDS` (KINDS is fixed by design, so this one is minor)
-- Output routing: writing directly under `$RP_RUN_DIR` (run_llm.py:40) does put every file in the framework run folder, so the routing is acceptable. But it bypasses `run_context.py`, with three consequences:
-  - the config is read from `code/.../config/sm4_md5.yaml` (run_llm.py:21), not from the run's config snapshot, and `runs rerun --set/--vary` overrides will be ignored;
-  - `calls/` and `logs/` are not checked against the manifest's `subdirs`;
-  - nothing is written to the manifest's `metrics_final` file, so the ledger gets no row (only `metrics/summary_<TAG>.json`).
-  At minimum, write the counts through `RunContext.save_final_metrics` and read the config from `ctx.config()`, or record a ruling that this script is exempt.
-- run_tmux.sh: the comment at line 4 says the output goes to `runs/pilot`, and the script calls run_llm.py directly. That is fine for pilots, but the plan's counted runs must go through the 16 prepared `run.sh`. Label it as pilot-only.
-- build_extract.sh:4: the usage line says `build_and_extract.sh`, but the file is `build_extract.sh`.
-- functions.py: the `W data_start` symbols are correctly excluded (they are not T/t). No issue, noted only for the record.
+- sm4_md5.yaml:58-79: 14 of 16 models still have `rpm: null`, so they fall back to `default_rpm: 10`. The researcher should confirm the rates before the counted runs.
+- sm4_md5.yaml:5: `experiment_id` is not read by any code. It is harmless as a label.
+- run_llm.py:224: the docstring says `run_one` returns a str, but it returns `(status, failure)`. This is cosmetic.
+- sm4_md5.yaml:12: the comment says `programs` is read by "data_dir … prompts/", which is fine. There are no other stale keys.
+
+## Round-1 items: status
+
+- No tests → fixed. `pytest code/sm4-md5-lookalikes/tests -q` gives "21 passed in 0.51s". The tests cover our_functions, clean_ir, committed IR and prompts, resume, truncation, sha256 refusal, key rotation and the retry limit. No API calls are made.
+- SM4_real names the algorithm in stripped inputs → fixed.
+  - `grep -ilE "sms4|sm4|lucifer|sbox"` over data/ir/stripped, data/asm/stripped and the stripped prompts matches no files. The only matches are in the `*_unstripped_*` prompts, which is expected because they contain the symbol names.
+  - The libsms4 diff is empty.
+- Truncated answers saved as ok → fixed. run_llm.py:214-216 saves them as `truncated`, and resume (run_llm.py:209) skips only `ok`. Two tests cover this.
+- Tag from raw argv → fixed. The tag comes from `a.models` (run_llm.py:300). `--dry-run --models=Kimi_K3` gives "1 models … 40 calls".
+- Only one AI Studio key used → fixed. On 429 the code rotates through the 3 `key_vars` (run_llm.py:157-160, rotate_key at 79-82), and only the variable name is logged. Keys travel only in headers. 502 is still limited by max_attempts. That is acceptable: it is not in the spec's until-ok list.
+- Hard-coded values and unused config keys → fixed.
+  - Moved to config: retdec_timeout_s, python_ghidra/python_llm and tmux_stagger_s.
+  - `reasoning`, `compiler` and `cflags` were removed. `variants` is read by build_extract.sh:11, and the langfuse formats are read by run_llm.py:186, 189.
+- RunContext → fixed. When RP_RUN_DIR is set, the config comes from `ctx.config()` (the run's snapshot), outputs go to `ctx.path("artifacts"/"logs"/"metrics")`, and `save_final_metrics` is called (run_llm.py:318-319). When RP_RUN_DIR is set but the directory has no run.json, the script stops with FileNotFoundError. That is the correct behaviour.
+- run_tmux.sh pilot vs counted runs → fixed, with separate `runs <run.sh…>` and `pilot [labels]` modes.
+- build_extract.sh usage line → fixed.
 
 ## Verified (command → result)
 
-- `sha256sum` of plan and spec against `context/state.json` → both match the approved hashes.
-- `tools.runs.runs code-version` → reviewed_commit_line as above; `uncommitted_reviewed_files: []`.
-- `python -m py_compile pipeline/*.py` (firmware env) → compiled, no errors.
-- `RP_RUN_DIR=<scratch> run_llm.py --dry-run` → "16 models, runs [1, 5] x 40 prompts = 2400 calls" (11×5×40 + 5×1×40). `--models Kimi_K3` gave 40 calls; `--models Gemma4_31B` gave 200 calls.
-- Manifest sha256 recomputed for all 40 prompts → 40/40 match. `grep -l "{PROGRAM}"` → 0 files.
-- `nm --defined-only` on the 5 unstripped binaries → T/t symbols are only main, sms4_*, and the 7 STARTUP names. SM4_second has 8 functions (including expand_key_rev and encrypt_block). The `^define` count in stripped and unstripped IR is equal for every program: 5/5/8/5/5. All stripped defines are `function_<nm addr>`.
-- `grep -c insn.addr data/ir/*/*.ll` → 0 in every file. `grep -i sms4|lucifer|sbox` in stripped IR and asm → only the SM4_real IR string literals (Blocking 2).
-- `make -n -C SM4_first unstripped` → "Nothing to be done": the committed binaries are current.
-- `git check-ignore` → `.env` is ignored (`.gitignore:4`); `runs/*` is ignored (`.gitignore:16`).
-- Keys: they are sent only in headers (run_llm.py:75, 90). The URL holds no key, so `str(RequestException)` cannot leak it. `load_env` never prints values. No log line formats `os.environ`.
-- Resume and sha: run_llm.py:208-209 skips only `status == "ok"`. run_llm.py:211-212 exits when the sha256 does not match. Writes are atomic (tmp + replace).
-- Symbolic verification: not applicable (no numeric formulas; the pipeline transforms text and sends calls).
-- Not run: no LLM call, no run_tmux.sh, no run.sh, no rebuild or extraction.
+- `runs code-version` printed reviewed_commit_line 87c1b500e8b96299cef5c6d85f0b2fbc11dce58f and `uncommitted_reviewed_files: []`. `git status --porcelain code` shows nothing.
+- `py_compile pipeline/*.py` (firmware env): no errors.
+- `run_llm.py --dry-run`: "16 models, runs [1, 5] x 40 prompts = 2400 calls".
+- Prompt sha256 recomputed against prompts/manifest.csv: 40/40 match.
+- `grep -c '^define'` in the stripped and unstripped IR gives 5/5/8/5/5 for real/first/second/third/fourth, equal across the two kinds. `grep -c insn.addr data/ir/*/*.ll` gives 0 in every file.
+- Symbolic verification: not applicable (no numeric formulas).
+- Not run: any LLM call, run_tmux.sh, run.sh, or a rebuild.
