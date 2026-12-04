@@ -1,4 +1,4 @@
-reviewed_commit: 2b9b3cc69afeab1f302af444c2cb294e75a581b1
+reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -79,3 +79,28 @@ None.
 - YAML parse -> models with routing: DeepSeek_V4_Flash, Nemotron_3_Nano_30B, Nemotron_3_Super_120B, Kimi_K2.7_Code, Kimi_K3, each {'ignore': ['Relace']}.
 - `tools.runs.runs code-version` -> reviewed_commit 2b9b3cc..., uncommitted_reviewed_files [].
 - `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
+
+# Round 6 — incremental review of 2b9b3cc..54b4007
+reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969
+VERDICT: PASS
+(Header line 1 updated from 2b9b3cc to 54b4007. Rounds 1-5 cover everything up to 2b9b3cc.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| `routing: {ignore: [Relace]}` for DeepSeek_V4_Pro (e0fbcd6) | yes | config/sm4_md5.yaml:62-63 | yes. Uses the routing mechanism reviewed in round 4, as for the models in round 5. The researcher decided on 2026-12-04 to retry V4 Pro's 28 failed calls without Relace. |
+| Scatter notebook (01eeb87, f40bc8e, 189b7ff, 149e3db, 54b4007) | yes | analysis/scatterplots.ipynb | Analysis only. It reads run outputs and writes PNGs/GIFs under `OUT = ROOT / "reports/sm4-md5-lookalikes/figures/scatter"`. It is not imported by the pipeline. |
+
+## Blocking
+None.
+
+## Should fix
+- Record the V4 Pro Relace exclusion in experiments/sm4-md5-lookalikes/execution.md, next to the round-5 retry entry, if it is not there yet.
+- Gate check: `check-approval --gate spec:sm4-md5-lookalikes` (and `code-plan:`) returns "not in config gates.registry". The registry keys are templated (`"spec:{exp}"`), and state.json holds the expanded names `spec:sm4-md5-lookalikes` and `code-plan:sm4-md5-lookalikes`. This looks like a template-expansion problem in the CLI, not missing approvals. It was not verified through the tool.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 2b9b3cc..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+2/-1) and analysis/scatterplots.ipynb. Excluding analysis/, only the config file changed.
+- `git diff 2b9b3cc..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro entry gaining `routing: {ignore: [Relace]}`.
+- Notebook diff grep for savefig/write/open -> outputs only to OUT (reports/.../figures/scatter) via savefig and PillowWriter. No pipeline code is touched.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.68s.
