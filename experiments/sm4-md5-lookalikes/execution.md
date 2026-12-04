@@ -31,3 +31,18 @@ at exactly 4096 output tokens: the reasoning used the whole budget (failed = no 
 cut off). These runs are NOT part of the results. Decision (researcher): max_output_tokens 16384 (the highest value
 all 16 models accept), new runs prepared. Also: live progress file per run, tmux sessions named by model, run folders
 without checkpoints/ and figures/.
+
+## Second attempt (max_output_tokens 16384), resuming the first (2026-12-04)
+16 runs prepared 08:38 (20261204-083825 … 20261204-083827-3), one per model. Each stopped first-attempt run's
+answers (artifacts/calls/, 147 calls) and logs were MOVED into the new run of the same model (framework start files
+renamed attempt1_*). run_llm.py skips calls with status ok (118, all finished with finish_reason "stop" well under
+4096 tokens, so the 4096 limit did not affect them) and re-sends failed / truncated / missing calls (2,282) at 16384.
+Each call's JSON records the max_output_tokens it was made with. The first-attempt run folders are now empty shells.
+
+## Run folders named by model (2026-12-04)
+At the researcher's request the 16 runs were re-prepared with folders named after the models
+(experiments/sm4-md5-lookalikes/runs/<model label>/), by setting project.yaml runs.id_format to the label for each
+prepare (one commit each; restored afterwards). The first attempt's answers, logs (framework start files as
+attempt1_*) and metrics summaries (attempt1_summary_*.json) were moved into them. The timestamped folders were
+deleted: 20261204-0827* (stopped first attempt, by then empty except framework files) and 20261204-0838* (prepared,
+never started). Their prepare commands remain listed in experiments/COMMANDS.md.
