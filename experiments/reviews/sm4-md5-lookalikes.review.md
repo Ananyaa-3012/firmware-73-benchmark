@@ -1,4 +1,4 @@
-reviewed_commit: c04ff9bb827056d1f44d86d8f7e28e062a67fe95
+reviewed_commit: 2b9b3cc69afeab1f302af444c2cb294e75a581b1
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -57,3 +57,25 @@ None. Note: c04ff9b adds analysis notebooks only (code/*/analysis/scatterplots.i
 - `tools.runs.runs code-version` -> reviewed_commit c04ff9b..., uncommitted_reviewed_files [].
 - `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
 - No formula changed -> no symbolic-verification spec needed.
+
+# Round 5 — incremental review of c04ff9b..2b9b3cc (config change in a5b9ad5)
+reviewed_commit: 2b9b3cc69afeab1f302af444c2cb294e75a581b1
+VERDICT: PASS
+(Header line 1 updated to 2b9b3cc.)
+
+## Plan coverage (table)
+| Item | Implemented | Where | As planned |
+|---|---|---|---|
+| `routing: {ignore: [Relace]}` for Nemotron_3_Nano_30B, Nemotron_3_Super_120B, Kimi_K2.7_Code, Kimi_K3 | yes | config/sm4_md5.yaml:68-77 | yes; uses the routing mechanism reviewed in round 4; recorded in execution.md "Second retry of the remaining failures" |
+
+## Blocking
+None.
+
+## Should fix
+None.
+
+## Verified (command -> result)
+- `git diff --stat c04ff9b..HEAD` -> under code/: only sm4_md5.yaml and analysis/scatterplots.ipynb (notebook commits 63aab37, 2a8d1a8, 0a42cb0); no pipeline/ or tests/ change. Other files: execution.md and this review.
+- YAML parse -> models with routing: DeepSeek_V4_Flash, Nemotron_3_Nano_30B, Nemotron_3_Super_120B, Kimi_K2.7_Code, Kimi_K3, each {'ignore': ['Relace']}.
+- `tools.runs.runs code-version` -> reviewed_commit 2b9b3cc..., uncommitted_reviewed_files [].
+- `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
