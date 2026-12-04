@@ -22,7 +22,8 @@ Everything under `code/sm4-md5-lookalikes/`. Settings only in `config/sm4_md5.ya
 | `pipeline/build_extract.sh` | runs build → exit-code checks → asm → IR → prompts → prompt checks |
 | `pipeline/run_llm.py` | sends prompts to models (OpenRouter / AI Studio): pacing (rpm), retries (AI Studio 429/5xx: until ok), rotation over the 3 AI Studio keys on 429, per-model runs, one JSON per call (truncated answers saved as `truncated` and re-sent on resume), Langfuse traces; framework runs use `RunContext` (config snapshot, run-folder subdirs, `metrics/final.json`) |
 | `pipeline/run_context.py` | copy of the project's `code/run_context.py`, so the experiment folder is self-contained |
-| `pipeline/run_tmux.sh` | one tmux session per model, `tmux_stagger_s` apart: `runs <run.sh>…` (counted) or `pilot [labels]` |
+| `pipeline/run_tmux.sh` | one tmux session per model (named `sm4md5_<model>`), `tmux_stagger_s` apart: `runs <run.sh>…` (counted) or `pilot [labels]` |
+| `pipeline/progress.py` | read-only progress table of the runs (see Outputs) |
 | `tests/test_pipeline.py` | 21 tests, no API calls: `our_functions`, `clean_ir` (start-up/metadata removal, neutral names only in stripped), committed IR/prompt cleanliness, resume skip / re-send, truncation status, sha256 refusal, AI Studio key rotation, retry limit |
 
 ## Config keys used
@@ -37,14 +38,18 @@ Makefiles (gcc -O3).
 Inputs to the LLM (`data/bin`, `data/asm`, `data/ir`, `prompts/`) are committed with the code, so a run is tied to
 exact inputs. LLM outputs go to the framework run folder (`experiments/sm4-md5-lookalikes/runs/<run-id>/`) through `RunContext`:
 `artifacts/calls/<model>/run<k>/…json`, `logs/run_llm_<model>.log`, `metrics/summary_<model>.json` (counts + list of
-failed / timed-out / truncated calls), `metrics/final.json` (ok, failed, truncated, skipped, timeouts → ledger).
+failed / timed-out / truncated calls), `metrics/progress_<model>.json` (live, rewritten after every call),
+`metrics/final.json` (ok, failed, truncated, skipped, timeouts → ledger). Run folders have only logs/, metrics/,
+artifacts/, env/ (project.yaml `runs.subdirs`). `pipeline/progress.py` (read-only) shows every model's latest run:
+calls done / expected, ok / failed / truncated, retries, key switches, last call, running / stopped / done, ETA.
 
 ## Verification (done 2026-12-04, before commit)
 - Build: exit codes real 0, first/second/third 255, third with flag 1 → 0, fourth 255.
 - asm: stripped = unstripped (functions, instructions, rotations) for all 5; SM4_second has its 3 dead functions;
   rotation counts match the source (first 128 = 32 × 4).
 - IR: 0 `insn.addr`; only our functions; 0 `sms4`/`sm4`/`lucifer`/`sbox` (case-insensitive) in stripped IR and stripped prompts.
-- Tests: `python -m pytest code/sm4-md5-lookalikes/tests -q` → 21 passed.
+- Tests: `python -m pytest code/sm4-md5-lookalikes/tests -q` → 23 passed.
+- Round 3 (2026-12-04): max_output_tokens 4096 → 16384 after the first attempt's reasoning used the whole budget.
 - Prompts: 40, no placeholder left, sha256 in manifest; largest ≈ 61k tokens.
 - `run_llm.py --dry-run`: 2,400 calls (5 runs for 11 models, 1 run for Kimi/GPT); one test call per model returned "OK" (2026-12-04,
   Gemma 4 31B: 503 overload at the time).

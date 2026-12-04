@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_second_O3",
+  "view": "asm_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_second_O3__asm_stripped__diffusion.txt",
+  "prompt_sha256": "75de6b4f4079426e9884dce94882b26e291db5f09d17c0c0b1b3e697442b4bef",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:37.055332+00:00",
+  "finished_utc": "2026-12-04T03:03:50.019223+00:00",
+  "langfuse_trace_id": "a3f76d940f508e7ed6505fc16e04a9bd",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_2",
+  "text": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"non_linear_mixing\",\n      \"addr\": \"0x00101875\",\n      \"what\": \"byte lookups in S-box table\",\n      \"spread\": \"nonlinear mapping spreads single input bit across byte outputs\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x001018b5\",\n      \"what\": \"rol, ror, xor operations on 32-bit words\",\n      \"spread\": \"bit shifts and rotations propagate changes across word boundaries\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x001031b4\",\n      \"what\": \"add, and, bswap in compression round\",\n      \"spread\": \"modular addition and bitwise blending maximize avalanche effect\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"High avalanche effect via S-box lookups, bit rotations, and XOR mixing across multiple rounds, ensuring extensive bit dependency spread.\"\n}",
+  "reasoning": "",
+  "thought_tokens": 1287,
+  "finish": "STOP",
+  "tokens_in": 86873,
+  "tokens_out": 319,
+  "attempts": 2
+}

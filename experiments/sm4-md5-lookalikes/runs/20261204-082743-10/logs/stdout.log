@@ -1,0 +1,7 @@
+2026-12-04 08:29:55,583 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082743-10 | 1 models, runs [5] x 40 prompts = 200 calls
+2026-12-04 08:29:55,807 WARNING Gemma4_31B: 429 on this key, switching to GEMINI_API_KEY_2
+2026-12-04 08:30:02,022 WARNING Gemma4_31B: 429 on this key, switching to GEMINI_API_KEY_3
+2026-12-04 08:30:08,018 WARNING Gemma4_31B: attempt 3 failed (429: {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informat); retry in 90s
+2026-12-04 08:31:38,415 WARNING Gemma4_31B: 429 on this key, switching to GEMINI_API_KEY_1
+2026-12-04 08:31:44,401 WARNING Gemma4_31B: 429 on this key, switching to GEMINI_API_KEY_2
+2026-12-04 08:31:50,245 WARNING Gemma4_31B: attempt 6 failed (429: {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informat); retry in 180s

@@ -23,3 +23,11 @@ Review of commit 5a16c7b: FAIL (no tests; SM4_real's printed "sms4" text in stri
 SM4_real's test driver copy with neutral text (libsms4 unchanged); 21 tests; truncated answers re-sent; key
 rotation over the 3 AI Studio keys; settings moved to the config; RunContext for framework runs. Researcher:
 rpm stays at the default 10/min; Kimi and GPT 1 run each for now; AI Studio overloads retried until they go through.
+
+## First attempt stopped (2026-12-04, max_output_tokens 4096)
+16 runs prepared at 08:27 (run ids 20261204-082742 … 20261204-082743-10), started 08:29, stopped by the researcher
+~08:40 after 147 calls (118 ok, 18 failed, 11 truncated). Every failed / truncated call had finish_reason "length"
+at exactly 4096 output tokens: the reasoning used the whole budget (failed = no answer at all, truncated = answer
+cut off). These runs are NOT part of the results. Decision (researcher): max_output_tokens 16384 (the highest value
+all 16 models accept), new runs prepared. Also: live progress file per run, tmux sessions named by model, run folders
+without checkpoints/ and figures/.

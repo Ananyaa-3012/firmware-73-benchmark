@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "ir_unstripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__ir_unstripped__diffusion.txt",
+  "prompt_sha256": "4fe092db487c2efb36f1d5a560995c1e33c1e190680c995db5947fd5aa6f091f",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:01:02.649413+00:00",
+  "finished_utc": "2026-12-04T03:01:08.855116+00:00",
+  "langfuse_trace_id": "251b9e9e7b1dc616aa27cb784b4c07bd",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_2",
+  "text": "{\n  \"diffusion_score\": 0.98,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@sms4_encrypt\",\n      \"what\": \"State words combined via XOR, S-box, and linear transformations across multiple rounds\",\n      \"spread\": \"Single input bit affects entire state through multi-round nonlinear diffusion\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@sms4_set_encrypt_key\",\n      \"what\": \"Key words combined with S-box outputs via XOR and bit rotation simulations\",\n      \"spread\": \"Spreads key bits across expanded round keys for full dependency\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"SMS4 block cipher implementation exhibiting strong avalanche effect and multi-stage diffusion across state and key.\"\n}",
+  "reasoning": "",
+  "thought_tokens": 914,
+  "finish": "STOP",
+  "tokens_in": 136441,
+  "tokens_out": 246,
+  "attempts": 1
+}

@@ -35,7 +35,7 @@ runs: 5                                                 # per model; a model's o
 # Sampling settings — same as the 73-benchmark (configs/models.json: temperature 0.2, reasoning on), plus top_p 1.
 temperature: 0.2
 top_p: 1
-max_output_tokens: 4096
+max_output_tokens: 16384                                # raised from 4096 (2026-12-04): reasoning used it all; 16384 = Nemotron 3 Super's cap
 retry: {max_attempts: 4, wait_s: 30}                    # 429 / 5xx / timeout: wait wait_s x attempt, then retry
 request_timeout_s: 900
 default_rpm: 10                                         # used when a model's rpm is null

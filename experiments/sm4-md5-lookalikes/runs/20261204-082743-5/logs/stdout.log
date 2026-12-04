@@ -1,0 +1,9 @@
+2026-12-04 08:30:03,703 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082743-5 | 1 models, runs [1] x 40 prompts = 40 calls
+2026-12-04 08:30:58,896 INFO failed GPT_5_Nano             run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=56768/4096
+2026-12-04 08:31:19,273 INFO ok     GPT_5_Nano             run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=56723/3335
+2026-12-04 08:31:39,565 INFO truncated GPT_5_Nano             run1 SM4_real_O3__asm_stripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=56774/4096
+2026-12-04 08:32:01,647 INFO ok     GPT_5_Nano             run1 SM4_real_O3__asm_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=56729/3709
+2026-12-04 08:33:03,077 INFO failed GPT_5_Nano             run1 SM4_real_O3__ir_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=96788/4096
+2026-12-04 08:33:26,772 INFO truncated GPT_5_Nano             run1 SM4_real_O3__ir_unstripped__diffusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=96715/4096
+2026-12-04 08:33:45,084 INFO ok     GPT_5_Nano             run1 SM4_real_O3__ir_stripped__confusion.txt  finish=stop  reasoning=yes  tok=95608/3439
+2026-12-04 08:34:04,710 INFO ok     GPT_5_Nano             run1 SM4_real_O3__ir_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=95535/2711

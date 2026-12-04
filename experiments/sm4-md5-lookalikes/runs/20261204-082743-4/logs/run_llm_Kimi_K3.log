@@ -1,0 +1,10 @@
+2026-12-04 08:30:01,673 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082743-4 | 1 models, runs [1] x 40 prompts = 40 calls
+2026-12-04 08:30:41,103 INFO truncated Kimi_K3                run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=54743/4096
+2026-12-04 08:30:56,317 INFO ok     Kimi_K3                run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=54699/786
+2026-12-04 08:31:30,212 INFO truncated Kimi_K3                run1 SM4_real_O3__asm_stripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=54750/4096
+2026-12-04 08:31:48,741 INFO ok     Kimi_K3                run1 SM4_real_O3__asm_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=54703/1802
+2026-12-04 08:32:21,397 INFO truncated Kimi_K3                run1 SM4_real_O3__ir_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=96793/4096
+2026-12-04 08:32:35,012 INFO ok     Kimi_K3                run1 SM4_real_O3__ir_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=96720/956
+2026-12-04 08:33:05,372 INFO truncated Kimi_K3                run1 SM4_real_O3__ir_stripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=95613/4096
+2026-12-04 08:33:20,207 INFO ok     Kimi_K3                run1 SM4_real_O3__ir_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=95540/1619
+2026-12-04 08:33:54,782 INFO truncated Kimi_K3                run1 SM4_first_O3__asm_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=18230/4096

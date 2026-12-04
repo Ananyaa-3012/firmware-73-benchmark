@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5.6_Sol",
+  "model_id": "openai/gpt-5.6-sol",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_first_O3",
+  "view": "asm_stripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_first_O3__asm_stripped__confusion.txt",
+  "prompt_sha256": "716ae85c5b8aa20a64443c40b355a6db3912ed2fba863ad49192778d8fd75727",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:03.952955+00:00",
+  "finished_utc": "2026-12-04T03:03:31.888092+00:00",
+  "langfuse_trace_id": "c8d05ebed4bc384c85b77b21ca72f71d",
+  "http": 200,
+  "text": "{\n  \"f_x\": \"W = Expand32(seed16); if CTCompare(W, expected_schedule, 128) != 0 return -1; S = BE32x4(block16); for i = 0..31: t = W[i] + K[i] mod 2^32; g = ROL2(t) + ROL10(t) + t + ROR14(t) + ROR8(t) mod 2^32; S = RoundMix(S, g, pairwise_AND(S)) mod 2^32; y = SerializeBE(FinalWords(S)); return (y == expected16) ? 0 : -1\",\n  \"confusion_score\": 0.96,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x001013b0\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 32,\n      \"justification\": \"Expands a 16-byte seed into 32 round words using chained 32-bit additions and constants. Carry propagation makes this non-linear over GF(2), and the resulting words directly parameterize f(x).\"\n    },\n    {\n      \"addr\": \"0x00101824\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 32,\n      \"justification\": \"Begins an unrolled multi-round transformation in which each state update depends on prior state, one expanded word W[i], rotations, modular additions, and Boolean products.\"\n    },\n    {\n      \"addr\": \"0x00101854\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 32,\n      \"justification\": \"The repeated expression ROL2(t)+ROL10(t)+t+ROR14(t)+ROR8(t) uses rotations for diffusion and modular addition for carry-based non-linearity.\"\n    },\n    {\n      \"addr\": \"0x0010186a\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Pairwise AND operations between evolving state words introduce explicit quadratic Boolean terms, which are repeatedly fed into later modular state updates.\"\n    },\n    {\n      \"addr\": \"0x00101f53\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Byte extraction, shifts, and OR operations serialize the final state. This layer is a linear bit permutation and does not itself add confusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) combines expanded round material, 32-bit carry arithmetic, rotations, and quadratic AND terms across many dependent rounds. The 128-byte schedule is generated before the round core and consumed word-by-word, supporting INDIRECT key dependence despite no directly visible runtime key.\"\n  }\n}",
+  "reasoning": "**Evaluating modular addition**\n\nI'm considering how modular addition works and its degrees. I think I could say it operates with a high degree, up to 32. For ARX iterations, I'm wondering about the effective total degree in this case. If I'm dealing with two n-bit words, I suspect the carry degree might be n. It’s a bit tricky, but I'm trying to clarify the details about the maximum output degree, especially focusing on the most significant bit.",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 18744,
+  "tokens_out": 2509,
+  "attempts": 1
+}

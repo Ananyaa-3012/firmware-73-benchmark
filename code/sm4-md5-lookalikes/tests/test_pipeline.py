@@ -198,3 +198,22 @@ def test_openrouter_gives_up_after_max_attempts(rl, monkeypatch):
     monkeypatch.setitem(rl.CALL, "openrouter", lambda m, p: calls.append(1) or {"http": 503, "error": "busy"})
     res = rl.call_with_retry(MODEL, "p")
     assert res["http"] == 503 and len(calls) == rl.CFG["retry"]["max_attempts"]
+
+
+def test_progress_file_written_and_finalised(rl, monkeypatch, tmp_path):
+    """write_progress: counts, percent and state are right, and the file is replaced atomically (no .tmp left)."""
+    monkeypatch.setattr(rl, "METRICS", tmp_path / "metrics")
+    counts = {"M": {"ok": 3, "failed": 1}}
+    fails = [{"timeout": True}]
+    rl.write_progress("M", 8, counts, fails, "2026-12-04T00:00:00+00:00")
+    p = json.loads((tmp_path / "metrics" / "progress_M.json").read_text())
+    assert (p["state"], p["done_calls"], p["percent"], p["ok"], p["failed"], p["timeouts"]) == ("running", 4, 50.0, 3, 1, 1)
+    rl.write_progress("M", 8, counts, fails, "2026-12-04T00:00:00+00:00", final=True)
+    assert json.loads((tmp_path / "metrics" / "progress_M.json").read_text())["state"] == "finished"
+    assert not list((tmp_path / "metrics").glob("*.tmp"))
+
+
+def test_output_limit_is_16384():
+    """max_output_tokens raised from 4096 (reasoning used the whole budget in the aborted first attempt)."""
+    import yaml
+    assert yaml.safe_load((ROOT / "config/sm4_md5.yaml").read_text())["max_output_tokens"] == 16384

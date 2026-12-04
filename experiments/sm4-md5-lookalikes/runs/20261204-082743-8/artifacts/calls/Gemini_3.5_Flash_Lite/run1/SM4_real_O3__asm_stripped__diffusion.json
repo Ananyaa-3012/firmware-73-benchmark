@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__asm_stripped__diffusion.txt",
+  "prompt_sha256": "cf689234baa23b36438f76a09347ecc8122f72b7ecde2608e54844942bf493e1",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:00:39.946655+00:00",
+  "finished_utc": "2026-12-04T03:00:47.745863+00:00",
+  "langfuse_trace_id": "ac33c6e750c2cb4b01f5a687f810d90f",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_1",
+  "text": "{\n  \"diffusion_score\": 0.98,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x0010143c\",\n      \"what\": \"State words combined via XOR and table S-boxes\",\n      \"spread\": \"Single input bit cascades through non-linear S-box lookup, spreading to byte and word outputs.\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x0010145e\",\n      \"what\": \"Registers ecx, ebx using rol, ror, and shift\",\n      \"spread\": \"Bit rotations disperse input dependencies across different bit positions within 32-bit words.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00102ec0\",\n      \"what\": \"Iterative round functions over state buffer\",\n      \"spread\": \"Multi-round SPN structure achieves complete avalanche effect, ensuring every input bit affects all output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"Cryptographic cipher implementing non-linear S-boxes, linear mixing, and bit rotations, achieving strong structural diffusion and full avalanche.\"\n}",
+  "reasoning": "",
+  "thought_tokens": 1076,
+  "finish": "STOP",
+  "tokens_in": 68997,
+  "tokens_out": 340,
+  "attempts": 1
+}

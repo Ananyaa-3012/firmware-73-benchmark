@@ -1,0 +1,8 @@
+2026-12-04 08:30:05,764 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082743-6 | 1 models, runs [1] x 40 prompts = 40 calls
+2026-12-04 08:30:42,650 INFO ok     GPT_5_Mini             run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=stop  reasoning=yes  tok=56768/2439
+2026-12-04 08:31:02,409 INFO ok     GPT_5_Mini             run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=stop  reasoning=no  tok=56723/2050
+2026-12-04 08:31:45,747 INFO ok     GPT_5_Mini             run1 SM4_real_O3__asm_stripped__confusion.txt  finish=stop  reasoning=yes  tok=56774/2407
+2026-12-04 08:32:15,039 INFO ok     GPT_5_Mini             run1 SM4_real_O3__asm_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=56729/2062
+2026-12-04 08:33:08,402 INFO ok     GPT_5_Mini             run1 SM4_real_O3__ir_unstripped__confusion.txt  finish=stop  reasoning=yes  tok=96788/2209
+2026-12-04 08:33:24,814 INFO ok     GPT_5_Mini             run1 SM4_real_O3__ir_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=96715/1216
+2026-12-04 08:34:11,676 INFO ok     GPT_5_Mini             run1 SM4_real_O3__ir_stripped__confusion.txt  finish=stop  reasoning=no  tok=95608/2571

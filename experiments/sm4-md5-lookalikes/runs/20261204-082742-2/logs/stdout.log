@@ -1,0 +1,6 @@
+2026-12-04 08:29:43,497 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082742-2 | 1 models, runs [5] x 40 prompts = 200 calls
+2026-12-04 08:30:20,358 INFO failed DeepSeek_V4_Pro        run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=55164/4096
+2026-12-04 08:31:51,920 INFO ok     DeepSeek_V4_Pro        run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=55030/2977
+2026-12-04 08:32:13,330 INFO failed DeepSeek_V4_Pro        run1 SM4_real_O3__asm_stripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=55171/820
+2026-12-04 08:33:16,820 INFO failed DeepSeek_V4_Pro        run1 SM4_real_O3__asm_stripped__diffusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=55116/4096
+2026-12-04 08:34:05,889 INFO failed DeepSeek_V4_Pro        run1 SM4_real_O3__ir_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=97726/4096

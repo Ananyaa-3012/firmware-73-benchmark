@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5.6_Sol",
+  "model_id": "openai/gpt-5.6-sol",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_first_O3",
+  "view": "asm_unstripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_first_O3__asm_unstripped__diffusion.txt",
+  "prompt_sha256": "4fbde60aa3fb07c401a247e6a14ac76e5cc191545d0b26238226681d33d99cb6",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:02:37.946236+00:00",
+  "finished_utc": "2026-12-04T03:03:03.952452+00:00",
+  "langfuse_trace_id": "7a2127326d3160fe2f4a9fc601a061f4",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.76,\n  \"diffusion_level\": \"MODERATE\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101452\",\n      \"what\": \"Key words combined through chained 32-bit additions\",\n      \"spread\": \"Carry chains affect higher bits and propagate into later round keys\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00101861\",\n      \"what\": \"Rotated copies of a key-derived word are added\",\n      \"spread\": \"One key bit contributes at several positions through rotations and carries\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x0010186A\",\n      \"what\": \"Plaintext words, pairwise ANDs, and successive round words combine\",\n      \"spread\": \"An activated input bit enters successive words; additions fan dependencies upward\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"Thirty-two cascaded arithmetic/AND stages spread across words, but absent state rotations make bit-position diffusion uneven.\"\n}",
+  "reasoning": "**Figuring out structural diffusion**\n\nI'm thinking through structural diffusion, considering the sequential layers from input to output. There's a key path involving 32 stages followed by encryption, so that totals 64 bits for the key. The data path is also 32. But now I'm wondering, what number should I expect? Should I include the \"mixing stages\" on the instruction level? It feels a bit ambiguous, and I might need to clarify that to make sense of it all.",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 18692,
+  "tokens_out": 2348,
+  "attempts": 1
+}

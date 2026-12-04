@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "Nemotron_3_Ultra_550B",
+  "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_first_O3",
+  "view": "ir_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_first_O3__ir_stripped__diffusion.txt",
+  "prompt_sha256": "359020e2ad42d8c27b445403fc62133a494dd14d9c502fbab2281ca3c7f42763",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:00.668455+00:00",
+  "finished_utc": "2026-12-04T03:03:07.114931+00:00",
+  "langfuse_trace_id": "b0bd4e17315408f80ed9da4f5f1cbf4c",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.9,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"function_13b0, function_15e0\",\n      \"what\": \"16 input bytes combined via mul (256, 65536, 16777216) and add with constants into 32+ intermediate 64-bit values\",\n      \"spread\": \"Each input byte influences 8+ output words through deep additive cascade with constant injection\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"function_1820 (64 rounds)\",\n      \"what\": \"SHA-256-like rounds: ROR (mul/udiv/or), XOR, AND, OR, modular add on 8 state words + message schedule\",\n      \"spread\": \"Single input bit affects all 8 state words within 3-4 rounds; full avalanche after 64 rounds\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"function_12d0 loop\",\n      \"what\": \"punpckhbw/lbw, por, punpckhwd/lwd, pslld on 128-bit SIMD registers across 16 iterations\",\n      \"spread\": \"Bit interleaving and shifts spread each input bit across multiple byte lanes per iteration\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 64\n  },\n  \"summary\": \"Cryptographic-grade diffusion: SHA-256-like 64-round cascade plus arithmetic mixing and SIMD bit permutation achieve full avalanche.\"\n}",
+  "reasoning": "Let me analyze this LLVM IR code for structural diffusion. I need to identify mixing operations, bit spreading, cascade depth, and avalanche potential.\n\nFirst, let me understand the functions:\n\n1. `function_1080` - Main function that loads constants, does some SIMD operations, calls `function_13b0` and `function_1820`\n2. `function_12d0` - Processes data with SIMD operations (punpck, por, pslld, etc.)\n3. `function_13b0` - Takes two i64 args, does extensive arithmetic mixing with constants, stores results\n4. `function_15e0` - Similar to function_13b0 but with different offsets and ends with SIMD packing\n5. `function_1820` - Implements what looks like SHA-256 or similar hash round function with lots of bitwise operations\n\nLet me focus on the diffusion aspects:\n\n**function_13b0** - This is a major mixing function:\n- Takes arg1 (output buffer) and arg2 (input buffer)\n- Loads 16 bytes from arg2+4 through arg2+15\n- Combines them with multiplications (by 16777216, 65536, 256) and additions with constants\n- Creates multiple intermediate values (%36, %55, %74, %91, %93, %94, etc.)\n- These are then combined in complex ways with more additions\n- Final results are truncated to i32 and stored to arg1 offsets\n- This shows extensive arithmetic mixing with cascade depth\n\n**function_15e0** - Similar structure but ends with SIMD packing operations (punpckldq, punpcklqdq)\n\n**function_1820** - This is the core diffusion function:\n- Implements what appears to be SHA-256 compression function rounds\n- Loads 16 32-bit words from input\n- Performs 64 rounds of mixing with:\n  - Rotations (implemented as mul/udiv/or combinations for ROR)\n  - XOR/AND/OR operations\n  - Modular additions\n  - Message schedule expansion\n- Each round mixes multiple state variables\n- Final output combines multiple 32-bit values into 64-bit and then 128-bit result\n\n**function_12d0** - SIMD-based data transformation:\n- Uses punpckhbw, punpcklbw, por, punpckhwd, punpcklwd, pslld\n- These are bit permutation and linear mixing operations\n- Processes data in a loop (16 iterations based on rax.0.reload going to 240 with step 16)\n\nNow let me identify the key mixing operations for the JSON output:\n\n1. **function_13b0 / function_15e0**: Arithmetic mixing cascade - multiple 32-bit words combined with multiplications (bit shifts) and additions with constants, creating deep dependency chains. Each output word depends on many input words.\n\n2. **function_1820**: SHA-256-like round function - 64 rounds of bitwise rotations (via mul/udiv/or), XOR/AND/OR, and modular addition. This is a classic strong diffusion structure.\n\n3. **function_12d0**: SIMD bit permutation and linear mixing - punpck (unpack/interleave), por (bitwise OR), pslld (shift left) operations spreading bits across 128-bit registers.\n\nLet me assess the metrics:\n- inputs_per_output: many (6+) - each output in function_1820 depends on all 16 input words after multiple rounds; function_13b0 outputs depend on 16 input bytes\n- outputs_per_input: many (6+) - each input bit affects many output bits through the cascade\n- stages: multiple - function_1820 has 64 rounds, function_13b0 has deep arithmetic cascade, function_12d0 has loop with multiple SIMD ops per iteration\n\nDiffusion level: STRONG - This implements cryptographic-grade diffusion (SHA-256 like) with avalanche properties.\n\nDiffusion score: 0.9 - Very high, only not 1.0 because it's not a perfect MDS matrix but cryptographic hash diffusion.\n\nNow I'll write the JSON with max 3 mixing_ops.",
+  "finish": "stop",
+  "served_by": "CoreWeave",
+  "tokens_in": 40671,
+  "tokens_out": 1379,
+  "attempts": 1
+}

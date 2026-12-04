@@ -1,0 +1,4 @@
+2026-12-04 08:29:59,694 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082743-3 | 1 models, runs [1] x 40 prompts = 40 calls
+2026-12-04 08:30:58,764 INFO failed Kimi_K2.7_Code         run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=54666/4096
+2026-12-04 08:32:18,822 INFO failed Kimi_K2.7_Code         run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=54619/4096
+2026-12-04 08:33:30,567 INFO failed Kimi_K2.7_Code         run1 SM4_real_O3__asm_stripped__confusion.txt  finish=length  TRUNCATED  reasoning=yes  tok=54673/4096

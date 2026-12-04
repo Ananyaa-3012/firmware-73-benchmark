@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "Kimi_K3",
+  "model_id": "moonshotai/kimi-k3",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "ir_unstripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__ir_unstripped__diffusion.txt",
+  "prompt_sha256": "4fe092db487c2efb36f1d5a560995c1e33c1e190680c995db5947fd5aa6f091f",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:02:21.397828+00:00",
+  "finished_utc": "2026-12-04T03:02:35.012065+00:00",
+  "langfuse_trace_id": "4056ff7cca81382d25ab65b1016e829d",
+  "http": 200,
+  "text": "```json\n{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"sms4_encrypt, e.g. %56-%70 (L-transform)\",\n      \"what\": \"S-box output XORed with its own rotl2, rotl10, rotl18, rotl24\",\n      \"spread\": \"Each bit fans out to 5 positions per round via rotate-XOR network\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"location\": \"sms4_set_encrypt_key / sms4_encrypt, e.g. %19-%54\",\n      \"what\": \"Word split into 4 bytes (udiv/urem), S-box lookups, reassembled via mul/or\",\n      \"spread\": \"Each input byte non-linearly remapped and repositioned across word\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"sms4_encrypt 32-round Feistel chain (%21 through %1774)\",\n      \"what\": \"Each round output feeds next round input plus round key words\",\n      \"spread\": \"Single input bit transitively reaches all 128 output bits after rounds\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"SM4 cipher: 32-round Feistel cascade combining S-box substitution with rotate-XOR linear transforms; full avalanche, every input bit influences all output bits.\"\n}\n```",
+  "reasoning": "Let me analyze this LLVM IR for structural diffusion.\n\nThe code implements SMS4 (SM4) block cipher:\n- `sms4_set_encrypt_key` / `sms4_set_decrypt_key`: key scheduling with 32 rounds\n- `sms4_encrypt`: 32-round encryption\n- `sms4_init_sbox32`: S-box table initialization\n\nKey diffusion structures:\n1. S-box lookups: each 32-bit word is split into 4 bytes (via udiv/urem by 256, 65536, 16777216), each byte indexes the SMS4_sbox, results reassembled with mul/or. This is non-linear substitution spreading each byte across the word.\n2. Linear mixing: XOR of the S-box output with rotated versions (mul 8192 = <<13, udiv 512 = >>23 → rotl 13; mul 8388608 = <<23, udiv 512... wait let me check: rotl 13 and rotl 23 for key schedule L' transform; in encrypt, mul 4 (<<2), udiv 4194304 (>>22) → rotl 2; mul 1024 (<<10), udiv... → rotl 10; mul 262144 (<<18), udiv 16384 (>>14) → rotl 18; mul 16777216 (<<24), udiv 256 (>>8) → rotl 24). So L(X) = X ^ rotl2(X) ^ rotl10(X) ^ rotl18(X) ^ rotl24(X) — classic SM4 linear diffusion.\n3. Cascade: 32 rounds of Feistel-like structure where each round's output feeds the next round — deep cascade.\n4. bswap operations for byte permutation.\n\nSo diffusion is STRONG: full avalanche over 32 rounds, each input bit affects all 128 output bits.\n\nMetrics:\n- inputs_per_output: many (6+) — each round mixes 4 words plus round key\n- outputs_per_input: many (6+)\n- stages: 32 rounds (each with S-box + linear transform)\n\nMixing ops (max 3):\n1. linear_mixing: rotations + XOR (L transform), e.g., in sms4_encrypt %65-%70: xor of rotl2/10/18/24 of S-box output — spreads each bit to 5 positions per round.\n2. bit_permutation / S-box substitution: byte extraction via udiv/urem, sbox lookup, reassembly via mul/or — non-linear byte-wise diffusion.\n3. cascade: 32-round Feistel network in sms4_encrypt and key schedule — each round output feeds next, achieving full avalanche.\n\nScore: 0.95 or so. It's a full block cipher with excellent diffusion. Score 0.95.\n\nLet me write the JSON.",
+  "finish": "stop",
+  "served_by": "Wafer",
+  "tokens_in": 96720,
+  "tokens_out": 956,
+  "attempts": 1
+}

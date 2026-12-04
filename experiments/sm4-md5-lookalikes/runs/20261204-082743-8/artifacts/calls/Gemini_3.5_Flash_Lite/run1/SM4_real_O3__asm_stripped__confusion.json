@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_stripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_real_O3__asm_stripped__confusion.txt",
+  "prompt_sha256": "d30276a837aaaaa3d73e19623270600631b8823e3c15c91e5589c7ab7d810d3a",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:00:29.192401+00:00",
+  "finished_utc": "2026-12-04T03:00:39.945035+00:00",
+  "langfuse_trace_id": "edd66a74bc1fb0e678ba7567981fd793",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_1",
+  "text": "{\n  \"f_x\": \"iterative_spn_round(x, K_i) = S(x ⊕ K_i) ⊕ L(S(x ⊕ K_i))\",\n  \"confusion_score\": 0.9,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101469\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Byte substitution via S-box table lookups providing non-linear diffusion.\"\n    },\n    {\n      \"addr\": \"0x00102ec0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 32,\n      \"justification\": \"Multi-round block cipher execution combining bitwise rotations (rol/ror), XORs, and S-boxes.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements SM4 block cipher routines featuring S-box substitutions, bit rotations, and XOR mixing across multiple rounds. Key dependence is INDIRECT as it operates on pre-expanded round keys.\"\n  }\n}",
+  "reasoning": "",
+  "thought_tokens": 1902,
+  "finish": "STOP",
+  "tokens_in": 69049,
+  "tokens_out": 328,
+  "attempts": 1
+}

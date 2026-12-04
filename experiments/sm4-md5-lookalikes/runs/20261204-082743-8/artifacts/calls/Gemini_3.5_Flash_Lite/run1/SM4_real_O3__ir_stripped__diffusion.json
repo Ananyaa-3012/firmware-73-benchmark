@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "ir_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__ir_stripped__diffusion.txt",
+  "prompt_sha256": "f49b35ff198994c7501fc4185c7eb82d7e98b9a8c016847aa9a4720ae41f57d2",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:01:21.734306+00:00",
+  "finished_utc": "2026-12-04T03:01:30.260840+00:00",
+  "langfuse_trace_id": "3795f43f72c213cf30e7daba8c669178",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_3",
+  "text": "{\n  \"diffusion_score\": 0.95,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@function_1420\",\n      \"what\": \"%21, %18, global_var_6020\",\n      \"spread\": \"Spreads localized byte changes across multiple byte lanes via S-box lookups.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@function_1420\",\n      \"what\": \"%80, %124, %170, %215\",\n      \"spread\": \"Cascades XOR and arithmetic mixing across multiple sequential transformation rounds.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@function_1420\",\n      \"what\": \"%115, constant multipliers\",\n      \"spread\": \"Multiplications and divisions propagate bits across 32-bit word boundaries.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 16\n  },\n  \"summary\": \"Heavy block-cipher-like mixing with S-box substitutions, extensive XOR cascades, and wide bit-dependency spread.\"\n}",
+  "reasoning": "",
+  "thought_tokens": 1214,
+  "finish": "STOP",
+  "tokens_in": 134867,
+  "tokens_out": 320,
+  "attempts": 1
+}

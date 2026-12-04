@@ -5,16 +5,24 @@
   "checkpoint_approvals": {
     "code-plan:sm4-md5-lookalikes": {
       "artifact": "code/plans/sm4-md5-lookalikes.md",
-      "sha256": "3671b319b319c1f356be35c2d77c2b0e2bd4aea2f81b0ed2f9dd29c69b8a894b",
-      "approved_at": "2026-12-04T08:13:35+05:30",
+      "sha256": "96b19d8163a603a849db62a650a0bf9ad9fe896936c363414ecbb807a35718c9",
+      "approved_at": "2026-12-04T08:26:42+05:30",
       "note": "",
       "confirmed_via": "terminal",
       "os_user": "ananyaa"
     },
     "spec:sm4-md5-lookalikes": {
       "artifact": "experiments/sm4-md5-lookalikes/spec.md",
-      "sha256": "c2743ac77da28274f385ca55177c91f89e1f2f99a5a5b86c97a295407dd4f850",
-      "approved_at": "2026-12-04T08:13:23+05:30",
+      "sha256": "b8ad44ee5d9a05ab2e522cae0b6a98c22835ce086a874e791cdbace73574dd93",
+      "approved_at": "2026-12-04T08:26:33+05:30",
+      "note": "",
+      "confirmed_via": "terminal",
+      "os_user": "ananyaa"
+    },
+    "impl-review:sm4-md5-lookalikes": {
+      "artifact": "experiments/reviews/sm4-md5-lookalikes.review.md",
+      "sha256": "d2f2a234dc4414aace72239013a77bdb1d0af5e2344f49576f146b292054e807",
+      "approved_at": "2026-12-04T08:27:35+05:30",
       "note": "",
       "confirmed_via": "terminal",
       "os_user": "ananyaa"

@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_second_O3",
+  "view": "ir_unstripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_second_O3__ir_unstripped__diffusion.txt",
+  "prompt_sha256": "361483549c7b7c01ba5e346d2a02cca9dc7fbc50b816e3366b461073ef8e4ac9",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:58.655286+00:00",
+  "finished_utc": "2026-12-04T03:04:06.067021+00:00",
+  "langfuse_trace_id": "a1893a1e6d6db0f1066c97c6a8a96d97",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_2",
+  "text": "{\n  \"diffusion_score\": 0.98,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"@sms4_encrypt_block\",\n      \"what\": \"xor, mul, udiv, or\",\n      \"spread\": \"Linear transformation spreads word bits across multiple positions.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"@sms4_encrypt_block\",\n      \"what\": \"S-box lookups and xor\",\n      \"spread\": \"Non-linear S-box outputs mixed via XOR into state words.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"@sms4_encrypt\",\n      \"what\": \"Multi-round data blocks\",\n      \"spread\": \"Iterative round cascade ensures full avalanche across all output bits.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"SM4 cipher implementation exhibiting strong avalanche potential via multi-round S-box substitution and linear mixing.\"\n}",
+  "reasoning": "",
+  "thought_tokens": 1253,
+  "finish": "STOP",
+  "tokens_in": 166728,
+  "tokens_out": 289,
+  "attempts": 1
+}

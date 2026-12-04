@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5_Mini",
+  "model_id": "openai/gpt-5-mini",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__asm_stripped__diffusion.txt",
+  "prompt_sha256": "cf689234baa23b36438f76a09347ecc8122f72b7ecde2608e54844942bf493e1",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:01:45.748457+00:00",
+  "finished_utc": "2026-12-04T03:02:15.039040+00:00",
+  "langfuse_trace_id": "c8ff6e86998e0c0127009d2e81ede3e4",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.90,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101420\",\n      \"what\": \"input bytes, table@0x106020, XORs, rotations, outputs dwords\",\n      \"spread\": \"single input byte maps via S-box and XOR/rotates to many output bits\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00102ec0\",\n      \"what\": \"state dwords, table@0x106020, repeated rotates/xors, final xmm store\",\n      \"spread\": \"byte lookups plus multi-rotation XOR cascade propagate a bit into many words\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x00101340\",\n      \"what\": \"SSE unpack/shuffle, pslld/pshuf, build tables at rcx/rdx\",\n      \"spread\": \"permutes/duplicates bytes so one input bit appears across multiple table entries\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 4\n  },\n  \"summary\": \"S-box/table lookups + XOR/rotate linear layers and SSE table builds give strong structural diffusion.\"\n}",
+  "reasoning": "**Exploring S-boxes and diffusion**\n\nI'm looking into how S-box lookups combined with XOR and rotate transformations can enhance structural diffusion across outputs. Using SSE for table building seems effective. It’s interesting to analyze how these elements interact and improve security. I also need to make sure I'm counting my words correctly, as I’m aiming for around 15. Finally, I should prepare to return this data in JSON format, which is a useful way to present structured information!",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 56729,
+  "tokens_out": 2062,
+  "attempts": 1
+}

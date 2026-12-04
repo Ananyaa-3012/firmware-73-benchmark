@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_second_O3",
+  "view": "ir_unstripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_second_O3__ir_unstripped__confusion.txt",
+  "prompt_sha256": "c9bffcf192dff2111d8e823c45ac3f08090953c83d75fb8689cd8d8910504391",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:50.021926+00:00",
+  "finished_utc": "2026-12-04T03:03:58.652635+00:00",
+  "langfuse_trace_id": "d22f6018d9fdafb3fa25ef747b1c726d",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_2",
+  "text": "{\n  \"f_x\": \"f(K, P) = SM4_Encrypt(K, P), where P is a 128-bit block and K is a 128-bit key, processed through iterative non-linear rounds utilizing S-box substitutions (SMS4_sbox_at_7020), linear transformations, and key expansion schedules.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"@sms4_expand_key\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Indices derived from state XOR sums are used to query the non-linear S-box table SMS4_sbox_at_7020.\"\n    },\n    {\n      \"location\": \"@sms4_encrypt\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Extensive round-based linear and non-linear mixing combining bswap, rotations, and S-boxes over multiple blocks.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements the SM4 block cipher featuring multi-round S-box substitutions, bitwise rotations, and iterative mixing. Explicit key inputs undergo non-linear key expansion, exhibiting high structural confusion and strong key dependence.\"\n  }\n}",
+  "reasoning": "",
+  "thought_tokens": 1456,
+  "finish": "STOP",
+  "tokens_in": 166813,
+  "tokens_out": 377,
+  "attempts": 1
+}

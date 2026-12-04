@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "Kimi_K3",
+  "model_id": "moonshotai/kimi-k3",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_unstripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__asm_unstripped__diffusion.txt",
+  "prompt_sha256": "2745720f052a7e4e954f98f0038c75614a9af8a5142d69660dba39b113ef9e02",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:00:41.103873+00:00",
+  "finished_utc": "2026-12-04T03:00:56.315381+00:00",
+  "langfuse_trace_id": "ccd9edfaa40b72d2cdbec618586e3bdd",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.98,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00102f44\",\n      \"what\": \"S-box output XORed with its rotations rol2, rol10, rol18, rol24\",\n      \"spread\": \"SM4 L-transform fans each substituted byte into 20+ output bit positions per round\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x00102f05\",\n      \"what\": \"byte-indexed S-box table lookups reassembled into 32-bit word via shifts\",\n      \"spread\": \"non-linear substitution: one input byte bit alters all 8 substituted bits\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00102ec0\",\n      \"what\": \"32-round unbalanced Feistel network over four 32-bit state words\",\n      \"spread\": \"each round XORs mixed word into state; after ~4 rounds every input bit reaches all words\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 32\n  },\n  \"summary\": \"Full SM4 cipher: 32-round Feistel cascade combining non-linear S-box substitution with rotation-XOR linear diffusion, yielding complete avalanche across the 128-bit block.\"\n}",
+  "reasoning": "This is SM4 cipher code. The task is to analyze structural diffusion. The sms4_encrypt function has 32 rounds of Feistel-like structure with S-box lookups (non-linear) and linear mixing via rotations (rol 2, rol 10/0xa, ror 8, ror 0xe = rol 18, rol 24... actually SM4 L function: B ^ rol(B,2) ^ rol(B,10) ^ rol(B,18) ^ rol(B,24)). The ror 0xe = rol 18, ror 8 = rol 24. So L(B) = B ^ rol2 ^ rol10 ^ rol18 ^ rol24.\n\nKey schedule uses L' with rol 13 and ror 9 (= rol 23): L'(B) = B ^ rol13 ^ rol23.\n\nSo diffusion: strong, 32 rounds, each output bit depends on many input bits after few rounds, full avalanche.\n\nMixing ops (max 3):\n1. linear_mixing at 0x102f44 (rol 2, rol 0xa, ror 0xe, ror 8) — SM4 linear diffusion L applied after S-box.\n2. arithmetic_mixing / non-linear S-box via table lookups: movzx byte ptr [rax + rX] at e.g. 0x102f05 — byte substitution spreads 8 bits into 32-bit word via shifts.\n3. cascade: 32-round Feistel cascade, e.g. round loop from 0x102ec0 to 0x103c35 — each round XORs round output into state, cascading dependencies.\n\nMetrics: inputs_per_output: many(6+), outputs_per_input: many(6+), stages: 32 rounds (each with S-box + linear mix) — count mixing stages as 32 (rounds) or 64 including Sbox+linear? I'd say 32 rounds. Or count stages as 32.\n\nDiffusion score: 0.98 or so. Strong.\n\nAddress format: \"0xXXXX\" — use full addresses like 0x00102f44.\n\nReturn JSON only.",
+  "finish": "stop",
+  "served_by": "DeepInfra",
+  "tokens_in": 54699,
+  "tokens_out": 786,
+  "attempts": 1
+}

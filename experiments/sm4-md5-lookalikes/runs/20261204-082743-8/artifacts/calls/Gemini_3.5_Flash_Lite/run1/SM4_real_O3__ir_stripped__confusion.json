@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "ir_stripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_real_O3__ir_stripped__confusion.txt",
+  "prompt_sha256": "173f3fd24c3859d636f270ae91eb17c20cee25cacab827317c8f92350ed63d3e",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:01:08.857428+00:00",
+  "finished_utc": "2026-12-04T03:01:21.732234+00:00",
+  "langfuse_trace_id": "c9660fabeba5bcb0fb4a009889793ea5",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_3",
+  "text": "{\n  \"f_x\": \"Symmetric block cipher transformation operating on state blocks via 256-byte S-box substitution (global_var_6020), bitwise shifts/multiplications, and multi-round XOR diffusion.\",\n  \"confusion_score\": 0.95,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%23\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Byte extraction and non-linear S-box substitution using global_var_6020.\"\n    },\n    {\n      \"location\": \"%74\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 4,\n      \"justification\": \"Heavy XOR chaining, bit rotations, and arithmetic diffusion across state words.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The code implements a substitution-permutation network (SPN) block cipher with 256-byte S-boxes and iterative XOR mixing. High structural confusion and non-linearity are present, with key/state dependence classified as INDIRECT due to pre-expanded key usage and fixed round constants.\"\n  }\n}",
+  "reasoning": "",
+  "thought_tokens": 1526,
+  "finish": "STOP",
+  "tokens_in": 134952,
+  "tokens_out": 336,
+  "attempts": 2
+}

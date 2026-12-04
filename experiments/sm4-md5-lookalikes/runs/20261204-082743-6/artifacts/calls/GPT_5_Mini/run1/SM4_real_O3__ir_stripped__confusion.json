@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5_Mini",
+  "model_id": "openai/gpt-5-mini",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "ir_stripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_real_O3__ir_stripped__confusion.txt",
+  "prompt_sha256": "173f3fd24c3859d636f270ae91eb17c20cee25cacab827317c8f92350ed63d3e",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:03:24.815576+00:00",
+  "finished_utc": "2026-12-04T03:04:11.675725+00:00",
+  "langfuse_trace_id": "7bfc908c52e8ca80a470f4b8a2e46986",
+  "http": 200,
+  "text": "{\n  \"f_x\": \"Pseudo-code (high level):\\n// Inputs: out_ptr (arg1), in_ptr (arg2) pointing to 16-byte block; global T[256] = @global_var_6020; constants C_i embedded.\\nfunction f_x(out_ptr, in_ptr):\\n  // parse 16 input bytes b[0..15] from in_ptr\\n  b = load_bytes(in_ptr, 16)\\n\\n  // form four 32-bit words from selected bytes, with byte-swaps and XOR with fixed constants\\n  W0 = BSWAP32(assemble(b[4..7])) XOR CONST_A\\n  W1 = BSWAP32(assemble(b[8..11])) XOR CONST_B\\n  W2 = BSWAP32(assemble(b[12..15])) XOR CONST_C\\n  W3 = BSWAP32(assemble(b[0..3])) XOR CONST_D\\n\\n  // iterative T-table driven mixing: for many steps produce new 32-bit words by\\n  // extracting byte lanes, indexing T, assembling looked-up bytes into 32-bit words,\\n  // combining with multipliers/shifts (<<24, <<16, <<8, <<0), XOR with rotated/other W's\\n  // and with many fixed constants. Write intermediate 32-bit words to out_ptr at offsets.\\n  state = [W0,W1,W2,W3]\\n  for round_index in 0..(N-1):\\n    // decompose selected state words to bytes, compute indices i0..i3 (data-dependent)\\n    i0,i1,i2,i3 = extract_indices(state, round_index)\\n    // table lookups, assemble into 32-bit Tword\\n    Tword = (T[i0]<<24) | (T[i1]<<16) | (T[i2]<<8) | T[i3]\\n    // nonlinear mixing using shifts/mults/divides, XOR with constants and other Twords\\n    new_word = nonlinear_mix(state, Tword, round_index, CONSTS)\\n    store_32(out_ptr + round_index*4, new_word)\\n    // rotate/update state for next iteration (chaining)\\n    state = update_state(state, new_word)\\n  return (some 64-bit status derived from internal index arithmetic)\\n\\n// Implementation notes: operations include many udiv/urem by 256/65536/16777216 (byte extraction), llvm.bswap, constant XORs, multiple T-table loads and assembling bytes into words, repeated chained stores to out_ptr (offsets up to ~124).\",\n  \"confusion_score\": 0.93,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"function_2170 (entry / body)\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Repeated byte-indexing into global 256-byte table T, assembling looked-up bytes into 32-bit words and XORing with constants; many chained rounds produce high non-linearity.\"\n    },\n    {\n      \"location\": \"function_1420 (entry / body)\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 8,\n      \"justification\": \"Very similar structure to function_2170: bswap/byte extraction, T-table loads, recombination with shifts and XORs, producing a sequence of outputs — typical T-table round function.\"\n    },\n    {\n      \"location\": \"function_2ec0 (entry / body)\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 10,\n      \"justification\": \"Implements an extended chain of rounds: composes many intermediate 32-bit values, indexes T, mixes with previous results and constants, stores a long sequence of outputs; complexity and chaining are deep.\"\n    },\n    {\n      \"location\": \"function_1340\",\n      \"pattern\": \"linear_only / table_preparation\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Copies/unpacks bytes from global table @global_var_6020 into memory with SIMD unpack/shift operations — preparatory table expansion (linear data movement and shifts).\"\n    },\n    {\n      \"location\": \"function_10a0 (control)\",\n      \"pattern\": \"linear_only / control_flow\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Top-level orchestrator: compares memory, calls function_2ec0 and function_1420, performs checks and prints status strings. Control flow depends on memcmp results.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) is a T-table/round-based mixer: byte-index table lookups, byte extraction (div/rem by powers of 256), bswap, shifts and XORs create deep nonlinearity. No explicit key parameter visible; structure matches post-key-schedule table-driven cipher => INDIRECT.\"\n  }\n}",
+  "reasoning": "",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 95608,
+  "tokens_out": 2571,
+  "attempts": 1
+}

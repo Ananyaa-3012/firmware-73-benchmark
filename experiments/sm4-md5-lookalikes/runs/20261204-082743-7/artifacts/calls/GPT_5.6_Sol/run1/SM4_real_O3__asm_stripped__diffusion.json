@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5.6_Sol",
+  "model_id": "openai/gpt-5.6-sol",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_real_O3__asm_stripped__diffusion.txt",
+  "prompt_sha256": "cf689234baa23b36438f76a09347ecc8122f72b7ecde2608e54844942bf493e1",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:00:53.936847+00:00",
+  "finished_utc": "2026-12-04T03:01:11.496330+00:00",
+  "langfuse_trace_id": "1bba6860514377db80154ea9b885fed9",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.98,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00101451\",\n      \"what\": \"Three key words feed byte S-boxes and rotated XOR recurrence\",\n      \"spread\": \"Each key bit propagates through later expanded words and cipher rounds\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x00102ef0\",\n      \"what\": \"State word, three neighboring words, and round material are XORed\",\n      \"spread\": \"One changed bit enters S-boxes then every subsequent round state\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x00102f3a\",\n      \"what\": \"S-box result XORed with rotations by 2, 10, 18, 24\",\n      \"spread\": \"Each transformed bit reaches five positions before recurrent cross-word propagation\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 64\n  },\n  \"summary\": \"Thirty-two nonlinear key-expansion stages plus thirty-two data stages spread each input bit across all four output words.\"\n}",
+  "reasoning": "",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 56729,
+  "tokens_out": 1324,
+  "attempts": 1
+}

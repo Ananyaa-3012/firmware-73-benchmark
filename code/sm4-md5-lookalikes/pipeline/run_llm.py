@@ -234,7 +234,26 @@ def traced_call(model: dict, run: int, row: dict, prompt: str) -> tuple[dict, st
         return res, root.trace_id
 
 
-def run_one(model: dict, run: int, row: dict) -> str:
+def write_progress(tag: str, expected: int, counts: dict, failures: list, started: str, final: bool = False) -> None:
+    """Write METRICS/progress_<tag>.json after every call — what someone monitoring the run needs at a glance.
+
+    Fields: models, state ("running" / "finished" — "running" with an old updated_utc means the process stopped),
+    expected and done calls, percent, ok / failed / truncated / skipped, timeouts, number of failed or truncated
+    calls, start time and time of this update. Written to .tmp and renamed, so a reader never sees half a file.
+    """
+    tot = {k: sum(c.get(k, 0) for c in counts.values()) for k in ("ok", "failed", "truncated", "skipped")}
+    done = sum(tot.values())
+    rec = {"models": tag, "state": "finished" if final else "running", "expected_calls": expected,
+           "done_calls": done, "percent": round(100 * done / expected, 1) if expected else 0.0, **tot,
+           "timeouts": sum(f["timeout"] for f in failures), "failed_or_truncated": len(failures),
+           "started_utc": started, "updated_utc": datetime.now(timezone.utc).isoformat()}
+    METRICS.mkdir(parents=True, exist_ok=True)
+    tmp = METRICS / f"progress_{tag}.json.tmp"
+    tmp.write_text(json.dumps(rec, indent=2))
+    tmp.replace(METRICS / f"progress_{tag}.json")
+
+
+def run_one(model: dict, run: int, row: dict) -> tuple[str, dict | None]:
     """Run one (model, run, prompt) call and save it as calls/<model>/run<k>/<prompt name>.json.
 
     - Skips the call if that JSON already exists with status "ok" (resume without paying twice).
@@ -311,6 +330,8 @@ def main() -> int:
 
     counts: dict = {}
     failures: list = []
+    started = datetime.now(timezone.utc).isoformat()
+    write_progress(tag, total, counts, failures, started)
     try:
         for model in models:
             for run in range(1, runs_of[model["label"]] + 1):
@@ -320,8 +341,10 @@ def main() -> int:
                     counts[model["label"]][st] += 1
                     if fail:
                         failures.append(fail)
+                    write_progress(tag, total, counts, failures, started)   # live progress after every call
     finally:
         langfuse.flush()                                                # send traces still in the queue
+        write_progress(tag, total, counts, failures, started, final=True)
         METRICS.mkdir(parents=True, exist_ok=True)
         (METRICS / f"summary_{tag}.json").write_text(
             json.dumps({"counts": counts, "failures": failures}, indent=2))

@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "Nemotron_3_Ultra_550B",
+  "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_first_O3",
+  "view": "asm_stripped",
+  "layer": "diffusion",
+  "prompt_file": "SM4_first_O3__asm_stripped__diffusion.txt",
+  "prompt_sha256": "cf16af53abc1e56d321afcb91cb580481ae0f3177e7deeba5588e1ca6dbc72fe",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:02:21.596771+00:00",
+  "finished_utc": "2026-12-04T03:02:26.208722+00:00",
+  "langfuse_trace_id": "18efdf1877bfcaf8453acbac8a95ec33",
+  "http": 200,
+  "text": "{\n  \"diffusion_score\": 0.92,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"linear_mixing\",\n      \"addr\": \"0x1013b0\",\n      \"what\": \"16 input bytes expanded to 32 dwords via shifts, adds, constants\",\n      \"spread\": \"Each input byte influences 8+ output dwords through linear combinations\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x101820\",\n      \"what\": \"64 rounds of rotate, add, boolean functions (F/G/H/I), constants, message words\",\n      \"spread\": \"Each round cascades 4 state vars; after 4 rounds all vars interdependent; full avalanche by round 16\"\n    },\n    {\n      \"type\": \"bit_permutation\",\n      \"addr\": \"0x101f68\",\n      \"what\": \"Final state bytes shuffled, rotated, packed into 128-bit output via byte-extracts\",\n      \"spread\": \"Each state bit repositioned across output bytes; combines all 4 state words\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 65\n  },\n  \"summary\": \"MD5-like compression: 128-bit input expanded to 512-bit schedule, 64 non-linear rounds with rotations and boolean functions, final byte-permutation. Full avalanche achieved.\"\n}",
+  "reasoning": "Let me analyze this assembly code for structural diffusion. I need to identify mixing operations that spread bit dependencies, trace how input bits propagate, count mixing stages, and score diffusion.\n\nFirst, let me understand the code structure:\n\n1. **FUN_00101080** - Main function that sets up data and calls other functions\n2. **FUN_001012d0** - Appears to be a table initialization/precomputation function\n3. **FUN_001013b0** - Loads 16 bytes from memory (rsi) and expands into 32 dwords (128 bytes) at rax\n4. **FUN_001015e0** - Similar to FUN_001013b0 but stores results differently (reversed order, uses XMM registers at end)\n5. **FUN_00101820** - Large function that appears to be a hash/compression function (looks like MD5 or similar)\n\nLet me analyze the key mixing operations:\n\n**FUN_001013b0** (and FUN_001015e0 which is nearly identical):\n- Takes 16 bytes from [rsi] and expands to 32 dwords (512 bits) at [rax]\n- This is a message schedule expansion - each input byte affects multiple output dwords\n- Uses shifts, adds, lea with constants - linear mixing\n- Each output dword depends on multiple input bytes\n\n**FUN_00101820** - This is the core mixing function:\n- Takes state from [rdi] (16 dwords = 512 bits) and message schedule from [rsi] (16 dwords)\n- Performs 64 rounds of mixing (I can see many rounds with different constants)\n- Each round: rotates, adds, boolean functions (and, or), mixes state variables\n- This is clearly a cryptographic hash compression function (MD5-like)\n- Strong diffusion: each round mixes all state variables\n\nLet me identify specific mixing operations:\n\n1. **Message Schedule Expansion (FUN_001013b0, ~0x1013b0-0x1014d7)**: \n   - 16 input bytes → 32 dwords\n   - Each output dword combines multiple input bytes with shifts and adds\n   - Linear mixing with constants\n\n2. **Round Function in FUN_00101820 (0x101820-0x101f68)**:\n   - 64 rounds of: rotate, add, boolean function (F, G, H, I), add constant, add message word\n   - Each round updates one state variable using others\n   - Cascade effect: after 4 rounds all 4 state vars updated, after 16 rounds full mixing\n\n3. **Final State Combination (0x101f68-0x102034)**:\n   - Combines all state variables with byte-level permutations\n   - Packs into 128-bit output\n\nNow for diffusion analysis:\n- Input: 16 bytes (128 bits) at [rsi] for FUN_001013b0, plus 512-bit state at [rdi]\n- Output: 128 bits at [r15] (from FUN_00101820)\n- The message schedule expands 128 bits → 512 bits (linear)\n- 64 rounds of non-linear mixing with rotations and boolean functions\n- Each round: 3-4 operations per state variable\n- After ~4 rounds: each state bit depends on many input bits\n- After 64 rounds: full avalanche\n\nMixing stages:\n1. Message schedule expansion (1 stage, linear)\n2. Round 1-16 (F function) - 16 stages\n3. Round 17-32 (G function) - 16 stages  \n4. Round 33-48 (H function) - 16 stages\n5. Round 49-64 (I function) - 16 stages\n6. Final packing - 1 stage\nTotal: ~65 stages, but the rounds are the key mixing\n\nFor the JSON, I need max 3 mixing_ops. I'll pick the most significant:\n\n1. Message schedule expansion (linear mixing)\n2. Core round function (arithmetic_mixing + cascade)\n3. Final state combination (bit_permutation)\n\nLet me write the JSON.",
+  "finish": "stop",
+  "served_by": "CoreWeave",
+  "tokens_in": 24097,
+  "tokens_out": 1368,
+  "attempts": 1
+}

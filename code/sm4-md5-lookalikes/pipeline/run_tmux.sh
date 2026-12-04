@@ -31,7 +31,8 @@ case "$MODE" in
         [ "$#" -gt 0 ] || { echo "give the prepared run.sh files"; exit 1; }
         for rs in "$@"; do
             run_dir="$(cd "$(dirname "$rs")" && pwd)"
-            start "sm4md5_$(basename "$run_dir" | tr '.:' '__')" "$PROJECT" "bash '$run_dir/run.sh'"
+            label="$(sed -n 's/.*--models[ =]\([^ ]*\).*/\1/p' "$run_dir/command.sh")"   # the run's model
+            start "sm4md5_${label//./_}" "$PROJECT" "bash '$run_dir/run.sh'"            # session named after it
         done ;;
     pilot)
         if [ "$#" -gt 0 ]; then LABELS=("$@"); else

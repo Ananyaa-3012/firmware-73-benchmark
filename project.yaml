@@ -2,6 +2,11 @@
 # framework. Project code must read its tunable values from config too — never
 # hardcode them (see shared/CODING_STANDARDS.md).
 
+runs:
+  # API-only experiments (no training): no checkpoints/ or figures/. env/ is kept — the framework writes the git
+  # commit, review status and data hashes there (reproducibility), not just platform/GPU info.
+  subdirs: [logs, metrics, artifacts, env]
+
 project:
   name: firmware-73-benchmark
   created: 2026-10-24

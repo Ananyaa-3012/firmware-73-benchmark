@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "model": "Gemini_3.5_Flash_Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "aistudio",
+  "run": 1,
+  "program": "SM4_first_O3",
+  "view": "asm_unstripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_first_O3__asm_unstripped__confusion.txt",
+  "prompt_sha256": "e7010150dbc703a6726225cf77bcc7e64d005b7d05c38b96269aa7b764074cb1",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:01:30.261834+00:00",
+  "finished_utc": "2026-12-04T03:01:41.660933+00:00",
+  "langfuse_trace_id": "3f721bbedcab6f0338482feec03cdee6",
+  "http": 200,
+  "key_var": "GEMINI_API_KEY_1",
+  "text": "{\n  \"f_x\": \"X_{i+4} = X_i ^ T(X_{i+1} ^ X_{i+2} ^ X_{i+3} ^ rk_i)\",\n  \"confusion_score\": 0.90,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x00101844\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Bitwise rotation and addition mixing state words.\"\n    },\n    {\n      \"addr\": \"0x0010186a\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Modular addition for linear diffusion.\"\n    },\n    {\n      \"addr\": \"0x00101f50\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 3,\n      \"justification\": \"Non-linear substitution layer extracting byte components.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The SMS4 implementation exhibits high structural confusion through iterative non-linear S-box substitutions and linear bit-rotation diffusion. Key dependence is INDIRECT, operating on pre-expanded round keys derived from the master key schedule.\"\n  }\n}",
+  "reasoning": "",
+  "thought_tokens": 1668,
+  "finish": "STOP",
+  "tokens_in": 22805,
+  "tokens_out": 390,
+  "attempts": 2
+}

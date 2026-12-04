@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "model": "GPT_5.6_Sol",
+  "model_id": "openai/gpt-5.6-sol",
+  "provider": "openrouter",
+  "run": 1,
+  "program": "SM4_real_O3",
+  "view": "asm_stripped",
+  "layer": "confusion",
+  "prompt_file": "SM4_real_O3__asm_stripped__confusion.txt",
+  "prompt_sha256": "d30276a837aaaaa3d73e19623270600631b8823e3c15c91e5589c7ab7d810d3a",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1,
+    "max_output_tokens": 4096
+  },
+  "started_utc": "2026-12-04T03:00:35.871183+00:00",
+  "finished_utc": "2026-12-04T03:00:53.935211+00:00",
+  "langfuse_trace_id": "222772341e040d7b94eb20fba6766615",
+  "http": 200,
+  "text": "{\n  \"f_x\": \"Let tau(w)=S[w31..24]||S[w23..16]||S[w15..8]||S[w7..0], L(b)=b^ROL2(b)^ROL10(b)^ROL18(b)^ROL24(b), and Lk(b)=b^ROL13(b)^ROL23(b). Expand K via k[0..3]=BE32(K[0..15])^FK and rk[i]=k[i+4]=k[i]^Lk(tau(k[i+1]^k[i+2]^k[i+3]^CK[i])) for i=0..31. For x, set X[0..3]=BE32(x); X[i+4]=X[i]^L(tau(X[i+1]^X[i+2]^X[i+3]^rk[i])) for i=0..31; f_K(x)=BE32^-1(X[35]||X[34]||X[33]||X[32]). FUN_001010a0 performs fixed-vector schedule and ciphertext checks.\",\n  \"confusion_score\": 0.97,\n  \"key_dependence_evidence\": \"STRONG\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x101469\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"Four key-derived byte indices select entries from the 256-byte SM4 S-box, implementing tau inside the directly observed round-key expansion.\"\n    },\n    {\n      \"addr\": \"0x1014e9\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"The unrolled 32-step schedule repeatedly combines prior key words, CK constants, S-box substitution, and ROL13/ROL23 diffusion to generate rk[0..31].\"\n    },\n    {\n      \"addr\": \"0x102ec0\",\n      \"pattern\": \"iterative_mixing\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"This is an unrolled 32-round four-word recurrence. Each round combines three evolving state words with a distinct expanded key word before nonlinear substitution and linear diffusion.\"\n    },\n    {\n      \"addr\": \"0x102f05\",\n      \"pattern\": \"data_dependent_lookup\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 7,\n      \"justification\": \"State-and-round-key-derived bytes index the S-box; reconstructed words are mixed through rotations 2, 10, 18, and 24, providing nonlinear confusion followed by diffusion.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"f(x) is structurally SM4: 32 feedback rounds apply byte-indexed S-boxes and rotational diffusion. The explicit nonlinear key schedule derives every round key from K, and each round injects one derived word, establishing strong key dependence rather than mere key visibility.\"\n  }\n}",
+  "reasoning": "",
+  "finish": "stop",
+  "served_by": "OpenAI",
+  "tokens_in": 56774,
+  "tokens_out": 1728,
+  "attempts": 1
+}

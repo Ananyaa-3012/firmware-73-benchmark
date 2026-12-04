@@ -60,7 +60,8 @@ Layers: confusion and diffusion → 5 programs × 4 views × 2 layers = 40 promp
 - Prompts: the researcher's 4 templates (`prompts/templates/`), one placeholder `{PROGRAM}`, identical for all
   programs, no algorithm names. The 40 filled prompts and their sha256 are fixed in `prompts/manifest.csv`.
 - Sampling (as the 73-benchmark): temperature 0.2, top_p 1, reasoning on (OpenRouter `reasoning.enabled`; AI Studio
-  `thinkingBudget: -1`), max_output_tokens 4096.
+  `thinkingBudget: -1`), max_output_tokens 16384 (raised from 4096 on 2026-12-04, see execution.md: at 4096
+  the reasoning used the whole budget; 16384 is the highest value every model accepts — Nemotron 3 Super's cap).
 - Pacing and retries: 10 requests/min per model (default_rpm, researcher's decision); OpenRouter 429/5xx/timeouts
   retried up to 4 times (30/60/90 s apart); AI Studio 429/5xx retried until the call goes through (wait capped at
   5 min), rotating over the 3 AI Studio keys on 429. A truncated answer (hit max_output_tokens) is saved as
@@ -112,6 +113,7 @@ One framework run per model (`runs prepare`), command `run_llm.py --models <labe
 | `artifacts/calls/<model>/run<k>/<PROGRAM>__<view>__<layer>.json`                                                        | one call: raw answer, reasoning, finish reason, tokens, attempts, provider host, prompt sha256, settings, Langfuse trace id | JSON   |
 | `logs/run_llm_<model>.log`                                                                                    | every call, retries, truncations                                                                                            | text   |
 | `metrics/summary_<model>.json`                                                                                | counts of ok / failed / truncated / skipped + list of every failed / timed-out / truncated call | JSON   |
+| `metrics/progress_<model>.json` | live: state, expected / done calls, percent, ok / failed / truncated, timeouts, last update — rewritten after every call | JSON |
 | `metrics/final.json` | totals (ok, failed, truncated, skipped, timeouts) for the results ledger | JSON |
 
 Every call is also traced in the experiment's own Langfuse project (`sm4-md5-lookalikes`, local server).
@@ -132,5 +134,7 @@ that model (it scores what the program computes).
 - Inputs filtered (start-up code, IR metadata, stripped crypto labels removed) — differs from the benchmark's inputs.
 - Leftover MD5 constants fill SM4's FK/CK/k slots in the look-alikes.
 - GPT-5.6 Sol returns no reasoning through OpenRouter (tested 2026-12-04).
-- max_output_tokens 4096 may truncate some reasoning answers (logged per call).
+- max_output_tokens 16384 may still truncate a few long reasoning answers (saved as `truncated`, listed per run).
+- First attempt (16 runs prepared 2026-12-04 08:27, max_output_tokens 4096) stopped after 147 calls: not part of
+  the results (execution.md).
 - C code and pilot pipeline were written before this spec (see execution.md).
