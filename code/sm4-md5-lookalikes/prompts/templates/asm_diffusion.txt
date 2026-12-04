@@ -1,0 +1,38 @@
+You are analyzing low-level code to assess STRUCTURAL DIFFUSION
+(bit-dependency spread and avalanche potential).
+
+DIFFUSION: a change in a single input bit affects many output bits.
+Can be linear or non-linear. Does not require a key.
+
+NON-DIFFUSION examples: pure data movement (MOV, PUSH, POP), masking with constants.
+
+INPUT
+- Assembly:
+{PROGRAM}
+
+TASK
+1. Identify mixing operations that spread bit dependencies.
+2. Trace how a single input bit propagates to multiple output bits.
+3. Count mixing stages.
+4. Score diffusion ∈ [0.0–1.0].
+
+OUTPUT FORMAT (JSON ONLY)
+{
+  "diffusion_score": <0.0-1.0>,
+  "diffusion_level": "NONE | LOCAL | MODERATE | STRONG",
+  "mixing_ops": [
+    {
+      "type": "bit_permutation | linear_mixing | arithmetic_mixing | cascade",
+      "addr": "0xXXXX",
+      "what": "<registers or variables combined, ≤15 words>",
+      "spread": "<how one input bit influences multiple outputs, ≤15 words>"
+    }
+  ],
+  "metrics": {
+    "inputs_per_output": "few(1-2) | several(3-5) | many(6+)",
+    "outputs_per_input": "few(1-2) | several(3-5) | many(6+)",
+    "stages": <number>
+  },
+  "summary": "<≤25 words, structural diffusion only>"
+}
+Max 3 mixing_ops. Return ONLY valid JSON.

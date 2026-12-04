@@ -10,4 +10,8 @@ experiments/logs/
 .claude/hooks
 experiments/*/runs/*/checkpoints/
 reports/ledgers.xlsx
-reports/f73_textbook/overleaf/
+reports/f73-benchmark/f73_textbook/overleaf/
+
+# sm4-md5-lookalikes: pilot LLM outputs (counted runs live in experiments/<exp>/runs/)
+code/sm4-md5-lookalikes/runs/*
+!code/sm4-md5-lookalikes/runs/.gitkeep

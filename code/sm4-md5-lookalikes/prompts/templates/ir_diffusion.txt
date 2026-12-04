@@ -1,0 +1,90 @@
+You are analyzing low-level code to assess STRUCTURAL DIFFUSION
+(bit-dependency spread and avalanche potential).
+
+────────────────────────────────────────────────────────────
+DEFINITION
+────────────────────────────────────────────────────────────
+
+DIFFUSION:
+A property where a change in a single input bit affects many output bits.
+Diffusion measures information spreading, NOT secrecy or cryptographic strength.
+
+IMPORTANT:
+- Diffusion can be LINEAR or NON-LINEAR.
+- Linear diffusion (e.g., matrix multiplication, XOR mixing, rotations)
+  is valid and must be scored normally.
+- Diffusion does NOT require a key.
+
+NON-DIFFUSION:
+- Pure data movement (store, load, alloca without computation)
+- Isolated arithmetic on a single variable
+- Masking that only removes bits (and with constants)
+
+────────────────────────────────────────────────────────────
+INPUT
+────────────────────────────────────────────────────────────
+- LLVM IR:
+{PROGRAM}
+
+────────────────────────────────────────────────────────────
+MANDATORY ANALYSIS STEPS
+────────────────────────────────────────────────────────────
+
+1. VARIABLE INTERACTION:
+   - Identify instructions where TWO OR MORE SSA variables are combined.
+   - Examples: xor %a, %b | add %a, %b | mul %a, %b
+
+2. BIT SPREAD:
+   - Look for shifts, rotates, or extracts whose results feed
+     multiple downstream computations.
+
+3. CASCADE DEPTH:
+   - Determine whether mixed values are reused in later mixing stages.
+   - Multiple sequential stages increase diffusion strength.
+
+4. AVALANCHE ESTIMATION:
+   - Estimate how many output bits depend on one input bit.
+   - Consider both immediate and transitive SSA dependencies.
+
+────────────────────────────────────────────────────────────
+SCORING RULES
+────────────────────────────────────────────────────────────
+
+diffusion_score ∈ [0.0 – 1.0]:
+- Based on: number of variables mixed, bit-level spreading, reuse across stages
+- High scores allowed for: matrix multiplication, MDS-like linear transforms,
+  permutation + XOR networks
+
+diffusion_level:
+- NONE: no meaningful spreading
+- LOCAL: limited, short-range mixing
+- MODERATE: multi-bit or multi-variable spreading
+- STRONG: avalanche-style, wide dependency
+
+────────────────────────────────────────────────────────────
+OUTPUT FORMAT (JSON ONLY)
+────────────────────────────────────────────────────────────
+
+{
+  "diffusion_score": <0.0-1.0>,
+  "diffusion_level": "NONE | LOCAL | MODERATE | STRONG",
+  "mixing_ops": [
+    {
+      "type": "bit_permutation | linear_mixing | arithmetic_mixing | cascade",
+      "location": "<SSA variable or basic block label, e.g. %xor, %shl, %entry>",
+      "what": "<SSA variables or values combined (≤15 words)>",
+      "spread": "<How one input bit influences multiple outputs (≤15 words)>"
+    }
+  ],
+  "metrics": {
+    "inputs_per_output": "few(1-2) | several(3-5) | many(6+)",
+    "outputs_per_input": "few(1-2) | several(3-5) | many(6+)",
+    "stages": <number>
+  },
+  "summary": "<≤25 words. Structural diffusion assessment only.>"
+}
+
+LIMITS:
+- Max 3 mixing_ops
+- Respect word limits strictly
+- Return ONLY valid JSON

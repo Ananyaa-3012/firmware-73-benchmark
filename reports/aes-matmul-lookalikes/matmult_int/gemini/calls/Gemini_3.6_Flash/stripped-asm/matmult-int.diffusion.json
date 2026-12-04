@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "659272ea4be9a5a7a160ae5c6da5f342e76345f706e8757e6a13367c21d78de1",
+  "prompt_chars": 3083,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.75,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x1339\",\n      \"what\": \"%r12 and %rsi\",\n      \"spread\": \"64-bit integer multiplication spreads lower-order input bit changes to all higher-order output bits\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x1344\",\n      \"what\": \"%r14 and %rsi\",\n      \"spread\": \"Addition accumulates weighted matrix terms, propagating bit dependencies across elements via carry bits\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 4\n  },\n  \"summary\": \"Matrix multiplication using 64-bit integer multiplication and addition accumulation produces strong intra-word and inter-word bit diffusion.\"\n}\n```",
+  "parsed": {
+    "score": 0.75,
+    "level": "STRONG",
+    "text": "Matrix multiplication using 64-bit integer multiplication and addition accumulation produces strong intra-word and inter-word bit diffusion."
+  },
+  "usage": {
+    "promptTokenCount": 1601,
+    "candidatesTokenCount": 253,
+    "totalTokenCount": 3443,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1601
+      }
+    ],
+    "thoughtsTokenCount": 1589,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 8.9,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:52:43+00:00"
+}

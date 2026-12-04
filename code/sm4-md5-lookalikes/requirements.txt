@@ -1,0 +1,6 @@
+# Python packages for the sm4-md5-lookalikes pipeline.
+# Disassembly (step 3) runs in the conda env `ghidra` (Ghidra 12.2 + pyghidra 3.2.0, already installed).
+# Everything else runs in the conda env `firmware` (langfuse 4.15.6 already installed); add the provider SDK you use.
+pyyaml
+langfuse==4.15.6
+requests

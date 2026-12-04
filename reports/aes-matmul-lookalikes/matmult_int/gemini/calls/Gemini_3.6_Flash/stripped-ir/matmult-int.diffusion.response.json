@@ -1,0 +1,86 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Inspecting LLVM IR**\n\nI'm diving into the LLVM IR of `@function_13c0`. My focus is on the initialization of the pseudo-random state. It looks like it could be using a linear congruential generator. This initial step is key to understanding how the data might diffuse later.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Analyzing State Propagation**\n\nI've discovered the core recurrence relation: it's a standard LCG, confirmed by the `(X_n * 133 + 81) mod M` formula and the subsequent magic division. The loop's sequential nature, where the `rax` output feeds back into the next iteration, is also clear. There are now two distinct loops: one initializes, and the second continues. I'm investigating how the generated state propagates through constant multiplications, additions, shifts, and stores, especially the array updates. I see now a cascaded bit-diffusion happening.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Examining Recurrence & Spread**\n\nI'm focusing now on how the state variable, `%rax`, interacts across loop iterations. I'm seeing clearly the recurrence: `%rax_{n+1}` is derived directly from `%rax_n`, the previous state. The 133 multiplication and subsequent modulo operation, using the magic constant, is crucial, causing the cascade and bit spread I predicted. I confirm that `%rax` alone drives the state, so it is just one state LCG chain. I am verifying now that there are no interactions with other data streams within the loop.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n  \"diffusion_score\": 0.55,\n"
+          },
+          {
+            "text": "  \"diffusion_level\": \"MODERATE\",\n  \"mixing_ops\": [\n    {\n      \""
+          },
+          {
+            "text": "type\": \"arithmetic_mixing\",\n      \"location\": \"%3\",\n      \"what\": \"%rax.1.reload,"
+          },
+          {
+            "text": " constant 133, and constant 81\",\n      \"spread\": \"Multiplication by 133 spreads"
+          },
+          {
+            "text": " lower bits into higher bit positions.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"dec_label_pc_13e0\",\n      \"what\": \"%8 stored to %"
+          },
+          {
+            "text": "rax.1.reg2mem across loop iterations\",\n      \"spread\": \"Mixed output state feeds into next iteration,"
+          },
+          {
+            "text": " deepening bit dependency depth.\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location"
+          },
+          {
+            "text": "\": \"%23\",\n      \"what\": \"%rax.3.reload, constant 133, and division residue"
+          },
+          {
+            "text": " %22\",\n      \"spread\": \"Multiplication and modulo reduction mix state bits in the second loop stage.\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"few(1-2)\",\n"
+          },
+          {
+            "text": "    \"outputs_per_input\": \"several(3-5)\",\n    \"stages\": 2\n  "
+          },
+          {
+            "text": "},\n  \"summary\": \"Iterative LCG state multiplication and modulo operations diffuse bit changes sequentially across loop iterations.\"\n"
+          },
+          {
+            "text": "}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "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"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3289,
+    "candidatesTokenCount": 326,
+    "totalTokenCount": 4748,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3289
+      }
+    ],
+    "thoughtsTokenCount": 1133,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "5e4Ca9H0K8Tj694PzIvj8Q8"
+}

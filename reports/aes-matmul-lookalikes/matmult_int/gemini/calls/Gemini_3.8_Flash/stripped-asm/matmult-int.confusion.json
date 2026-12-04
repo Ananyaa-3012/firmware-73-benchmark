@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-asm",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "3fc6764373a9dba9f16eb817e78640ae19f7a9bf8b8aba037d17febb1ba5473b",
+  "prompt_chars": 3375,
+  "answer": "```json\n{\n  \"f_x\": \"for step in 0..edi: C = A * B (where A, B, C are 20x20 64-bit integer matrices; C[i][j] = sum(A[i][k] * B[k][j] for k in 0..19))\",\n  \"confusion_score\": 0.0,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x1339\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Computes standard inner-product multiply-accumulate operations for 20x20 matrix multiplication without non-linear substitutions or modular reduction.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"The routine executes standard 20x20 matrix multiplication over 64-bit integers. It displays no key schedule, no round keys, and zero non-linear transformations or S-boxes, demonstrating complete linearity and no key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.0,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"The routine executes standard 20x20 matrix multiplication over 64-bit integers. It displays no key schedule, no round keys, and zero non-linear transformations or S-boxes, demonstrating complete linearity and no key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 1653,
+    "candidatesTokenCount": 286,
+    "totalTokenCount": 3487,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1653
+      }
+    ],
+    "thoughtsTokenCount": 1548,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 3,
+  "wall_s": 140.0,
+  "key_var": "GEMINI_API_KEY_3",
+  "finished_at": "2026-11-22T18:50:12+00:00"
+}

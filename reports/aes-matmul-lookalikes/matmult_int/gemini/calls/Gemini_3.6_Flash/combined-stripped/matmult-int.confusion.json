@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "combined-stripped",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "999e50f5d248d3281c6ab7f0b7cf2d98b0aec500a2f6027f33793c5b91bd2396",
+  "prompt_chars": 9982,
+  "answer": "```json\n{\n  \"f_x\": \"state = 0;\\nfor (i = 0; i < 400; i++) {\\n    state = (133 * state + 81) % 8095;\\n    global_var_82e0[i] = state;\\n}\\nfor (i = 0; i < 400; i++) {\\n    state = (133 * state + 81) % 8095;\\n    global_var_69e0[i] = state;\\n}\\nglobal_var_8ec0 = (uint32_t)state;\\nreturn state;\",\n  \"confusion_score\": 0.35,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"0x13e0\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Linear Congruential Generator (LCG) recurrence step: state = (133 * state + 81) % 8095 implemented via fast magic-number division.\"\n    },\n    {\n      \"location\": \"0x1440\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Second loop continuation of the LCG sequence filling global_var_69e0.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"Function f(x) populates two global tables using a deterministic Linear Congruential Generator (LCG) state = (133 * state + 81) % 8095 starting from state = 0. The modulus reduction introduces minor non-linearity. Key dependence is NONE as all inputs are fixed constants.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.35,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"Function f(x) populates two global tables using a deterministic Linear Congruential Generator (LCG) state = (133 * state + 81) % 8095 starting from state = 0. The modulus reduction introduces minor non-linearity. Key dependence is NONE as all inputs are fixed constants.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 4449,
+    "candidatesTokenCount": 478,
+    "totalTokenCount": 6495,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4449
+      }
+    ],
+    "thoughtsTokenCount": 1568,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 14.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:54:13+00:00"
+}

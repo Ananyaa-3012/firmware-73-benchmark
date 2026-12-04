@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "a2223a181f78e7266f36314e3e14e34f7ae1faef0de1920cc19f4eeca06edbd6",
+  "prompt_chars": 6948,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.7,\n  \"diffusion_level\": \"MODERATE\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%12\",\n      \"what\": \"%8 and %4 combined via multiplication\",\n      \"spread\": \"Multiplication spreads LSB changes towards higher-order bits\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%14\",\n      \"what\": \"%13 and %12 combined via addition\",\n      \"spread\": \"Carry propagation accumulates mixed values across 20 loop iterations\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 20\n  },\n  \"summary\": \"Matrix multiplication and loop accumulation spread bit dependencies through 64-bit arithmetic operations across multiple iterations.\"\n}\n```",
+  "parsed": {
+    "score": 0.7,
+    "level": "MODERATE",
+    "text": "Matrix multiplication and loop accumulation spread bit dependencies through 64-bit arithmetic operations across multiple iterations."
+  },
+  "usage": {
+    "promptTokenCount": 2797,
+    "candidatesTokenCount": 230,
+    "totalTokenCount": 4072,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2797
+      }
+    ],
+    "thoughtsTokenCount": 1045,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 240.9,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:31:45+00:00"
+}

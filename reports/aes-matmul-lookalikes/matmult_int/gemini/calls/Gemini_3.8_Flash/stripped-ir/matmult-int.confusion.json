@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "stripped-ir",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c842286854259adc3a7be94ffbfbe5aa1b420578a75c513ba44ba8868ef1e27d",
+  "prompt_chars": 7974,
+  "answer": "```json\n{\n  \"f_x\": \"state = 0;\\nfor (i = 0; i < 400; i++) {\\n    state = (state * 133 + 81) % 8095;\\n    global_var_82e0_sub[i] = (int64_t)(int32_t)state;\\n}\\nfor (j = 0; j < 400; j++) {\\n    state = (state * 133 + 81) % 8095;\\n    global_var_69e0_sub[j] = (int64_t)(int32_t)state;\\n}\\nglobal_var_8ec0 = (int32_t)state;\\nreturn state;\",\n  \"confusion_score\": 0.2,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"dec_label_pc_13e0\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Implements an LCG recurrence state = (state * 133 + 81) % 8095 using Barrett/magic division (multiply by 271652039 >> 41).\"\n    },\n    {\n      \"location\": \"dec_label_pc_1440\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 1,\n      \"justification\": \"Second loop nest repeating the identical LCG modulo 8095 sequence to populate another global buffer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements a deterministic linear congruential generator (LCG) initialized with seed 0 to populate global arrays. It takes no external or key inputs, operating entirely on fixed constants, evidencing NONE for key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.2,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements a deterministic linear congruential generator (LCG) initialized with seed 0 to populate global arrays. It takes no external or key inputs, operating entirely on fixed constants, evidencing NONE for key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 3374,
+    "candidatesTokenCount": 506,
+    "totalTokenCount": 5287,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3374
+      }
+    ],
+    "thoughtsTokenCount": 1407,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 4,
+  "wall_s": 362.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T16:06:32+00:00"
+}

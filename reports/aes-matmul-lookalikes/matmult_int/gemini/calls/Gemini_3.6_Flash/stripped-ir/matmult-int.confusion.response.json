@@ -1,0 +1,88 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing the Function**\n\nI've started dissecting the provided LLVM IR, focusing initially on function reconstruction. I'm noting the function's signature \u2013 specifically, that `@function_13c0` is a zero-argument function, returning a 64-bit integer, defined as `define i64 @function_13c0()`. I'm starting from the basics, understanding the interface before delving deeper into the code.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Unveiling the Logic**\n\nI've made a breakthrough. The calculations within the loops are crystalizing as a Linear Congruential Generator (LCG)! Specifically, the core logic is a modulo operation with a multiplier of 133 and increment of 81, all modulo 8095. The strange division and multiplication sequence is a clever optimization for the modulo, using a constant value and bitwise operations for fast modulo reduction. My next step is analyzing how these generated values are used to populate the global arrays.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n  \"f_x\": \"state = "
+          },
+          {
+            "text": "0; for block in global_tables: state = (133 * state + 81) % "
+          },
+          {
+            "text": "8095; memory[i] = state\",\n  \"confusion_score\": 0.3,"
+          },
+          {
+            "text": "\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n"
+          },
+          {
+            "text": "      \"location\": \"%3\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data"
+          },
+          {
+            "text": "_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      "
+          },
+          {
+            "text": "\"justification\": \"Linear Congruential Generator (LCG) step evaluating (133 * state + "
+          },
+          {
+            "text": "81) mod 8095 using fixed constants and magic division.\"\n    },\n    {\n      "
+          },
+          {
+            "text": "\"location\": \"%19\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data"
+          },
+          {
+            "text": "_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      "
+          },
+          {
+            "text": "\"justification\": \"Second LCG loop repeating identical linear recurrence (133 * state + 81)"
+          },
+          {
+            "text": " mod 8095 to populate global buffer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity"
+          },
+          {
+            "text": "_assessment\": \"LINEAR\",\n    \"analysis\": \"The function implements a deterministic Linear Congruential Generator (LC"
+          },
+          {
+            "text": "G) sequence f(x) = (133*x + 81) mod 8095 to populate"
+          },
+          {
+            "text": " global memory arrays. Computation depends entirely on hardcoded constants with no external inputs or secret state, indicating NONE key dependence.\""
+          },
+          {
+            "text": "\n  }\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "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"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3374,
+    "candidatesTokenCount": 365,
+    "totalTokenCount": 5312,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3374
+      }
+    ],
+    "thoughtsTokenCount": 1573,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "0O4Ca_X1M86pz7sP8IT8-As"
+}

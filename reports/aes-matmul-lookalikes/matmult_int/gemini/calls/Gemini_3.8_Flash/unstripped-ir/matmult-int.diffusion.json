@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "a2223a181f78e7266f36314e3e14e34f7ae1faef0de1920cc19f4eeca06edbd6",
+  "prompt_chars": 6948,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.7,\n  \"diffusion_level\": \"MODERATE\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"%12\",\n      \"what\": \"%8 and %4 (matrix A and B elements)\",\n      \"spread\": \"Integer multiplication spreads lower-order bit changes across higher-order product bits.\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"location\": \"%14\",\n      \"what\": \"Accumulator %13 and product %12\",\n      \"spread\": \"Addition accumulates dot products across 20 loop iterations with arithmetic carry spread.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 20\n  },\n  \"summary\": \"Implements integer matrix multiplication, providing moderate linear diffusion via multi-operand dot product accumulations and arithmetic bit spread.\"\n}\n```",
+  "parsed": {
+    "score": 0.7,
+    "level": "MODERATE",
+    "text": "Implements integer matrix multiplication, providing moderate linear diffusion via multi-operand dot product accumulations and arithmetic bit spread."
+  },
+  "usage": {
+    "promptTokenCount": 2797,
+    "candidatesTokenCount": 242,
+    "totalTokenCount": 4209,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2797
+      }
+    ],
+    "thoughtsTokenCount": 1170,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 2,
+  "wall_s": 126.2,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T16:00:14+00:00"
+}

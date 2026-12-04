@@ -1,0 +1,43 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "google/gemini-3.8-flash",
+  "variant": "combined-stripped",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "source": "openrouter",
+  "prompt_sha256": "999e50f5d248d3281c6ab7f0b7cf2d98b0aec500a2f6027f33793c5b91bd2396",
+  "prompt_chars": 9982,
+  "answer": "```json\n{\n  \"f_x\": \"state = 0; for i in 0..799: { state = (state * 133 + 81) % 8095; buffer[i] = state }; global_var_8ec0 = state; return state\",\n  \"confusion_score\": 0.2,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"0x13e0\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Implements an affine linear congruential generator (LCG) recurrence: next = (133 * state + 81) % 8095 via Barrett/magic division reduction.\"\n    },\n    {\n      \"location\": \"0x1440\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Identical LCG recurrence updating the second global memory buffer sequentially without input dependency.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"PRIMITIVE-ONLY\",\n    \"analysis\": \"The function is a deterministic pseudo-random linear congruential generator (LCG) used for array initialization. It uses fixed constants, operates autonomously starting from state zero, and exhibits zero key dependence or cryptographic confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.2,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"PRIMITIVE-ONLY\", \"analysis\": \"The function is a deterministic pseudo-random linear congruential generator (LCG) used for array initialization. It uses fixed constants, operates autonomously starting from state zero, and exhibits zero key dependence or cryptographic confusion.\"}"
+  },
+  "usage": {
+    "prompt_tokens": 4448,
+    "completion_tokens": 1797,
+    "total_tokens": 6245,
+    "cost": 0.01007475,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01007475,
+      "upstream_inference_prompt_cost": 0.003336,
+      "upstream_inference_completions_cost": 0.00673875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1431,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Google AI Studio",
+  "wall_s": 39.4,
+  "finished_at": "2026-11-23T08:25:11+00:00"
+}

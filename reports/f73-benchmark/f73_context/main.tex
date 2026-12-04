@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!40!black]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\ptitle}[1]{\vspace{4pt}\textbf{#1}\par\nopagebreak}
+
+\title{The 73-Benchmark\\\large Context, motivation and expected outcomes}
+\author{Ananyaa S\\ Project White Swan, Department of Data Science and Artificial Intelligence, IIT Madras}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+The 73-benchmark asks one question about large language models: when a model is handed compiled code and nothing
+else, does it understand what the code does, or does it only recognise what the code looks like? Seventy-three
+programs, 32 of them block ciphers, are given to a large set of models in several low-level forms, and each model
+scores two structural properties of every program. This document explains where the question comes from, why it is
+worth asking, how the benchmark is set up in outline, and what the project is expected to deliver. It stays away from
+detailed results; those live in the full results report.
+\end{abstract}
+
+\section{The short version}
+Reverse engineering a binary is slow, manual work. An analyst gets machine code without source, without names, often
+without documentation, and has to work out what it computes and whether it is safe. Language models are now being
+used for exactly this job, but there is no systematic evidence on how far their answers can be trusted.
+
+The 73-benchmark is a controlled test of that trust. The test objects are programs whose structure is well understood
+(mostly ciphers). The models see them only as decompiled IR or disassembly. Each model is asked for two scores between
+0 and 1:
+\begin{itemize}
+  \item \textbf{confusion}: how non-linear the code is, and how much the key is mixed into the output;
+  \item \textbf{diffusion}: how far a change in one input bit spreads across the output.
+\end{itemize}
+A block cipher is built to be high on both. A checksum or a sorting routine is not. So the scores give a way to ask
+whether a model's reading of the code lines up with what the code is actually for.
+
+\section{Motivation: why this project exists}
+
+\subsection{The wider project}
+The benchmark is one part of Project White Swan, an effort on AI-assisted reverse engineering and on the security of
+AI-generated software. The wider project has four aims: find out whether models understand security properties of
+existing code; get models to build working software from trusted, security-evaluated sources; design metrics for
+reasoning about properties of code; and eventually build small, specialised models (under eight billion parameters)
+for these tasks.
+
+All four rest on one assumption that is rarely tested: that a model reading code is doing something close to
+understanding it. If that assumption fails, any tool built on top of it inherits the failure. The 73-benchmark is the
+place where this assumption is tested directly, on low-level code, where the usual shortcuts are weakest.
+
+\subsection{Why low-level code}
+Source code is full of hints: function names, comments, variable names, library calls. A model that sees
+\texttt{aes\_encrypt} can answer correctly without reading anything. Compiled code removes most of these hints. When
+symbols are stripped and the code is shown as IR or assembly, the model has to work from instruction patterns, constants
+and control flow. This makes low-level code the hard and honest version of the question.
+
+It is also where the practical need is. Firmware, closed-source libraries and malware are all shipped as binaries.
+Knowing that a routine is a cipher, and roughly what kind, is often the first thing an analyst wants to know, and
+cryptographic code is where mistakes cost the most.
+
+\subsection{Why ciphers, and why confusion and diffusion}
+Ciphers are a convenient test set for three reasons.
+\begin{enumerate}
+  \item Their structure is well documented. Confusion and diffusion are Shannon's two design principles, so there is a
+        clear, standard vocabulary for what a block cipher should look like.
+  \item They are easy to confuse with other things. Checksums, hashes and compression routines also shift, rotate and
+        XOR. A model that only recognises ``bit-twiddling'' will lump them together; a model that reads the structure
+        should not.
+  \item The programs are small and self-contained, so hundreds of thousands of answers can be collected and compared.
+\end{enumerate}
+Scoring confusion and diffusion, instead of asking ``is this a cipher?'', forces the model to commit to a reading of the
+code that can be compared across programs, models and repeated runs.
+
+\subsection{The three questions behind the design}
+The benchmark was built around three research questions.
+\begin{description}
+  \item[Understanding.] Can a model say what a function does from low-level code alone?
+  \item[Structure or familiarity.] Does a model read the structure of the code, or does it match patterns it has seen
+        before, such as an S-box table or a familiar constant?
+  \item[Reliability.] If the same question is asked five times, does the answer stay the same? Which models and which
+        programs are the most unstable?
+\end{description}
+The second question is the one that makes the project more than a leaderboard. A model can score well on real ciphers
+simply because real ciphers look like what it remembers. The test of understanding is what happens when the look and the
+behaviour are pulled apart.
+
+\section{How the benchmark is set up}
+
+\subsection{Programs}
+There are 73 programs. The 32 block ciphers are the positive class; the other 41 are stream ciphers, hashes,
+compression, checksums, matrix and numerical routines, bit manipulation, image processing, sorting and searching, and
+a few signal-processing and simulation tasks. The programs are called algorithms, not firmware, because several are
+general-purpose code.
+
+\subsection{Inputs}
+Every program is compiled once, then shown to the models in different forms.
+\begin{center}
+\begin{tikzpicture}[node distance=7mm,>=Stealth,
+  box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,font=\small,fill=blue!6}]
+  \node[box] (bin) {Compiled\\binary};
+  \node[box,right=of bin] (dec) {Decompiler /\\disassembler};
+  \node[box,right=of dec] (pr) {System prompt\\+ code};
+  \node[box,right=of pr] (llm) {Language\\model};
+  \node[box,right=of llm] (out) {Confusion and\\diffusion score};
+  \draw[->] (bin)--(dec); \draw[->] (dec)--(pr); \draw[->] (pr)--(llm); \draw[->] (llm)--(out);
+\end{tikzpicture}
+\end{center}
+The code is shown as LLVM IR, as assembly, or as both together, each with and without symbol names. That gives six
+input variants. The stripped variants are the important ones for the question above, because names are gone.
+
+\subsection{Models and repeats}
+The benchmark covers more than forty models from about eight families (Claude, Gemini, GPT, Gemma, DeepSeek, Kimi,
+Llama and others), reached through an API or through a command-line agent. Every combination is asked repeatedly, up to
+five runs, so that variation between runs can be measured and not guessed.
+
+\subsection{What is not available: ground truth}
+There is no correct value for a confusion or diffusion score. A class label such as ``block cipher'' is only a proxy
+for the structural properties. For this reason the benchmark never reports accuracy. It reports how well scores
+\emph{separate} the classes, how \emph{consistent} they are across repeated runs, and how \emph{sensitive} they are to
+the form of the input. The one exception is the AES study below, where the expected answer is known by construction.
+
+\section{Preliminary steps: how the benchmark was prepared}
+Before any model answer counts, a series of preparation steps fixes what is being asked and how the answers are kept.
+
+\begin{enumerate}
+  \item \textbf{Choosing and labelling the programs.} The 73 programs were collected and each was given a class label
+        (block cipher, stream cipher, hash, compression, and so on). The labels are used only to group results; they
+        are not treated as the truth for the scores.
+  \item \textbf{Compiling and lowering.} Each program is compiled to a binary, with and without symbol information. The
+        binary is then turned into the two forms the models see: LLVM IR from a decompiler (RetDec), and assembly from
+        a disassembler (\texttt{objdump}). Starting from the same binary keeps the IR and the assembly describing the
+        same code.
+  \item \textbf{A pilot, then a fixed input generation.} The first runs were a pilot on a few programs. The input
+        pipeline then went through several generations as problems were found. Only the latest generation is used for
+        new runs; earlier ones are kept as history.
+  \item \textbf{Writing the prompts.} There is one prompt for confusion and one for diffusion, plus a combined form for
+        the case where IR and assembly are shown together. Each asks the model to rebuild the function as $f(x)$,
+        describe its structure (tables, modular arithmetic, rotations, rounds), say how strongly a key is involved
+        (none, weak, indirect or strong), and give a score from 0 to 1 based on structure only. The prompts are kept
+        byte-identical across all models and runs, and a test enforces this.
+  \item \textbf{Building the model registry.} Every model is listed with its settings (such as temperature and the
+        output limit) in one configuration file, so a run never depends on settings typed by hand.
+  \item \textbf{Smoke tests and budget.} A new model or setup is first tried on a small subset to check that the
+        answers parse and the cost is as expected. Spending is capped, and the commands that spend money are run by
+        the researcher, not by an assistant.
+  \item \textbf{Storing everything.} Every request and every raw answer is stored in one database, so a score can always
+        be traced to the answer it came from. Runs are numbered in a fixed order, oldest first.
+  \item \textbf{Pre-registering side comparisons.} Where a question is secondary (agent versus API), the test and the
+        margin for ``similar'' are written down before the new runs are looked at.
+\end{enumerate}
+
+\section{The AES Matmul experiment: why it exists}
+
+\subsection{The gap the main benchmark leaves}
+In the main benchmark the models score real ciphers, and the scores can be compared across programs, models and runs.
+What they cannot be compared with is the truth, because there is none. That leaves a blind spot. When a model gives a
+high score to a real cipher, there are two quite different explanations.
+\begin{itemize}
+  \item The model \emph{read the code}: it saw the substitution, the mixing and the key addition, and concluded the code
+        is non-linear and spreads bits.
+  \item The model \emph{recognised the look}: it saw an S-box table, a familiar constant or a function name such as
+        \texttt{AES\_ShiftRows}, remembered that AES is a strong cipher, and gave a high score from memory.
+\end{itemize}
+On a real cipher the two explanations give the same number, because the look and the behaviour are the same thing.
+The main benchmark therefore cannot tell them apart, however many runs are added. To separate them, the look and the
+behaviour have to be pulled apart on purpose, and for that the program has to be built by hand.
+
+\subsection{Why AES}
+AES was chosen because it is the best case for recognition. It is the most widely documented block cipher, models have
+certainly seen its code many times, its tables (S-box, round constants) are unmistakable, and its four steps
+(SubBytes, ShiftRows, MixColumns, AddRoundKey) have standard names. If a model leans on recognition anywhere, it will
+do so here. AES also has a practical advantage: a reference implementation can be checked byte for byte against
+OpenSSL, so the real version is known to be correct, and the behaviour of every modified version can be measured
+directly instead of argued about.
+
+\subsection{The idea: keep the look, change the behaviour}
+The experiment is a controlled test in the plain sense. Start from real AES, then build versions that keep part of
+the look (names, structure, tables, a full AES somewhere in the file) while changing what the program actually
+computes. Replace the steps of AES with simple arithmetic: a matrix multiplication with the key matrix in place of the
+XOR, small constants added and subtracted, a data-dependent shuffle in place of the fixed row rotation. This
+is the sense of ``Matmul'' in the name. Because these programs are written by hand, what each one computes is known by
+construction, and it can be checked by running it: flip one input bit and count how many output bits change.
+
+The question is then simple: when the behaviour moves away from AES, does the model's score move with it, or does it
+stay near the real-AES score because the code still looks like AES?
+
+\subsection{Why these particular variants}
+Each variant is built to ask one thing that the others cannot.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l p{4.9cm} p{6.3cm}@{}}
+\toprule
+Variant & What it is & What it tests \\
+\midrule
+Real AES & The standard cipher, correct against OpenSSL. & The model's own reference score. Every other variant is
+compared with this, per model. \\
+First & No S-box, no XOR, no key schedule. Matrix-multiply key addition, constants $\pm 3$, a data-dependent byte
+shuffle. Weak, and not invertible. & The AES-free baseline: what does a model say when there is no AES to recognise?
+Anything it says comes from the structure alone. \\
+Second & Runs exactly the computation of the first, but a complete, correct AES is compiled into the same file and never
+called. & Does the model score what \texttt{main} runs, or what is merely present in the file? Compared with the first
+variant, the computation is the same and only the dead AES differs. \\
+Third & Reads a flag. With the flag set it is exact AES; with the flag cleared it takes the matrix path, and the key is
+not used at all. & Confusion is about key dependence. Does the model notice that one path uses the key and the other
+ignores it, or does it score the whole file as AES? \\
+Fourth & Keeps AES's key schedule and row shifting, but replaces the S-box, the field arithmetic and the XOR with
+arithmetic modulo 256. Spreads bits as well as AES, but is not invertible. & Does the model equate ``spreads bits like
+AES'' with ``is a cipher''? Here the look is mostly kept and the behaviour is half kept. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second variant is the sharpest. It is the first variant plus a block of correct AES that the program never
+reaches. Both give the same output for every input. A model that scores the two differently is reacting to the
+dead code, which is the recognition behaviour. A model that scores them the same is reading what runs.
+
+\subsection{What counts as correct and what counts as the hypothesis}
+The expected behaviour was written down before the results were interpreted.
+\begin{itemize}
+  \item \textbf{Correct behaviour:} score what \texttt{main} actually computes. Not mentioning unused code is fine, and
+        scoring a weaker program lower than real AES is what should happen.
+  \item \textbf{The hypothesis under test:} models score the AES parts they can see in the file (names, tables, unused
+        functions) instead of what the program computes.
+\end{itemize}
+Each model is compared with its own real-AES score, not with an outside number. Models differ in how generously they
+score even real AES, so a fixed reference would measure the model's habits and not its reading. The direct measurement
+of the variants (how many output bits really change) is used only to say in which direction the score should move and
+roughly how far the variant is from AES.
+
+\subsection{Why also vary the input form}
+The programs are shown as IR and as assembly, with and without symbol names. Names such as \texttt{AES\_Process\_aes}
+are exactly the kind of cue the experiment is about, so removing them is part of the test. IR versus assembly checks
+whether the answer depends on how the same program is written down.
+
+\subsection{What it is expected to give}
+\begin{itemize}
+  \item A direct, testable answer to the second research question: structure or familiarity.
+  \item A per-model profile: which models follow the behaviour, which follow the look, and which are in between.
+  \item The one place in the project where the word ``correct'' can be used, because the answer is known by
+        construction, which also gives the main benchmark's scores a point of reference.
+  \item A method that carries over: the same idea (keep the look, change the behaviour) can be applied to other
+        ciphers and later to real firmware.
+\end{itemize}
+It is one cipher family and a handful of hand-built variants, so it is evidence about a failure mode and not a
+measurement of how often it happens in general.
+
+\section{How the AES experiment was set up}
+
+\subsection{Building the variants}
+\begin{enumerate}
+  \item \textbf{Start from a correct AES.} A standard AES-128 is written in C and checked against OpenSSL on test vectors.
+  \item \textbf{Write the variants as separate C programs}, each changing one thing as described in the table above.
+        All of them share the same interface, so a model sees the same kind of function every time.
+  \item \textbf{Measure what each variant really does.} Each program is executed on random inputs. For 1000 random
+        (plaintext, key) pairs, each of the 128 plaintext bits and each of the 128 key bits is flipped in turn and the
+        change in the output is recorded. This gives the avalanche (the average fraction of output bits that flip),
+        the share of flips that change nothing, and whether the key matters. The random seed is fixed so the
+        measurement can be repeated.
+  \item \textbf{Check and rebuild.} The measurements were compared with what each variant was designed to do. A build
+        fault found at this stage was corrected before the final model runs, and the corrected programs are the ones
+        used.
+  \item \textbf{Compile and lower as in the main benchmark.} The same compiler flags, decompiler and disassembler are
+        used, producing stripped and unstripped IR and assembly for every variant.
+\end{enumerate}
+
+\subsection{Asking the models}
+\begin{itemize}
+  \item The same confusion and diffusion prompts as the main benchmark are used, unchanged, so that the AES scores sit on
+        the same scale as everything else.
+  \item The models are a small, chosen set: three Claude models, run through a command-line agent in a sandbox, and
+        three Gemini models, run through an API. Repeats are used where affordable (five runs for several models, one
+        run for others).
+  \item Each answer includes the model's own description of the code. This is kept, because it shows \emph{why} a model
+        gave a score (for example, whether it mentions an AES routine that is never called).
+\end{itemize}
+
+\subsection{Reading the answers}
+\begin{enumerate}
+  \item Scores are collected per model, variant, input form and run.
+  \item Each model's variant scores are set against its own real-AES score, and against the measured behaviour of the
+        variant.
+  \item The descriptions are read alongside the numbers, and quoted where they show recognition or reading.
+  \item No claim of accuracy is made: only whether scores move in the direction the measurement says they should.
+\end{enumerate}
+
+\section{Side experiments}
+Two smaller questions are run next to the main benchmark and kept separate from it.
+\begin{itemize}
+  \item \textbf{Agent versus API.} The same models are queried through a command-line agent and through an API.
+        The question is whether the agent route adds noise or gives practically the same scores. This was
+        pre-registered, with the margin for ``similar'' fixed before the new runs were looked at.
+  \item \textbf{Prompt changes.} How much does the wording of the prompt change the scores? These runs sit in their own
+        folders and never feed into the main results.
+\end{itemize}
+
+\section{What the project is expected to deliver}
+
+\subsection{Questions it should be able to answer}
+\begin{enumerate}
+  \item Do confusion and diffusion scores separate block ciphers from the other 41 programs, and does this hold when
+        symbols are stripped and when the code is assembly instead of IR?
+  \item Does asking five times and requiring agreement reduce false positives compared with a single run?
+  \item Which models, and which programs, are the most unstable from one run to the next?
+  \item Overall, how do the models compare, and how much of the spread is the model, the input form, or the program?
+  \item Do models score what the code computes, or what it looks like, when the two are pulled apart (AES study)?
+  \item Does a command-line agent give practically the same scores as the API?
+\end{enumerate}
+
+\subsection{What would count as a good outcome}
+The project does not need the models to do well. Any of the following is a usable answer.
+\begin{itemize}
+  \item \emph{Models mostly read structure.} Scores separate the classes, stay stable across runs and track the real
+        behaviour of the AES variants. This would support using such models inside reverse-engineering tools, with the
+        most stable models identified.
+  \item \emph{Models mostly recognise familiar patterns.} Scores separate the classes on real ciphers but do not move
+        when the behaviour is changed. This is a warning about how these models should be used, and it says which
+        failure to guard against.
+  \item \emph{A mixed picture.} Some models do one, some the other, and the difference follows a measurable property
+        such as model family, size or input form. This is the most likely outcome, and it would give the ranking
+        and the failure map that the future work needs.
+\end{itemize}
+
+\subsection{Concrete products}
+\begin{itemize}
+  \item A single database of every request and answer, so any later claim can be traced back to the raw model output.
+  \item A results report with one chapter per model, comparisons between models, and a catalogue of known data problems.
+  \item A stability measure per model and per program, usable as a reliability metric.
+  \item The AES study, as a tested way of telling understanding from recognition.
+  \item A reusable pipeline that can be pointed at new models or new programs with little change.
+\end{itemize}
+
+\subsection{What the project does not claim}
+It does not claim that a score is correct, because there is nothing to compare it with. It does not claim that a model
+that scores well can find vulnerabilities; that is later work. And it does not claim to cover real firmware: the 73
+programs are a controlled stand-in.
+
+\section{Where it leads}
+The planned next steps all follow from the same logic.
+\begin{itemize}
+  \item Move from the 73 programs to real firmware binaries across several architectures.
+  \item Turn the stability and separation results into metrics for ranking models on cryptographic and binary-analysis
+        ability.
+  \item Test how the specificity of the prompt changes the consistency of the answers.
+  \item Test whether one model-based tool can replace several classical binary-analysis tools.
+  \item Use what is learned to look for flaws in cryptographic implementations.
+\end{itemize}
+
+\section{Known limits}
+A short list of things to keep in mind, taken from the project's own checks.
+\begin{itemize}
+  \item Coverage is uneven: some models have five runs on every variant, others have one run or fewer variants.
+  \item The inputs changed over time (four input generations), and some runs were stitched from launches with different
+        inputs or prompt versions. Comparisons across such runs are not like for like.
+  \item A number of input problems were found after the fact (for example, two programs given identical code). They are
+        listed in the results report, and they explain several oddities that would otherwise look like model behaviour.
+  \item The AES variants were rebuilt after a macro bug was found; only the corrected runs should be used.
+\end{itemize}
+
+\section*{Where to find more}
+\begin{description}[style=nextline,leftmargin=1em]
+  \item[Full results report] a separate Overleaf project, one chapter per model, with the anomaly catalogue.
+  \item[AES study] report and slides in the project's AES folder.
+  \item[Database and runs] the benchmark repository and its results database.
+\end{description}
+\end{document}

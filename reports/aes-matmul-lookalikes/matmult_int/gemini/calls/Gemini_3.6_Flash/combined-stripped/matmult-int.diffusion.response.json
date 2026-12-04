@@ -1,0 +1,93 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing Function Logic**\n\nI'm currently focused on dissecting the logic of `function_13c0` (or `FUN_000013c0`). I'm trying to see if there is any evidence of structural diffusion. I need to understand this function.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Unveiling PRNG Structure**\n\nI've determined `function_13c0` employs a Linear Congruential Generator (LCG) to populate memory buffers. My focus now is on confirming the presence or absence of multi-variable diffusion. The key lies in understanding how the single state variable, `%rax`, is updated. Specifically, the operation appears to be a standard LCG step: `X_{n+1} = (133 * X_n + 81) mod M` implemented with a magic constant. I need to know the specific modulo value.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Assessing Bit Diffusion**\n\nI'm now investigating the diffusion characteristics. My attention is drawn to the arithmetic mixing; namely, the `imul` and `add` instructions, which are a basic LCG step: (state * 133 + 81). The `imul` with a constant and the `shr` operation are critical for understanding how bits are spread across the state variable. It appears this spreads the state bits across the memory array. The state variable `rax` is crucial, being fed back into successive iterations, generating a cascading effect.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Quantifying Diffusion Properties**\n\nI've quantified the diffusion properties. My diffusion score is 0.55, indicating a \"MODERATE\" level of diffusion. I've also identified specific mixing operations: arithmetic mixing at 0x13e0, involving the state register %rax with constants 133 and 81, and linear mixing at 0x13f0 (more analysis to do). This information should help us understand the behavior. The multiplication and addition operations spread bits from lower to higher parts of the state.\n\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{"
+          },
+          {
+            "text": "\n  \"diffusion_score\": 0.55,\n  \"diffusion_level\": \"MODERATE\","
+          },
+          {
+            "text": "\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      "
+          },
+          {
+            "text": "\"location\": \"0x13e0\",\n      \"what\": \"%rax state register with constants 13"
+          },
+          {
+            "text": "3 and 81\",\n      \"spread\": \"Multiplication and addition mix lower state bits into higher bits during"
+          },
+          {
+            "text": " linear congruential step\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"0"
+          },
+          {
+            "text": "x13f0\",\n      \"what\": \"%rax register with magic constant 0x103114"
+          },
+          {
+            "text": "c7 and right shift 41\",\n      \"spread\": \"Multiplies and shifts right by 41"
+          },
+          {
+            "text": " bits, spreading high-order product bits downward\"\n    },\n    {\n      \"type\": \"cascade\",\n      \""
+          },
+          {
+            "text": "location\": \"dec_label_pc_13e0\",\n      \"what\": \"Updated %rax register fed sequentially"
+          },
+          {
+            "text": " into next loop iteration\",\n      \"spread\": \"Iterative feedback diffuses bit changes across successive written array elements\"\n    }\n  "
+          },
+          {
+            "text": "],\n  \"metrics\": {\n    \"inputs_per_output\": \"few(1-2)\",\n"
+          },
+          {
+            "text": "    \"outputs_per_input\": \"several(3-5)\",\n    \"stages\": 2\n  "
+          },
+          {
+            "text": "},\n  \"summary\": \"Function implements an LCG array initialization loop, diffusing state bits across iterations via sequential multiplication"
+          },
+          {
+            "text": ", addition, and magic-constant division.\"\n}\n```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "EtYxCtMxAWkUfRNw0Pjm2w8+QWzan4+sYiuR7yV/ZiCbB7zUpp/zU0uNSOA/P8m4rNaeU/6iHhJPME7LziNImvbZXh6KTasq/nbl61Zg1bp3k3q79O8LTdCXv/xuJKl51cPjj6CH91cjZyaUnrUmYu+/m3XC3cjy3z7nmzzqaw8CpG4zIVele+ul36x+XEvFRt4fIGaavrTyMonqJpXLbqVok8zkc6iTp3mCnP5Nortc8h3zI1MY0QUYj+zGupW0mqg7h7yGsewfDBiT+WuLCVTPSdJUszTrCo0OQGLd8/g8yWwRu4VxUdafCohylErhzGzOWXojdkqYBt0MhNw8F7K9nW/1ORDDhx1WAv1keaKbOKIbZD14HyQmoU7r206yN2hAW+jlLr3acvebR8swm7aNd3WbiHFp4nJpryhhV1DY+x2CFjymQUFbL3iqN6rIeokwUzeEPp74razWKuDRXXC3s3UY83cEiNb2fDlgwdrX9Pxvt4oS5j5iH6w6BCrtx8ncNjTLyreqlo1N8QjoSRrPQJf0aj7nMws/E+hTGToNVpBmTJMsQdf1K31mtWrCyBuMF0ms072ai7+u0zzahsZVxKtv5FhV2ZqKRoXwMyoZfMZUUBSoUmv5waLLeS1bYsc8ouIjiaeYNjSRd+DwQ73ErOhVmhN1yqUCep9PuU9vMV8YGE/jMwz4Y78y3CO2BfTqqvQ20QuJ42Oi2on4dc3lTERZofmAU6TJsxNHOXY7GyfWF9eGNaO6//1TLUhnu9wllSQCoiob1NPkqmbO8T4QcpojpevM1/OyxH1TnXc/qE1JDxKLMfOB+5brnr6DjWisXsyu0kQ6Ko/4JCfBA8/VwBFvehYYF9e55cB6kX0dSCylC5BWujuAQR6HSD/27S4BKirRMmi/c76ChzI3d9I+nxf9RL/T3gxb8q+B2XCxkSCxMvIpfxf3/7yri5+MB4naMWAhPCfHDFW/+1Gx7CdbL4qEF1jlPI1xJbzUc05VmyEaPLaSK5UN2pR52hrrnC03dnguhiSMTDVg2zBDpLI6KeMsVxPD3BMIcFX5acFXXiikk66OT0Q7mMgCb6WAk+d2yTOvb83XdRQBxAsYTBkkD1PW6ABcSVxSx+c04ARJ0JCQ4FLfhPdnfY+jRdZUqdNHzyqYHN1j1K2PGi72sC2mNYjkIkyP7nUDwKHbCtQDMjQj8i5NfJAbC5g263gvTTO/BS+Y+OsU+drvFqsnp73t/tX9mYpkU6k1FpZtSfd3jA8od6eVYhTzSQO7GXxxEsMAGd9t5/rofLi2+x8ma1A7IEVP2zex37l7D1iqDdkDboWEfbXTLQLhF3GAfBq4NkFQLaeSPC0dNSp5gYRu9K4mbVm/n+5xXrb1KyLIiaeMXe3tJES6evgcUprJp8xwxs3XPFxUL0zOJXjINYuzPJseVdEgEhZjcxPl2fdMPXeTn+daQ4xE7EIQQ9tkcdmWJVg5cjIc77ZpqFxajf/Vna7p68E6KgNmLfiS+g6BUUgutbvIUkB82lXSAEpxJokUObiZot1N3ygQ3UMU/+K//xR1pm2/FQnepgunYzpMYjKbZkypsOw230IVGCG9gRc4NzAdLbxKJMGjTYFgh+Eyb4NtxQEXb61jGM+0E+MRI1pPxozPmpRzbxnvcISTaL05s/pKI49WAi8wONNb2qQhb1KcIuEtxaQXhMW9y6NypOnxjFIpwOGHm1KlUGnE4W8YgkZUaUgv48dl8vKibHsRcbT64yZ4qlydhWQY6qvTajxcD3Znr47IiKokbBKedExQ+nkNMnRbxx96c3+uxExem8pxii77YlFliRMn6oWstBu4Ylelz334qeqX1nY2jh5vxcaGuAhDyeNxdSdmAEukNSAoFeOGxnEMhlKAO4uYSpuD0K9dIFJ44WCG0bhX8QCog4P4NGrzUxTjMoh6i/cUlQW2t3p0sP4neM3LOOK7hwqfJhuf0bwrT/zikUW/69xJnxlZvcQfusISJ+TeTsQm8DPCrXF6pPGAOA/TNBDngHDjQbG4uwvII1D0hPvqV06xd1UyM9Hs7qPezZbA675tN4j0V1FL4zkKvXcXG9N1BgK1kh1dFpOcUf8QeqY/zpheRbk97Yj3Owr3sA9DH6j8xFwBqAHAOuervCyrfX2fXfu1oSEIniOljKaXd1zMHULIFzviEMgpbopYrMSZx/rt2Hf0Hucpmuz/06kHQz0GJ1yivTVMKLvNqhORrWxVUIU/ecKHhA+/coZeDDH5wAwvhh0s19scn1i4biPZG+TBLIrtOUz7oRVauXPv4JOIT1nNEENIluI6PQl6Sy99v56Qc7AsctJGedSsJe/3llN8AxmBbaHCQHOpwELZzHhEcRExjikcxZlaEgxpovjvrPeNf/wH1QGdGX93L2ctn8rW/bEtEzM0cYV7eJ2SwsItRbg0uG4sDgWYGLKPyaF2tDSlISVZd6upS38PGe/lx18tW/OmsmH7aOIuzmpYOCjqYXruqP012xGf4NkM8wXEtLroulkhH5b6D3OuXRp6ZR0y/ibu3v8gfOYX3UiHyDVP9t2WMSOKI+CCxAdH8aaEYpQAEwO91Jy4d7ZGTmUNXtU6rzebje7C1dRcG3V5xfU/juE0ObTV1vlw5xhttJtv+LP+CTWOrt3Vt/vqn3IdsBI53ArjaEFIXI6ak21Nwu/4O+yynBJKhULdPA8ZX2Jmb03nQPWQL9hHAjv35Qyqt5Woz1ft35zBDT68lmMf8tqeLPkDAEq8NLc3NiVcKGKyY6Uo+AJekpneraAaWirS+jCOxQGuyFPrzWkfvE8j7G+/7XzQNkds1/DCiirGVsemrbKVQnc943ZkG7MtPu83k8CG8zaVGbnHta6EJAgRV4odB/6PHtOzOLYMWhUErT6z3Mgo4ai6GGRjsNTnQ6nAmWmEE1zw6txZA4+JfTlsA8UThJvu/+rexBd985dtov7tdAcFMniMlMR+FGYgd6pcAGfuITxj8Dfha6esdGvkAZLiGa2/ZNLiyNPabSF5U/P80dJkpTzUYN3G73wDaKleWu6uudlT7XqES8WOyAtR5bFEVfB8+XA0QE3vAqfRfv/mQxKB8WLSMcQetkouu5LY7DGxm0GeihXXuRMhd8uHovZtQPp8MN8B+gECez/6zqswGUtvEZ67uTxpV5a/4zEtUv2NKj5eAXCYk+dKuXt89ejDv7OtyTvoJssOvGhqOT6dBCf/emXKZW+Ij7nfWalBPuhaoskVT5kFaZwnvEztnIM3JQN5/4/xODpZNGRIqeIHvwZEO/j/KZYL86+kq7i4RIuVFvysgdancZslWZEOTXTFbDqWY7VI1ZQDXINarZogIh9n1XPwcGb5/+VVsGycQvjrNdXq2O8lPIHpfdJA+SKaV9FU4x+f9HQdyT0eM4GmWbHiom02HvIqdIdsYFpk2DsVx8NKS9dHnAXc28IGwpbcbRMBa8YLywW+kSqVDIfCIOjGoEe9dIydhIrt/Vf9oouiCdhTBJX9ZBDHE0X9CoWPpVbwQP1LfECMWHCH0VVkmNI8mFli7hVC/jqXIDyL65y5tJyuNNPlMeSmv1/x+2OwOjVUxR9lld8Ita/9av2jOskB5yDlCY9r5THaJam8+e0iBr7CmgavOuu/mOLDV6LDJmwNM9v0WxLY3nZVdvqckKBwqIWsCxedGb3clfF4oqI3i1SWY8ZQptTS81dd+zBkGZMs64MSA829+P8C0kErhEMC6DACwQm1w7ffhy9b8FKIm+M9vfF5g9HJ/ijCQfpdsY9SvHxmVbSo5aKw1rXzocvfVpB8Fyl8dSOeET+BlTH6pmWyr2QESFDY1TqXR+eAgje129aELzM2/N99DqnglYwZcxR09pyLUqqdatbOGWEWwNV1XG7IacPPIkwZZGykC4+DBPFu+aN18RLRIePuWq6qYgWFOY5FSZFLfG4R3B7PuLOvKNw3sMTAmxGimDZW0ausc+Ksb6+ZMVvcRZwKNyn43kLnIJdQpvicbBbvdfPteJ6viaADw1IyzaBgwzJ/qOmbfzupkSlbsAHi3KXI0G5sJApS+7cC2k180kxJnE74EMvhyPr8pqhBp0QYdjzwfy+LJ4JpUz3/yqKuNajn4M2pdJ+/UOMDVPZwLG4HG4NJe+jSeJMpJJ5gdvlnBvZU7tubWwA8+xy1BXfgo5z6jhVT/eZ1Mb5LBiNwFjbI5cNWcxbcIExuCczStctIKZ1AnhNX/doNNnuZCTeDfdsbC822XWfD/KN5N28qfDerC/1Utx11FX/JgoVXEVy+7ubDaqN8zYfHTGUSW5GrCukiOZl8dRJY80Rdh+MGG5ccdh8Q+QCa4tF/Riy3M2ZjmTfvqLFLkI3IG88eDoL674o6xpUdd7KAk1jORMeJe+YBzsnirzxg0dT8t07uOs5xcnK5B4V51OkzKP9vqIsb2ftM27yYky2zVWlGUwS3FRhvNEBAOJ+HCXn+HB51HGRB1cLE4GB4jALPq7sHwsCJY2zZLLMN9fRjsyzLTEBKnSXuxWVFbIzY0IgOz+M9Cr9RVXZvtbM+C3SS+O+cy29KH5le+LKl3WefGN9jNns19EAHn6E6MtaeqFu/B6oWAI6+e9yrGmEMEMn0BiCWQEfvG6Dx6VweCWIC8bzglR7o2ihr9asj/p6mUmbPLSXrLkodb/R8g6m6MfTMWiw1Q3cP1TkRyTy7u0YSF9sgcj1OHCE6P1lPT2doKQz87tHF2yOA+3FqKXVQym4jIzEIqNK1zCarGODutPECXvpGdy+K6USypHBUYhdArqiBsKe7ywbElp63qDqKcbhm16aC/52FU5V6g1NPzDTYGCtAncAHhcNoVXUm4OKpsw05d52PF/WyTgzYC+Bs/sn9GfbVJbAd24bmiREq+ud3H/A8e/DRtUTmV7UNc+6APTKE7ptFmO50HHMz/kqMTlfBCE5D5erwBPc2ae8eB6CazWTJJbWMFEUfw1tIa4DHKpduwFyghqsMid2b07CW9iGSmyvzHfiFEdk44ZKLR4fpvgNhG3pH8LxS1VVMlHLQJGVKhymVnRksBVZPdU28P+iDenHZ2eW/sri0np58EIC/F51NUs8JbWK0Q3gtDc4PCQzIfj/1dgFod+AY6bSH4YOHRDYkm1fb6PRFOQln3VJbzOVLM1ysH5fjKa5LeZFZL9fGM3AUCTDarnnfO8xSrpO+RdOHOjlnkddy46ByLRMq6vxXbSl+EkE/T8WdVAOLpSMeat1v75gNzyoAaT96Dftu/lFKfEHhupjWcPeSMTfeNAcRYigSzlIU0BA7BYwU5hsMKbAQtlGakdO7+JV/Dfvt50kfe8viVdHAkfngJ8AvaVrYJikOcwlSy1prAxiZpVV0ZUKYQUWR/aAeH97o40NAy7U3hbRvofi4v2GUZu8BcoyueNa2baN9gGGzcXEbth0NYeqNNipdIkPnTRq6tzfEt+GklgeLs8VZ/pgSWbfTXn9Rs5hCouzlWErl3D1YIJv9kC67MJ+BlPkpKDlpDlk2TEKP3E9f1zkboYf4jqEbXJdmHO68z6NSUNUf+3ULOFGerVFJOjwoQgR+OAO1kazG3NWryY1bTgkNE+nQ+oboVUPbTi545w979wXQtqhEPawIkZR46U34STrNlgoAfeoBWC4oXUiKTZox64DDEd+0qDK2nzQmzpGiIQQXCyfvnCvyuxEOBDGL5/nsCsDvEoeF68NNMD7qFj/vN5/ZlgwLpkKjk4QYhmlGEBco93NFQCnmh1u3fvapZEjRyiMIevBMijvXZ4ZmV5A9DOxXdiMMqo5ZUugYIeSoNd9LtgdfWFlihBc+9krH2awBjW8Q8msbqx2pTXuvc0zZxN5IZkh49yyyRk7ricGwjysApq1cIaM7hrSxSl4dpXSGGKqzq62myvjCzmdwmnpMDdV/hDHDpu6/9pklAN2gtXixpdRHHaX19WnMfiM3I8564S6UIh36+jFUip4s/YEDQKDqqYTpf3lokwIkU+yTrWTITlOwYA+d1heYULgfXHWDaq69m+6YiN5eKGC1+lQEOe2IgxB8mHRQfXYiSdqhFWXyY3G1nfIImPTs3wg9S0U+dWpiBK0L3yv0GppBKeEiUIokKZhKCBo8/rQfjIh0H9vx9YGBEzgBJYD9Opv6VahzBZsE21kkPClCNerRVqQZ6jFmePjzO9VB9Agf/MgmrIQEHFMl1xoPJv2oVY2TjqsBBcAR6DZxBxxMdQUuh+gIW+PfScWAaWJhcRqH2qrR9d9wqTsa+csdx4vrludiojFQPGE5u5euTTuvQWunL5RUOc07PsV2giPpKa7v7Vsqky3gGXwsubn9c35mj1bu0jfYSzwNRr2nsI1/K4WprJZW5MkHe0jXlA/AGheZFHpnBNhjiXzvlwvVdK4rvFHCkbk/tIPW7n5uKdT3cXTTFUfCi1et1TwrAlhc0Q6Hj27XfrKjEQnRZCRpEGX7HaR2GuvwPWFR9eCT9y7VnCQtfbyT34GK31S2yQDrv+Yfh0rS9DZPcL+7M/qp/M3LCMJ6XzCRXnbEkjlRCBvs2I/VklrI/njT2kar/xW3wYBJ16w2sS2qKvsztMO0kVAZkEmVjlX9ZpuduybAAwS6DILKdlo4D4yrvJE1nbdEREQf09W9lagYDsKVu/zoChL15ztWAFEenb62Ral6BNVrkZT47z54NqmQh0ImNhWC6Tqd/zhKIP3e8tuxiMPgYB/AW4juIauq4z1f6KOuv5Zt7amy+/LajBbCfHjSXaxOr/HOHH+mjeBClPGDNtDd6EI7u4KEEjcpvfdsjwZRzd29TPc2kM18wzDk6y0LbMPyw5ph/oGYSfe/wWnuEMY3+jeE+1hW7J3OcuOA+qjPXRNFIegt7fpZTBliXozeybLsv94RxnskpAsEDo9Su+3uSjojXLya6dfn+L6h0nlWCOGzpjno+WmZ9kcVPsz0P0c7xV6qXbp/ZUENjutOFk3EybUivejNul/8ig+b80teDUt12V//bG2N77bcAh/C6kg8l5vM3gwToaG1scGP8iDQa/AgYRnE+12E79x+rBJdkeI/aG+wuLkRZ/h2dNeK9z4XrzEMuj+DZ7PXtQuLq4/LDF81Fu/uVgOURBIC4se5G6F7NkV6DO+RV6SeRUV9Bgnk1sEWLQWHlHyZiAt0m6+6N4GdGuRIipEEM7jjLVw9PSMtA30W7hDYwg2Ekb032uSowV18gPGa0VpdHWgFAfNZfT72GrnvRorl8RfNMSNip6jyNVBNSrr7hue1dmfD67qt0p0DRnzsyldi9Tg7VR6eLLFTt5yXMMgeh9aafO83RLI8tqZzE6VoGVl3TdVK5H9uny3A+kNkYDoYeIuRoMY2PqtF5abemUKkSeyZ2MN1Mqh2Q+5BCQd+JJuUUhQaLnwcM41cUVjPrFL+3Ab5rL+ewO+hJxj8t/E78nH+kXrRQLU+vCGd/fV4kRsZInBsn3BFy5kyRJy4q/V2FcXLjs7jSqZWdaU4RPBBHxDmZxnfUORv3xym3ridQdP9klVeBblXJRMcldrPOVqF8SgRzChKYd51Ki1y8SqqCC+gcGsAcG5RtXlWX1HSLDOCzEFFW2vvEhdSKcKbNvy5mPXrIBhqNXIyo4uOb7+wqWWcAEtK5yPfCuUZoHwtHZA8OA5nXS1NbcwjGxWOSBYs42x/QEiSTTd2ncf/kigWTgX1QNtZGrsHFzGJe0ovGTGoUFw+kCweqMlpqg7UWChzWyI1MRwn8Vy+If4jnyOa8/VZ0HawbvtN8KDK2HUX/9RfcMtpGph8wH4bDIoyDtEBKE9/7WGLUMQak+qgiL/Ze5cCqG69IU1vtZRKrukR3z54LIrJ29EwBJzsNPeOgVnrimXVM2jBmDwO0WbsW0JIozITsoULjnuhP2BAvqMyTpX9QbBUJ1N6f6+pSVr0mEiS6HoRVIsNBlRDugUjMjETxWE5WPclLVv7s/Z4ig5K6TLoJRCFfz6zZOr5ykIyGNycpydO5UH/8OWf6AfFf8Ev4J09iyILmrweUtQlcSg2YlM1DtXt/rAhzAQKwfMlimtZDzc016RhUVyjRPqSI2JVQkL6XbwDPVYeqNQe14r/UgQi5FYjh4lXviK5Pcgrk/3C9gmD6XQyUFoIA9s4knzFO8eKBIA/J2P6bUp2/dBUohCX2Nr9jJXHd7X2/O/8cvXwQlulSAyZnJ8uwZ5+RWbGX3ZsVYoIi+CwEgSp4Ks8ZiOyAi+OEVhAYgdgU/SIoO8NgFdbbP+tK/ngFOTIa6s83qcXcs6mkpCO+slGSVXdiirPH7bCxnIN5Jdwni/BwQcQ5pDuDCx3Q/ZTmdUKr3vvvVpPtXwHhP8iU1J3AMGcvfcr2vK2ydM0Y8qqQc5XPar9g5bIn/+8Y97uQjkvhcvY4qQnLbznsIvocwIorxMQGa65n4AaXLNkHaFpQFpX6YnPhKjV+PQ40NEXnuQK9pmcijqJPwmoVICxaGOKNNO62u6XrmZbRGqnZrtLNw=="
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 4373,
+    "candidatesTokenCount": 347,
+    "totalTokenCount": 6312,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4373
+      }
+    ],
+    "thoughtsTokenCount": 1592,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "E_QCa4ffBYSM694Pv9CK-Ak"
+}

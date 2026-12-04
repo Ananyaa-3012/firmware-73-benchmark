@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "combined-unstripped",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "fad187dd078c681a9c4f5c4093d27ad82d7ce1899d7f77d81f86c3adf3384ed3",
+  "prompt_chars": 9440,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.78,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"0x1249\",\n      \"what\": \"%rbp and %rsi via imul\",\n      \"spread\": \"Multiplies row and column elements, spreading input bits across higher-order product bits.\"\n    },\n    {\n      \"type\": \"linear_mixing\",\n      \"location\": \"0x1254\",\n      \"what\": \"%r13 and %rsi via add\",\n      \"spread\": \"Accumulates products across 20 inner iterations into each output matrix element.\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 2\n  },\n  \"summary\": \"Matrix multiplication combines 20-element vector pairs into each result cell, producing wide linear and arithmetic bit diffusion across outputs.\"\n}\n```",
+  "parsed": {
+    "score": 0.78,
+    "level": "STRONG",
+    "text": "Matrix multiplication combines 20-element vector pairs into each result cell, producing wide linear and arithmetic bit diffusion across outputs."
+  },
+  "usage": {
+    "promptTokenCount": 4106,
+    "candidatesTokenCount": 253,
+    "totalTokenCount": 5560,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4106
+      }
+    ],
+    "thoughtsTokenCount": 1201,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 116.5,
+  "key_var": "GEMINI_API_KEY_3",
+  "finished_at": "2026-11-23T05:14:34+00:00"
+}

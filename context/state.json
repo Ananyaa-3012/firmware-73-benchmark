@@ -2,6 +2,23 @@
   "stage": "uninitialized",
   "last_touched_skill": null,
   "completed_stages": [],
-  "checkpoint_approvals": {},
+  "checkpoint_approvals": {
+    "code-plan:sm4-md5-lookalikes": {
+      "artifact": "code/plans/sm4-md5-lookalikes.md",
+      "sha256": "3671b319b319c1f356be35c2d77c2b0e2bd4aea2f81b0ed2f9dd29c69b8a894b",
+      "approved_at": "2026-12-04T08:13:35+05:30",
+      "note": "",
+      "confirmed_via": "terminal",
+      "os_user": "ananyaa"
+    },
+    "spec:sm4-md5-lookalikes": {
+      "artifact": "experiments/sm4-md5-lookalikes/spec.md",
+      "sha256": "c2743ac77da28274f385ca55177c91f89e1f2f99a5a5b86c97a295407dd4f850",
+      "approved_at": "2026-12-04T08:13:23+05:30",
+      "note": "",
+      "confirmed_via": "terminal",
+      "os_user": "ananyaa"
+    }
+  },
   "open_loops": []
 }

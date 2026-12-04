@@ -1,0 +1,219 @@
+# 73-benchmark results textbook: knowledge-base (Phase 0) and report settings.
+kb:
+  db: /scratch/ananyaa/f73_kb/kb.sqlite
+  dir: /scratch/ananyaa/f73_kb
+  roots:
+    - /home/ananyaa/Research/firmware
+    - /scratch/ananyaa
+    - /home/ananyaa/research-projects/firmware-73-benchmark
+  skip_dirs: [.git, .venv, venv, __pycache__, node_modules, .ipynb_checkpoints, f73_kb]
+  # never opened (content), only stat'ed
+  never_read_names: [.env, gsheets_oauth_token.json]
+  never_read_dirs: [secrets]
+  never_read_prefixes: [client_secret_]
+  hash_max_bytes: 1073741824        # files above 1 GB: stat only, no hash
+  grep_max_bytes: 5242880           # relevance grep only on text files up to 5 MB
+  workers: 12
+  # bulk stores unrelated to the 73-benchmark results (firmware/malware corpora, Firmware_3K, model weights,
+  # Langfuse ClickHouse files): listed and stat'ed, not hashed or grepped
+  stat_only_kinds: [corpus, model_weights, langfuse_store]
+  min_keyword_len: 5                # algorithm names shorter than this are too ambiguous to grep
+  extra_keywords: [f73, firmware-73, Firmware_73, 73_benchmark, input_generation, genA, genB, genC, AES_Matmul]
+  algo_map: /home/ananyaa/Research/firmware/firmware-73-benchmark/data/raw/algo_map.json
+  model_aliases: /home/ananyaa/Research/firmware/firmware-73-benchmark/data/external/model_aliases.csv
+  drive:
+    python: /home/ananyaa/miniconda3/envs/research-pipeline/bin/python
+    token: /home/ananyaa/Research/firmware/firmware-73-benchmark/secrets/gsheets_oauth_token.json
+    root_id: 1fq56_-xhGCotut-V0IcJssD00Ndn7GK2
+    cache: /scratch/ananyaa/f73_kb/drive_cache
+    scopes: [https://www.googleapis.com/auth/drive.readonly]
+
+logs:
+  max_events_per_file: 20000        # per-file cap on stored event lines (counts are always complete)
+  # first match wins, so specific classes come before generic ones
+  classes:
+    api_402_credit: '\[API 402\]|exceed(s|ed)? (your )?available credits|insufficient credits|HTTP 402'
+    api_429_rate: '\[API 429\]|rate[_ ]limit|temporarily rate-limited|HTTP 429|Too Many Requests|quota'
+    usage_limit: '\[usage limit\]|usage limit|every account limited'
+    api_404: '\[API 404\]|HTTP 404|no endpoints'
+    api_400: '\[API 400\]|HTTP 400|Bad Request'
+    api_5xx: '\[API 5\d\d\]|HTTP 5\d\d|high demand|engine_overloaded|Service Unavailable|Bad Gateway|Gateway Timeout'
+    context_overflow: 'CONTEXT_OVERFLOW|context length|maximum context|context window|too many tokens|prompt is too long'
+    timeout: '\[TIMEOUT\]|timed? ?out|ReadTimeout|deadline exceeded'
+    parse_error: 'PARSE_ERROR|JSONDecodeError|could not parse|parse error|invalid json|missing fields'
+    # "refusal": null is part of every OpenAI-format response embedded in logs; only a non-null refusal counts
+    refusal: '"refusal":\s*"[^"]|\[refused\]|refused by|safety classifier|cyber safety|I (cannot|can.t|won.t) (assist|help) with'
+    truncation: 'truncat|finish_reason.{0,6}length|max_tokens reached|repetition loop'
+    retry: '\bretry|\bretrying|\bretried|backoff'
+    traceback: '^Traceback|Error:|Exception'
+    stopped: '\[stopped\]|cancelled|canceled|killed|SIGTERM'
+    warning: '\bWARN(ING)?\b'
+    error_other: '\bERROR\b|\[OTHER\]|failed'
+
+detect:
+  f73_db: /scratch/ananyaa/db/firmware-73-benchmark/f73.db
+  models_json: /home/ananyaa/Research/firmware/firmware-73-benchmark/configs/models.json
+  short_chars: 40                 # raw output shorter than this is flagged
+  long_quantile: 0.995            # per-model length quantile above which output is flagged as very long
+  cap_fraction: 0.97              # output tokens >= this fraction of the model's max_tokens -> cap hit
+  repetition: {window: 60, min_repeats: 8}
+  nonascii_fraction: 0.30
+  expected_keys:
+    confusion: [f_x, confusion_score, key_dependence_evidence, observed_patterns]
+    diffusion: [diffusion_score]
+  placeholder_regex: '<[a-z_ ]{3,40}>|\bTODO\b|\bexplanation here\b|\bstring\b"\s*[,}]|\.\.\."\s*[,}]|\bN/A\b|\blorem\b'
+  refusal_regex: "I (can.?t|cannot|won.?t|am unable to) (help|assist|provide|analy[sz]e)|I.m sorry, but|against (my|our) (policy|guidelines)"
+  # algorithm families named in an answer; an answer naming a family that is not the program's own is a candidate flag
+  families:
+    aes: '\bAES\b|Rijndael'
+    des: '\b3?DES\b|Triple[- ]DES|TDES|Data Encryption Standard'
+    blowfish: 'Blowfish'
+    twofish: 'Twofish'
+    serpent: 'Serpent'
+    camellia: 'Camellia'
+    cast: 'CAST-?128|CAST5'
+    idea: '\bIDEA\b'
+    rc2: '\bRC2\b'
+    rc4: '\bRC4\b|ARCFOUR'
+    rc5: '\bRC5\b'
+    rc6: '\bRC6\b'
+    tea: '\bX?TEA\b|XXTEA'
+    simon: '\bSimon\b'
+    speck: '\bSpeck\b'
+    present: '\bPRESENT\b'
+    chacha: 'ChaCha'
+    salsa: 'Salsa20'
+    rabbit: '\bRabbit\b'
+    hc256: 'HC-?256'
+    grain: '\bGrain\b'
+    sha1: 'SHA-?1\b'
+    sha256: 'SHA-?256|SHA-?2\b'
+    md5: '\bMD5\b'
+    whirlpool: 'Whirlpool'
+    crc: '\bCRC(-?32)?\b'
+    adler: 'Adler-?32'
+    deflate: 'DEFLATE|zlib|inflate'
+    huffman: 'Huffman'
+    lzw: '\bLZW\b|Lempel'
+    bzip2: 'bzip2|Burrows'
+    rsa: '\bRSA\b'
+    sm4: '\bSM4\b'
+    seed: '\bSEED\b'
+    gost: 'GOST'
+    noekeon: 'Noekeon'
+    threefish: 'Threefish'
+    prince: '\bPRINCE\b'
+    clefia: 'CLEFIA'
+    piccolo: 'Piccolo'
+    feistel: 'Feistel'
+  # extra own families beyond the program name itself
+  own_extra:
+    3des: [des, feistel]
+    des: [feistel]
+    nettle-aes: [aes]
+    aes_one_round: [aes]
+    nettle-sha256: [sha256]
+    md5sum: [md5]
+    firmware_rc4_encrypt_verse1: [rc4]
+    zlib: [deflate, adler, crc, huffman]
+    bzip2: [huffman, crc]
+    xtea: [tea, feistel]
+    tea: [feistel]
+    blowfish: [feistel]
+    twofish: [feistel]
+    camellia: [feistel]
+    cast128: [cast, feistel]
+    gost2: [gost, feistel]
+    simon128_128: [simon, feistel]
+    speck96_96: [speck]
+    piccolo_80: [piccolo, feistel]
+    clefia: [feistel]
+    sm4: [feistel]
+    seed: [feistel]
+    huffbench: [huffman]
+    RC5: [rc5]
+    RC6: [rc6]
+    RC2: [rc2]
+    kn_cipher: [feistel]
+    mcrypton_96keys_64plaintext: []
+
+parse:
+  harvest_index: /scratch/ananyaa/f73_build/index.sqlite
+  exts: [json, jsonl, csv, tsv, xlsx, xlsm, ipynb]
+  algo_keys: [algo, algorithm, filename, file, program, name, benchmark]
+  model_keys: [model_key, model, model_label, model_id, label, Model]
+  algo_suffixes: ['\.(ll|s|c|json)$', '_O3_(un)?stripped$', '_O[0-3]$', '_(un)?stripped$']
+
+tier2:
+  include_regex: '/Research/firmware/(firmware-73-benchmark|Firmware_73_Benchmark|Firmware_LLVM_IR|Firmware_73_ClaudeCLI_Sandbox[^/]*|Firmware_AES_Matmul|Firmware_3K_Benchmark|Firmware_Dataset_Paper|thesis|Survey_Paper|LLM_Scripts|Scripts|Dataset|Code_Analysis_Tool_Demo|Malware_Analysis_Tool_Demo)/|/research-projects/firmware-73-benchmark/|/scratch/ananyaa/(f73_build|f73_claude_cli_figures|token_estimate|Firmware_73_Benchmark_db_backups|Firmware_LLVM_IR)/|^/scratch/ananyaa/[^/]+$'
+  # vendored code, caches, raw answer dumps and rendered prompts are covered by scripts (detectors, kb_inputs)
+  exclude_regex: '/(tools|cache|hf_cache|ollama|\.pytest_cache|langfuse-skills|site-packages|node_modules|dist|build)/|/Firmware_73_Benchmark_raw_dumps/|/raw_dump_export/|/blinded(_aes)?/prompts/|/prompts_aes/|/73_benchmark/prompts/|/outputs(_aes)?/|/results(_aes)?/[^/]+/[^/]+/'
+  doc_ext: [md, txt, tex, rst, ipynb, html, bib, pdf, docx, pptx]
+  code_ext: [py, sh, yaml, yml, toml, cfg, ini, mk, makefile, dockerfile, j2, sql, js, ts, tsx]
+  config_name_regex: 'config|prompt|template|manifest|budget|models|alias|spec|plan|matrix|entry'
+  config_max_bytes: 200000
+  shard_chars: 300000               # ~75k tokens of text per reader agent
+
+inputs:
+  prose_min_words: 4                  # a prompt line with >= this many words and no code tokens is template prose
+  banner_regex: 'clang version|RetDec|retdec|ModuleID|source_filename|GCC: \(|Ghidra|objdump|file format'
+  no_callee_regex: 'Called functions: None'
+  input_title_regex: '(INPUT|CODE|PROGRAM|LLVM IR|ASSEMBLY|IR|ASM)( .*)?'
+  entry_regex: 'define [^@\n]*@([\w.$]+)\(|\n[0-9a-f]{6,} <([^>]+)>:'
+
+prompt_integrity:
+  placeholder_regex: '\{[A-Z][A-Z_]{3,}\}'
+  allowed_placeholders: []
+  entry_unknown_regex: 'Entry point: unknown|Entry function: unknown'
+  # code region: from the INPUT section start to the TASK / OUTPUT section
+  code_start_regex: '^INPUT\s*$'
+  code_end_regex: '^(TASK|OUTPUT FORMAT|MANDATORY|─{10,}\s*\nTASK)'
+  # lines that are part of the INPUT wrapper, not code
+  code_strip_regex: '^(- )?(Entry point|Entry function|Assembly|LLVM IR|IR|Called functions|Both blocks below.*|abstraction level.*)\s*:?.*$|^[─━]{10,}\s*$'
+  empty_code_chars: 40
+
+review:
+  judge_flags: [names_other_family, json_unparseable, blank_fields, placeholder, repetition_loop, very_long,
+                refusal_phrase, missing_keys, output_cap_hit]
+  take_all: [refusal_phrase, missing_keys, output_cap_hit]
+  per_cluster: 3
+  context_chars: 350            # around the other-family mention
+  head_chars: 1500
+  tail_chars: 600
+  shard_chars: 200000
+
+report:
+  python: /home/ananyaa/miniconda3/envs/firmware/bin/python     # needs pandas, matplotlib, jinja2
+  f73_db: /scratch/ananyaa/db/firmware-73-benchmark/f73.db
+  out_data: /home/ananyaa/research-projects/firmware-73-benchmark/reports/f73-benchmark/f73_textbook/data
+  overleaf_dir: /home/ananyaa/research-projects/firmware-73-benchmark/reports/f73-benchmark/f73_textbook/overleaf
+  algo_map: /home/ananyaa/Research/firmware/firmware-73-benchmark/data/raw/algo_map.json
+  model_aliases: /home/ananyaa/Research/firmware/firmware-73-benchmark/data/external/model_aliases.csv
+  models_json: /home/ananyaa/Research/firmware/firmware-73-benchmark/configs/models.json
+  gen_order: [gen0, genA, genB, genC, untagged]
+  gen_labels: {gen0: Pilot, genA: Early-lifted, genB: Clang-source, genC: RetDec-lifted, untagged: Untagged}
+  variant_order: [unstripped-ir, stripped-ir, unstripped-asm, stripped-asm, combined-unstripped, combined-stripped]
+  variant_labels: {unstripped-ir: Unstripped IR, stripped-ir: Stripped IR, unstripped-asm: Unstripped assembly,
+                   stripped-asm: Stripped assembly, combined-unstripped: Combined (IR + assembly) unstripped,
+                   combined-stripped: Combined (IR + assembly) stripped}
+  # program class groups from results.known_cipher_type
+  class_map: {Block Cipher: block, Stream Cipher: stream, Hashing: hash}
+  class_default: other
+  class_order: [block, stream, hash, other]
+  flip_threshold: 0.7            # a program "flips" when its run scores fall on both sides of this value
+  constant_mode_share: 0.8       # a cell is "near-constant" when one score value covers this share of answers
+  disagree_block_below: 0.5      # block cipher scored below this (run mean) is listed as disagreeing with its class
+  disagree_other_above: 0.85     # non-crypto ("other") program scored above this is listed
+  top_n: 5
+  errors_md: /home/ananyaa/research-projects/firmware-73-benchmark/reports/f73-benchmark/model_behaviour/experimental_errors.md
+  family_order: [Claude, DeepSeek, Gemini, Gemma, GPT, Kimi, Llama, Nemotron, Qwen]
+  family_rules: {claude: Claude, deepseek: DeepSeek, gemini: Gemini, legacy-gemini: Gemini, gemma: Gemma, gpt: GPT,
+                 kimi: Kimi, llama: Llama, nvidia: Nemotron, nemotron: Nemotron, qwen: Qwen}
+
+figures:
+  scatter_size: [3.6, 3.3]
+  marker_size: 3.5
+  timeline_width: 7.0
+  # colour-blind-safe (Okabe-Ito)
+  class_colors: {block: '#0072B2', stream: '#E69F00', hash: '#CC79A7', other: '#7F7F7F'}
+  gen_colors: {gen0: '#999999', genA: '#56B4E9', genB: '#009E73', genC: '#D55E00', untagged: '#000000'}

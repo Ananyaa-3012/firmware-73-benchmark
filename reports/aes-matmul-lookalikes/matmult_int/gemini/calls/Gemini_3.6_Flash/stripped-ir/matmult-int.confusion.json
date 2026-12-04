@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-ir",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "c842286854259adc3a7be94ffbfbe5aa1b420578a75c513ba44ba8868ef1e27d",
+  "prompt_chars": 7974,
+  "answer": "```json\n{\n  \"f_x\": \"state = 0; for block in global_tables: state = (133 * state + 81) % 8095; memory[i] = state\",\n  \"confusion_score\": 0.3,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%3\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Linear Congruential Generator (LCG) step evaluating (133 * state + 81) mod 8095 using fixed constants and magic division.\"\n    },\n    {\n      \"location\": \"%19\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Second LCG loop repeating identical linear recurrence (133 * state + 81) mod 8095 to populate global buffer.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"The function implements a deterministic Linear Congruential Generator (LCG) sequence f(x) = (133*x + 81) mod 8095 to populate global memory arrays. Computation depends entirely on hardcoded constants with no external inputs or secret state, indicating NONE key dependence.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.3,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"The function implements a deterministic Linear Congruential Generator (LCG) sequence f(x) = (133*x + 81) mod 8095 to populate global memory arrays. Computation depends entirely on hardcoded constants with no external inputs or secret state, indicating NONE key dependence.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 3374,
+    "candidatesTokenCount": 365,
+    "totalTokenCount": 5312,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3374
+      }
+    ],
+    "thoughtsTokenCount": 1573,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 7.8,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:32:08+00:00"
+}

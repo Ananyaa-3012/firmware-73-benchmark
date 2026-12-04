@@ -1,0 +1,34 @@
+# Plain matrix multiplication (73-benchmark algorithm matmult-int) on Gemini through the AI Studio API,
+# one run, for the models that have no matmult-int data yet (code/aes-matmul-lookalikes/runs/matmul_gemini_run.py).
+# Prompts and answer parsing are the 73-benchmark's own (f73.prompting, f73.parsing.scores): the same main
+# templates and GenC inputs as the 73-benchmark runs, all six variants. Calls, retries, key rotation and the
+# on-disk layout come from code/aes-matmul-lookalikes/runs/aes_gemini_run.py (this file only needs the keys that module reads).
+
+env_file: code/configs/.env            # holds the keys below; relative to the project root, never printed
+key_vars: [GEMINI_API_KEY_1, GEMINI_API_KEY_2, GEMINI_API_KEY_3]
+api_base: https://generativelanguage.googleapis.com/v1beta
+
+# read by aes_gemini_run at import; not used for these prompts
+sandbox: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox
+templates: prompts_aes
+inputs: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data_fixed/wholefile
+parser: engine/f73/parsing/scores.py
+entry_point: main
+
+programs: [matmult-int]
+variants: [unstripped-ir, stripped-ir, unstripped-asm, stripped-asm, combined-unstripped, combined-stripped]
+layers: [confusion, diffusion]
+run_num: 1
+
+# One run = 1 program x 6 variants x 2 layers = 12 requests per model. Free-tier limits as in aes_gemini_fixed.yaml.
+models:
+  - {display_name: "Gemini 3.8 Flash", label: Gemini_3.8_Flash, rpm: 5}
+  - {display_name: "Gemini 3.6 Flash", label: Gemini_3.6_Flash, rpm: 5}
+
+stall_timeout_s: 1800
+retry:
+  max_attempts: 4
+  server_error_wait_s: 30
+  long_wait_s: 120
+
+output_dir: reports/aes-matmul-lookalikes/matmult_int/gemini    # calls/<model>/<variant>/matmult-int.<layer>.json

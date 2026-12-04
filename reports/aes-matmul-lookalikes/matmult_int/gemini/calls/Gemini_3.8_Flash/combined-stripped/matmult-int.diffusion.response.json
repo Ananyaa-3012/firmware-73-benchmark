@@ -1,0 +1,60 @@
+{
+  "id": "gen-1795422311-BGs1jY4JpTbbUNW0l4xR",
+  "object": "chat.completion",
+  "created": 1795422311,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"diffusion_score\": 0.05,\n  \"diffusion_level\": \"NONE\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"location\": \"0x13e0\",\n      \"what\": \"%rax with constant multipliers and constants (LCG recurrence)\",\n      \"spread\": \"Multiplication by 133 and modular reduction on isolated scalar state\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"few(1-2)\",\n    \"outputs_per_input\": \"few(1-2)\",\n    \"stages\": 1\n  },\n  \"summary\": \"Function implements an isolated linear congruential generator (LCG) array initialization with no multi-variable mixing or cross-lane diffusion.\"\n}\n```",
+        "refusal": null,
+        "reasoning": "**Analyzing Initialization Patterns**\n\nI'm currently focused on function `function_13c0`. My primary observation is that it seems to initialize a table or array. I've noted two loops: the outer loop and its inner loop. Further analysis of the inner loop is needed to determine how the data structures are actually filled or populated within this function. I am digging into the details of the inner loop to refine my understanding.\n\n\n**Identifying LCG Implementation**\n\nI've made a breakthrough! I realized the inner loop implements a Linear Congruential Generator (LCG). Specifically, the core calculation is `x = (133 * x + 81) % 8095`. The division by 8095 is cleverly optimized using a reciprocal multiplication and bit shifting. This LCG populates two arrays and ultimately writes a final value. There's no mixing of multiple inputs, which means it doesn't compute diffusion.\n\n\n**Assessing Diffusion Score**\n\nI've confirmed the function is a closed generator, meaning it takes no inputs and operates deterministically. I'm solidifying my assessment of structural diffusion. It's essentially isolated arithmetic, updating a single scalar state variable (`rax`) in each step. This aligns with the \"NON-DIFFUSION\" classification. Given the lack of mixing between variables, I'm leaning toward a diffusion score of 0.0 or perhaps 0.05, considering the sequential updates.\n\n\n",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "**Analyzing Initialization Patterns**\n\nI'm currently focused on function `function_13c0`. My primary observation is that it seems to initialize a table or array. I've noted two loops: the outer loop and its inner loop. Further analysis of the inner loop is needed to determine how the data structures are actually filled or populated within this function. I am digging into the details of the inner loop to refine my understanding.\n\n\n**Identifying LCG Implementation**\n\nI've made a breakthrough! I realized the inner loop implements a Linear Congruential Generator (LCG). Specifically, the core calculation is `x = (133 * x + 81) % 8095`. The division by 8095 is cleverly optimized using a reciprocal multiplication and bit shifting. This LCG populates two arrays and ultimately writes a final value. There's no mixing of multiple inputs, which means it doesn't compute diffusion.\n\n\n**Assessing Diffusion Score**\n\nI've confirmed the function is a closed generator, meaning it takes no inputs and operates deterministically. I'm solidifying my assessment of structural diffusion. It's essentially isolated arithmetic, updating a single scalar state variable (`rax`) in each step. This aligns with the \"NON-DIFFUSION\" classification. Given the lack of mixing between variables, I'm leaning toward a diffusion score of 0.0 or perhaps 0.05, considering the sequential updates.\n\n\n",
+            "format": "google-gemini-v1",
+            "index": 0
+          },
+          {
+            "type": "reasoning.encrypted",
+            "data": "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.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLWFpLXN0dWRpbyJ9",
+            "format": "google-gemini-v1",
+            "index": 1
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4372,
+    "completion_tokens": 1314,
+    "total_tokens": 5686,
+    "cost": 0.0082065,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0082065,
+      "upstream_inference_prompt_cost": 0.003279,
+      "upstream_inference_completions_cost": 0.0049275
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1124,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

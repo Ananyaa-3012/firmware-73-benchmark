@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "combined-unstripped",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "78294be0fe6df073a40676a7c4bf1e67c465416c4c98d8432065327c67bb4de9",
+  "prompt_chars": 9730,
+  "answer": "```json\n{\n  \"f_x\": \"For loop = 0..4599: C[i][j] = sum_{k=0..19} (A[i][k] * B[k][j]) for i, j in [0..19]\",\n  \"confusion_score\": 0.2,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"0x1249\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 2,\n      \"justification\": \"64-bit integer multiplication (imul / mul) used solely for computing element products in a standard 20x20 matrix multiplication.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"The code performs standard 20x20 dense matrix multiplication (C = A * B) inside an outer loop of 4600 iterations. It features standard linear array indexing and accumulation without cryptographic state, S-boxes, or secret key dependencies.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.2,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"The code performs standard 20x20 dense matrix multiplication (C = A * B) inside an outer loop of 4600 iterations. It features standard linear array indexing and accumulation without cryptographic state, S-boxes, or secret key dependencies.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 4182,
+    "candidatesTokenCount": 276,
+    "totalTokenCount": 6091,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4182
+      }
+    ],
+    "thoughtsTokenCount": 1633,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 9.2,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:53:07+00:00"
+}

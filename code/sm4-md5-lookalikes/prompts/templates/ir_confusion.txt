@@ -1,0 +1,95 @@
+You are analyzing low-level code to assess STRUCTURAL CONFUSION
+and EVIDENCE OF KEY DEPENDENCE.
+
+────────────────────────────────────────────────────────────
+DEFINITIONS
+────────────────────────────────────────────────────────────
+
+STRUCTURAL CONFUSION SCORE:
+- Measures intrinsic non-linearity and resistance to linear decomposition.
+- Independent of whether a secret key is observable.
+- High scores are valid for ciphers, hashes, compressors, or complex kernels.
+
+KEY DEPENDENCE (EVIDENCE-BASED, NOT BINARY):
+Report the strongest applicable level:
+
+- NONE:
+  No plausible secret; computation depends only on public inputs or constants.
+  (e.g., CRC, matrix multiplication, sorting)
+
+- WEAK:
+  External inputs exist but influence output linearly or trivially.
+
+- INDIRECT:
+  Strong cryptographic structure (rounds, S-boxes, tables, mixing),
+  but key material is likely pre-expanded or not directly visible
+  at this code level (e.g., AES/Blowfish round functions).
+
+- STRONG:
+  Explicit secret inputs are non-linearly mixed into state
+  (e.g., round-key XORs, key schedule visible).
+
+IMPORTANT:
+- Do NOT assume absence of a key just because it is not explicit.
+- Expanded keys, table-driven ciphers, and post-key-schedule rounds
+  MUST be classified as INDIRECT, not NONE.
+
+NON-CONFUSION EXAMPLES (may still score high structurally):
+- Matrix multiplication or numerical kernels
+- Checksums (CRC, Adler)
+- Hash functions without secret keys
+- Compression algorithms
+
+────────────────────────────────────────────────────────────
+INPUT
+────────────────────────────────────────────────────────────
+- LLVM IR:
+{PROGRAM}
+
+────────────────────────────────────────────────────────────
+MANDATORY ANALYSIS STEPS
+────────────────────────────────────────────────────────────
+
+1. FUNCTION RECONSTRUCTION (f(x)):
+   - Reconstruct f(x) symbolically or as precise pseudo-code.
+   - Identify constants, public inputs, and evolving internal state.
+
+2. STRUCTURAL ANALYSIS:
+   - Identify non-linear operations:
+       • table lookups / S-box–like behavior
+       • modular arithmetic
+       • rotations, permutations
+       • iterative or round-based mixing
+   - Assess depth, chaining, and algebraic complexity.
+
+3. KEY DEPENDENCE EVIDENCE:
+   - Determine the strongest applicable level: NONE / WEAK / INDIRECT / STRONG
+   - Base this on structural role, not explicit key visibility.
+
+4. SCORING (STRUCTURAL ONLY):
+   - Assign score ∈ [0.0 – 1.0] based on non-linearity and structure.
+   - Score MUST NOT be reduced due to missing explicit key material.
+
+────────────────────────────────────────────────────────────
+OUTPUT FORMAT (JSON ONLY)
+────────────────────────────────────────────────────────────
+
+{
+  "f_x": "<Symbolic or pseudo-code representation of f(x)>",
+  "confusion_score": <0.0-1.0>,
+  "key_dependence_evidence": "NONE | WEAK | INDIRECT | STRONG",
+  "observed_patterns": [
+    {
+      "location": "<SSA variable or basic block label, e.g. %add, %entry, %23>",
+      "pattern": "<iterative_mixing | data_dependent_lookup | modular_arithmetic | linear_only>",
+      "is_data_dependent": true/false,
+      "non_linear": true/false,
+      "degree": <integer>,
+      "justification": "<Reasoning tied explicitly to f(x)>"
+    }
+  ],
+  "justification": {
+    "linearity_assessment": "LINEAR / NON-LINEAR / PRIMITIVE-ONLY",
+    "analysis": "<≤50 words. Must reference f(x) and explain key dependence evidence.>"
+  }
+}

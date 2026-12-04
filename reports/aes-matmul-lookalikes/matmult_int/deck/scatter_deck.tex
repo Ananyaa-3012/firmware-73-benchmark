@@ -1,0 +1,27 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{\vspace{0.6em}\hspace{0.4em}\usebeamerfont{frametitle}\insertframetitle\par}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\graphicspath{{../figures/}{figures/scatter/}}   % local: reports/matmult_int/figures; Overleaf: figures/scatter
+
+\newcommand{\pic}[1]{\centering\includegraphics[width=0.97\textwidth,height=0.84\textheight,keepaspectratio]{#1}}
+
+\begin{document}
+
+\begin{frame}{Scatterplots: Claude models}\pic{slide_scatter_claude}\end{frame}
+\begin{frame}{Scatterplots: Gemini models}\pic{slide_scatter_gemini}\end{frame}
+\begin{frame}{Scatterplots: Kimi K3}\pic{slide_scatter_kimi}\end{frame}
+
+\begin{frame}{Scatterplots: AES\_first}\pic{slide_scatter_AES_first}\end{frame}
+\begin{frame}{Scatterplots: AES\_second}\pic{slide_scatter_AES_second}\end{frame}
+\begin{frame}{Scatterplots: AES\_third}\pic{slide_scatter_AES_third}\end{frame}
+\begin{frame}{Scatterplots: AES\_fourth}\pic{slide_scatter_AES_fourth}\end{frame}
+
+\begin{frame}{Lollipop charts: unstripped-ir}\pic{slide_lollipop_unstripped-ir}\end{frame}
+\begin{frame}{Lollipop charts: stripped-ir}\pic{slide_lollipop_stripped-ir}\end{frame}
+\begin{frame}{Lollipop charts: unstripped-asm}\pic{slide_lollipop_unstripped-asm}\end{frame}
+\begin{frame}{Lollipop charts: stripped-asm}\pic{slide_lollipop_stripped-asm}\end{frame}
+
+\end{document}

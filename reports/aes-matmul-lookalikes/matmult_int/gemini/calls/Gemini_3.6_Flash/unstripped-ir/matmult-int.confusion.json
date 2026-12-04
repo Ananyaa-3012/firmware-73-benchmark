@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-ir",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "29174b3b20eb418a0bce136ef087cc8575d75ae141f6d74fe9482a0d7f1d20d9",
+  "prompt_chars": 7268,
+  "answer": "```json\n{\n  \"f_x\": \"Matrix multiplication benchmark kernel (GEMM) computing C = A * B over 20x20 matrices of 64-bit integers across 4600 iterations.\",\n  \"confusion_score\": 0.2,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"%12\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Bilinear product %12 = mul i64 %8, %4 multiplying elements from global matrices A and B.\"\n    },\n    {\n      \"location\": \"dec_label_pc_1241\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Linear accumulation %14 = add i64 %13, %12 updating the output matrix C.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \"analysis\": \"The function implements a standard matrix multiplication (GEMM) benchmark kernel. The computation consists of standard bilinear additions and multiplications over public memory buffers without cryptographic mixing or secret key material, yielding KEY DEPENDENCE of NONE.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.2,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"NON-LINEAR\", \"analysis\": \"The function implements a standard matrix multiplication (GEMM) benchmark kernel. The computation consists of standard bilinear additions and multiplications over public memory buffers without cryptographic mixing or secret key material, yielding KEY DEPENDENCE of NONE.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 2882,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 5151,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2882
+      }
+    ],
+    "thoughtsTokenCount": 1934,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 137.4,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:27:31+00:00"
+}

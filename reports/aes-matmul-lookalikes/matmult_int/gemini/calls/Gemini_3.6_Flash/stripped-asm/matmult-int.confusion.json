@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "stripped-asm",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "3fc6764373a9dba9f16eb817e78640ae19f7a9bf8b8aba037d17febb1ba5473b",
+  "prompt_chars": 3375,
+  "answer": "```json\n{\n  \"f_x\": \"for iter = 0 to N-1 {\\n  A = load_20x20_qword_matrix(0x8240);\\n  B = load_20x20_qword_matrix(0x6940);\\n  for i = 0..19 {\\n    for k = 0..19 {\\n      for j = 0..19 {\\n        C[i][j] = (k == 0 ? 0 : C[i][j]) + A[i][k] * B[k][j];\\n      }\\n    }\\n  }\\n}\",\n  \"confusion_score\": 0.0,\n  \"key_dependence_evidence\": \"INDIRECT\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x1339\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Integer multiplication performing linear 20x20 matrix product C = A * B mod 2^64 without S-boxes or data-dependent branching.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"The function performs standard 20x20 qword matrix multiplication using constant pre-stored key/transformation tables. Since matrix multiplication is entirely linear over Z/2^64Z, structural confusion is 0.0. Key dependence is INDIRECT due to memory-loaded table constants.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.0,
+    "level": "INDIRECT",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"The function performs standard 20x20 qword matrix multiplication using constant pre-stored key/transformation tables. Since matrix multiplication is entirely linear over Z/2^64Z, structural confusion is 0.0. Key dependence is INDIRECT due to memory-loaded table constants.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 1653,
+    "candidatesTokenCount": 375,
+    "totalTokenCount": 5331,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1653
+      }
+    ],
+    "thoughtsTokenCount": 3303,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 211.0,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:52:21+00:00"
+}

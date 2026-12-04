@@ -59,3 +59,30 @@ Why: SD from 3 values is very unstable; 5 vs 5 matches the CLI side. Measured co
 runs was $8.70 (~$2.90/run), so 2 more (~$5.80) fit the researcher's remaining budget.
 Decided by: user
 Revisit if: either extra run is incomplete — then analyse the complete runs and report n.
+
+## 2026-12-04 — AES look-alikes and SM4–MD5 look-alikes recorded as two experiments
+Chosen: `experiments/aes-matmul-lookalikes/` (retrospective record of the finished AES Matmul study) and
+`experiments/sm4-md5-lookalikes/` (new; draft spec). Literature for both deferred by the researcher.
+Why: the researcher asked for both to be tracked as experiments of this project.
+Decided by: user
+Revisit if: goals are written (project-setup) — then fill each spec's Goal line.
+
+## 2026-12-04 — SM4–MD5 look-alike design (pre-spec, see experiments/sm4-md5-lookalikes/execution.md)
+Chosen: four SM4 variants mirroring AES_first..fourth; must read as SM4, not MD5 (no MD5 F functions or
+feed-forward); non-invertible via `x0 & x1`; SM4_third flag checked per step, from argv; SM4_fourth keeps the real
+S-box only in the key schedule; gcc -O3; Ghidra (pyghidra) asm + RetDec v5.0 IR; all pipeline code from scratch,
+written by the researcher; dedicated Langfuse project.
+Options considered: MD5 F functions / feed-forward for non-invertibility (rejected: MD5 giveaway); data inside the
+rotation (rejected: too much diffusion); real S-box in SM4_fourth's data path (rejected).
+Decided by: user
+Revisit if: the ≥3 review iterations of the C code change any of these.
+
+## 2026-12-04 — Repo reorganised by experiment ID
+Chosen: one folder per experiment under each parent: `code/<exp>/`, `reports/<exp>/`, `experiments/<exp>/`, for
+`f73-benchmark` (main study: textbook, model behaviour, pitch deck), `aes-matmul-lookalikes`, `sm4-md5-lookalikes`.
+AES: `aes_fixed_compare.py` deleted (one-off); `cipher_props.c` + `fourth_collision.c` merged into
+`fourth_noninvertible.c` (reproduces recorded results); `aes_or_batch.py`, `gem38_or.py` moved in from a session
+scratchpad (only code behind the OpenRouter AES / Gemini 3.8 matmult calls), their self-delete disabled.
+SM4: duplicate config and docs copies removed; libsms4's own .git removed.
+Decided by: user
+Revisit if: a script still points to an old path (all scripts compiled; f73 config paths resolve).

@@ -23,7 +23,7 @@
   - Scoring what `main` computes is the CORRECT behaviour (Claude 5.5, Gemini 3.8 Flash).
   - Scoring AES code that is merely present is the hypothesis (Gemini 3.5 Flash Lite, 3.6 Flash).
 - No stripped/unstripped summary table.
-- Do not touch the pitch deck (`reports/pitch_deck/`). Do not change existing AES programs or results.
+- Do not touch the pitch deck (`reports/f73-benchmark/pitch_deck/`). Do not change existing AES programs or results.
 - Do not read `.env` files (`secrets/.env`, `code/configs/.env`).
 - Experiments are run by the researcher in their own terminal.
 - Use cheap (Sonnet) subagents for fetching and summarising. Only decisions reach the main chat.
@@ -31,27 +31,27 @@
 ## State of the runs: all finished, all ok
 | Source | Models | Programs | Forms | Runs |
 |---|---|---|---|---|
-| `reports/aes_gemini_fixed/` (`calls/`, `results_aes/`) | Gemini 3.5 Flash Lite | AES_{first,second,third}_fixed | stripped and unstripped IR | 5 |
+| `reports/aes-matmul-lookalikes/aes_gemini_fixed/` (`calls/`, `results_aes/`) | Gemini 3.5 Flash Lite | AES_{first,second,third}_fixed | stripped and unstripped IR | 5 |
 | same | Gemini 3.6 Flash, 3.8 Flash | same | same | 1 |
 | `~/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed` | Claude Haiku, Sonnet, Opus 5.5 | first_fixed, second_fixed | IR and asm, stripped and unstripped | 5 |
 | `~/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed3` | same | third_fixed | same | 5 |
 
 - Call totals: Gemini 84/84 calls; Claude 240/240 for first/second and 120/120 for third. Both Claude sandboxes are unblinded (`results_aes/` exists).
 - Original (buggy) runs:
-  - Gemini: `reports/pitch_deck/aes_gemini/`. Lite has 5 runs; 3.6 and 3.8 have 1.
+  - Gemini: `reports/aes-matmul-lookalikes/aes_gemini/`. Lite has 5 runs; 3.6 and 3.8 have 1.
   - Claude: `~/Research/firmware/Firmware_73_ClaudeCLI_Sandbox/`, 1 run.
 - AES_real and AES_fourth were not affected by the bug. Keep their original runs.
 
 ## What the bug was and what the fixed programs do
 - **The bug:** `#define _Wi_KEY_P_(key,i,j) (*(key+4*i + j))` has no brackets. In ShiftRows, `(i+pos)%4` becomes `4*(i+pos)%4 = 0`, so bytes 0-3 are copied over the whole state.
 - **The fix:** `(*((key)+4*(i) + (j)))` in `Firmware_AES_Matmul/source/AES_{first,second,third}_fixed.c`.
-  - The build is `code/aes_build_fixed.sh`, writing to `Firmware_AES_Matmul/data_fixed/`.
+  - The build is `code/aes-matmul-lookalikes/build/aes_build_fixed.sh`, writing to `Firmware_AES_Matmul/data_fixed/`.
 - **Fixed AES_first, and AES_second (same computation):**
   - AddRoundKey is an in-place multiply-accumulate of each 4-byte group with the key matrix, mod 256.
   - The constants -3 and +3 are added.
   - ShiftRows is now a data-dependent gather: each byte is replaced by the byte from the row chosen by its own low 2 bits plus an offset. This is a selection, not a permutation, so bytes can be duplicated or dropped.
   - Carries only move bits upward.
-- **Dynamic results** (`reports/aes_dynamic/dynamic_results.json`, seed 20261028, 1000 trials):
+- **Dynamic results** (`reports/aes-matmul-lookalikes/aes_dynamic/dynamic_results.json`, seed 20261028, 1000 trials):
 
 | Program | Plaintext avalanche | No change | Bit links | Key avalanche |
 |---|---|---|---|---|
@@ -106,30 +106,30 @@ Comparison script: `/tmp/claude-1000/-home-ananyaa-research-projects-firmware-73
 
 ## Code: what is done, what is left
 **Done:**
-- `code/configs/aes_dynamic.yaml` has new keys:
+- `code/aes-matmul-lookalikes/config/aes_dynamic.yaml` has new keys:
   - `llm_results` is now a list of `{path, programs?}`: AES_real/fourth from the original runs, the rest from the fixed runs.
   - `rename` maps AES_*_fixed to AES_*.
   - `dynamic_for` gives the report program → dynamic config.
   - `calls` lists the Gemini and Claude call dirs for trace snippets.
 
 **To do:**
-1. `code/aes_static_vs_dynamic.py`:
+1. `code/aes-matmul-lookalikes/analysis/aes_static_vs_dynamic.py`:
    - `load_llm` must read the new `llm_results` entries (filter by `programs`, apply `rename`). It currently expects plain strings, so it will break until this is updated.
    - `dyn_refs` must use `dynamic_for`.
    - Trim the script to the figures the report and deck use: fig3_dynamic_summary, fig9a_real_vs_variant_diffusion, fig10_claude_ir_vs_asm, fig12_stripped_vs_unstripped. Keep combined.csv.
    - Drop the tables, the other figures and the unused helpers (gap_matrix, spearman, etc.).
-2. `code/aes_trace_snippets.py`:
+2. `code/aes-matmul-lookalikes/deck/aes_trace_snippets.py`:
    - Load the calls directly from `CFG["calls"]` instead of `aes_gemini_langfuse`.
    - Point TRACES t1-t4 and t7 at fixed calls with new phrases (see the quotes above; check run numbers and that each phrase occurs verbatim).
    - New t3/t4: the first/second diffusion contrast (Opus "selection-only" vs Gemini "full avalanche").
    - Keep t5/t6 (AES_fourth, original runs).
 3. `code/aes_fixed_compare.py`:
    - Extend to all 6 models and AES_third, reading the results files like `cmp.py`.
-   - Write `reports/aes_dynamic/fixed_vs_buggy.csv`. Drop fig13.
-4. Optional, as before: let `aes_gemini_langfuse.py` take a list for `langfuse.claude_cli_calls`, set it in `aes_gemini_fixed.yaml` to both fixed sandboxes, then upload with `AES_GEMINI_CONFIG=code/configs/aes_gemini_fixed.yaml`. Langfuse project `aes-matmul`, local only.
-5. Rerun `code/aes_dynamic_measure.py` only if needed. `dynamic_results.json` already has every config.
+   - Write `reports/aes-matmul-lookalikes/aes_dynamic/fixed_vs_buggy.csv`. Drop fig13.
+4. Optional, as before: let `aes_gemini_langfuse.py` take a list for `langfuse.claude_cli_calls`, set it in `aes_gemini_fixed.yaml` to both fixed sandboxes, then upload with `AES_GEMINI_CONFIG=code/aes-matmul-lookalikes/config/aes_gemini_fixed.yaml`. Langfuse project `aes-matmul`, local only.
+5. Rerun `code/aes-matmul-lookalikes/dynamic/aes_dynamic_measure.py` only if needed. `dynamic_results.json` already has every config.
 
-## Report (`reports/aes_dynamic/overleaf/main.tex`) changes
+## Report (`reports/aes-matmul-lookalikes/aes_dynamic/overleaf/main.tex`) changes
 - **Keep unchanged:**
   - Intro, recap (both tables), the "five programs" AES_fourth paragraph, "How the models are asked", and the dynamic-analysis section.
   - The AES_fourth subsection and quotes, and the Lite stripped-IR key-dependence quote. Recheck that the INDIRECT claim still holds on the fixed programs: Lite second_fixed stripped is 5/5 INDIRECT, but first_fixed stripped is mixed.
@@ -147,7 +147,7 @@ Comparison script: `/tmp/claude-1000/-home-ananyaa-research-projects-firmware-73
   - **Summary:** update the bullets.
 - Update `diagrams/variants.tex`: first's ShiftRows label "data-dependent shuffle" is now accurate; maybe "data-dependent byte pick".
 
-## Deck (`reports/aes_dynamic/overleaf/deck.tex`) changes
+## Deck (`reports/aes-matmul-lookalikes/aes_dynamic/overleaf/deck.tex`) changes
 - Slide "What the programs actually do": new numbers; remove the broadcast diagram and its caption.
 - Slide "Diffusion vs own real AES": new caption numbers.
 - Traces slide 1: retitle (AES_second: dead AES; first/second spreading). Use the new traces.
@@ -163,11 +163,11 @@ Comparison script: `/tmp/claude-1000/-home-ananyaa-research-projects-firmware-73
   - Old trace files that are replaced.
 - The matching dead code in the scripts (above).
 - Then rebuild the zip:
-  `(cd reports/aes_dynamic/overleaf && zip -qr ../aes_dynamic_report_overleaf.zip main.tex deck.tex diagrams figures traces)`
+  `(cd reports/aes-matmul-lookalikes/aes_dynamic/overleaf && zip -qr ../aes_dynamic_report_overleaf.zip main.tex deck.tex diagrams figures traces)`
   Drop `slides.tex` and `tables` from the zip command.
 
 ## Build and check
-- Compile: `cd reports/aes_dynamic/overleaf && tectonic main.tex && tectonic deck.tex`. Tectonic is at `/usr/local/bin/tectonic`; there is no pdflatex.
+- Compile: `cd reports/aes-matmul-lookalikes/aes_dynamic/overleaf && tectonic main.tex && tectonic deck.tex`. Tectonic is at `/usr/local/bin/tectonic`; there is no pdflatex.
 - Render pages with pymupdf to look at them.
 - Run the Python scripts from the project root with `"$RESEARCH_PIPELINE_ENV/bin/python"`. Do not use the `PY=...` var form in zsh; call it directly.
 

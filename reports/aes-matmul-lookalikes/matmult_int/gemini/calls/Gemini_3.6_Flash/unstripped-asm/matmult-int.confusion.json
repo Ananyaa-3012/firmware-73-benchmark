@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "d06fbf584f1048ed31ee77c790832f756a8a37025d04a3876f754fe031a2c28b",
+  "prompt_chars": 3324,
+  "answer": "```json\n{\n  \"f_x\": \"ResultArray[i][j] = sum_{k=0}^{19} (ArrayA[i][k] * ArrayB[k][j])\",\n  \"confusion_score\": 0.0,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"addr\": \"0x1249\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Standard integer matrix multiplication (imul/add loop accumulation) without non-linear cryptographic transformations.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"The code executes standard 20x20 matrix multiplication over fixed global reference arrays. There is no cryptographic key material, table lookup, or non-linear bitwise mixing present.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.0,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"The code executes standard 20x20 matrix multiplication over fixed global reference arrays. There is no cryptographic key material, table lookup, or non-linear bitwise mixing present.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 1555,
+    "candidatesTokenCount": 231,
+    "totalTokenCount": 3750,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1555
+      }
+    ],
+    "thoughtsTokenCount": 1964,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 1,
+  "wall_s": 126.6,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:34:50+00:00"
+}

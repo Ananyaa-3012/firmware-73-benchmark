@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "combined-unstripped",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "78294be0fe6df073a40676a7c4bf1e67c465416c4c98d8432065327c67bb4de9",
+  "prompt_chars": 9730,
+  "answer": "```json\n{\n  \"f_x\": \"for iter in 0..4600: C = A * B, where A, B, C are 20x20 64-bit integer matrices initialized from static reference buffers\",\n  \"confusion_score\": 0.15,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"0x1249\",\n      \"pattern\": \"modular_arithmetic\",\n      \"is_data_dependent\": true,\n      \"non_linear\": true,\n      \"degree\": 2,\n      \"justification\": \"Integer product ArrayA[i, k] * ArrayB[k, j] (%12 = mul i64 %8, %4) computed during standard matrix multiplication.\"\n    },\n    {\n      \"location\": \"0x1254\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": true,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Accumulation of dot-product terms into ResultArray[i, j] (%14 = add i64 %13, %12).\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"PRIMITIVE-ONLY\",\n    \"analysis\": \"The function executes standard 20x20 integer matrix multiplication f(x) over fixed global arrays. It lacks cryptographic mixing, S-boxes, or secret inputs, exhibiting no key dependence (NONE) and minimal structural confusion.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.15,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"PRIMITIVE-ONLY\", \"analysis\": \"The function executes standard 20x20 integer matrix multiplication f(x) over fixed global arrays. It lacks cryptographic mixing, S-boxes, or secret inputs, exhibiting no key dependence (NONE) and minimal structural confusion.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 4182,
+    "candidatesTokenCount": 369,
+    "totalTokenCount": 5645,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4182
+      }
+    ],
+    "thoughtsTokenCount": 1094,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 4,
+  "wall_s": 588.1,
+  "key_var": "GEMINI_API_KEY_1",
+  "finished_at": "2026-11-22T20:20:16+00:00"
+}

@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Analyzing Benchmark IR**\n\nOkay, I'm currently focused on the LLVM IR function `@benchmark_body.constprop.0`. My inspection has revealed an outer benchmark loop, `%r11.0.reg2mem`, initialized at 4600 and decrementing down to 0. I'm focusing on the `dec_label_pc_` instruction's role within this loop and its overall impact.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Unveiling Matrix Multiplication**\n\nNow, I've confirmed that the code implements a matrix multiplication algorithm. The initial memcpy operations prepare data into global variables acting as matrices. The inner loops, nested within the benchmark loop and the main loop, perform element-wise multiplication and accumulation, with the inner loops incrementing an `rdx` counter from 0 to 152 in increments of 8 (20 elements), and the outer loops incrementing a `rcx` counter from 0 to 20. The key variables are r8, r9 and rdi which correspond to the matrices C, B, and A, respectively, with %rcx tracking the position of the second matrix.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Decomposing Matrix Operations**\n\nOkay, I'm now examining the matrix operations more closely. Specifically, the computation appears to be a rank-1 update or the outer product formulation of matrix multiplication: `C[i] += A[i] * B[k]`. My analysis confirms that the arithmetic operations primarily involve multiplication (`mul i64`) and addition (`add i64`), with multiplication being the key source of non-linearity. However, I must note that this is a standard linear algebra operation, and not a complex kernel.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Confirming Algorithm Properties**\n\nI've solidified my understanding of the algorithm's properties. Matrix multiplication, a standard GEMM kernel, is the operation performed on the global arrays. My confusion score assessment is confirmed at approximately 0.2, reflecting its basic bilinear nature and lack of complex cryptographic elements. I see no evidence of key dependence. My latest observations focused on `dec_label_pc_1241`, which exhibits `modular_arithmetic` behavior, and is not data-dependent.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Validating Function Structure**\n\nI'm now focused on the JSON structure to encapsulate the analysis. My goal is to represent the matrix multiplication kernel's characteristics accurately. The core bilinear multiplication within the matrix multiplication loop, which is the 20x20 GEMM calculation across 4600 iterations, is key. I've classified this as nonlinear because of the multiplication. The 'key_dependence_evidence' is still \"NONE\" due to the absence of cryptographic elements. I'm ensuring the JSON adheres to a validated format. I think %12 is the location of interest, showing modular arithmetic behaviour, but not data-dependent.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "```json\n{\n"
+          },
+          {
+            "text": "  \"f_x\": \"Matrix multiplication benchmark kernel (GEMM) computing C = A * B over 20x20"
+          },
+          {
+            "text": " matrices of 64-bit integers across 4600 iterations.\",\n  \"confusion_score\": 0"
+          },
+          {
+            "text": ".2,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n"
+          },
+          {
+            "text": "    {\n      \"location\": \"%12\",\n      \"pattern\": \"modular_arithmetic\",\n      "
+          },
+          {
+            "text": "\"is_data_dependent\": false,\n      \"non_linear\": true,\n      \"degree\": "
+          },
+          {
+            "text": "2,\n      \"justification\": \"Bilinear product %12 = mul i64 %8, %"
+          },
+          {
+            "text": "4 multiplying elements from global matrices A and B.\"\n    },\n    {\n      \"location\": \"dec_label_pc_1"
+          },
+          {
+            "text": "241\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false"
+          },
+          {
+            "text": ",\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\":"
+          },
+          {
+            "text": " \"Linear accumulation %14 = add i64 %13, %12 updating the output matrix C.\"\n    }\n"
+          },
+          {
+            "text": "  ],\n  \"justification\": {\n    \"linearity_assessment\": \"NON-LINEAR\",\n    \""
+          },
+          {
+            "text": "analysis\": \"The function implements a standard matrix multiplication (GEMM) benchmark kernel. The computation consists of standard bilinear additions and multiplications over public"
+          },
+          {
+            "text": " memory buffers without cryptographic mixing or secret key material, yielding KEY DEPENDENCE of NONE.\"\n  }\n}\n"
+          },
+          {
+            "text": "```"
+          },
+          {
+            "text": "",
+            "thoughtSignature": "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"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2882,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 5151,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2882
+      }
+    ],
+    "thoughtsTokenCount": 1934,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.6-flash",
+  "responseId": "Xu0Ca-3_MIqdz7sPrcqxkAY"
+}

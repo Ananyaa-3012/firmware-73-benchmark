@@ -1,0 +1,25 @@
+# Scatter plots (confusion x, diffusion y), one panel per model: real AES, the four AES Matmul variants and the
+# plain matmul program (73-benchmark matmult-int). Read by code/aes-matmul-lookalikes/analysis/matmul_vs_aes_scatter.py.
+aes_config: code/aes-matmul-lookalikes/config/aes_dynamic.yaml      # AES result files (llm_results, rename) are read from here
+formats: [unstripped-ir, stripped-ir, unstripped-asm, stripped-asm]   # the formats AES was run on; every figure uses these four only
+out_dir: reports/aes-matmul-lookalikes/matmult_int/figures
+points_csv: reports/aes-matmul-lookalikes/matmult_int/scatter_points.csv
+
+claude_calls: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox/outputs/calls   # <model_key>/<variant>/r<N>/*.json
+gemini_calls: reports/aes-matmul-lookalikes/matmult_int/gemini/calls                                                # <label>/<variant>/matmult-int.<layer>.json
+kimi_aes_calls: reports/aes-matmul-lookalikes/aes_openrouter/calls/Kimi_K3_OR                                       # <variant>/<program>.<layer>.json
+f73_db: /scratch/ananyaa/db/firmware-73-benchmark/f73.db
+f73_csv: reports/aes-matmul-lookalikes/matmult_int/matmult_int_results.csv     # export of earlier matmult-int rows (Gemini 3.5 Flash Lite)
+kimi_runs: [205019, 205020, 205021, 205022, 205023, 205024]   # Kimi K3 matmult-int batches (73-benchmark database)
+
+# label = name in the AES result files; matmul source decides where its matmult-int scores come from
+models:
+  - {label: Gemini_3.5_Flash_Lite, short: Gemini 3.5 Flash Lite, matmul: {csv: Gemini_Flash3.5_Lite}}
+  - {label: Gemini_3.6_Flash,      short: Gemini 3.6 Flash,      matmul: {gemini: Gemini_3.6_Flash}}
+  - {label: Gemini_3.8_Flash,      short: Gemini 3.8 Flash,      matmul: {gemini: Gemini_3.8_Flash}}
+  - {label: Claude_Haiku_5.5_CLI,  short: Claude Haiku 5.5,      matmul: {claude: claude-haiku-5-5}}
+  - {label: Claude_Sonnet_5.5_CLI, short: Claude Sonnet 5.5,     matmul: {claude: claude-sonnet-5-5}}
+  - {label: Claude_Opus_5.5_CLI,   short: Claude Opus 5.5,       matmul: {claude: claude-opus-5-5}}
+  - {label: Kimi_K3_OR,            short: Kimi K3,               aes: kimi, matmul: {db: true}}
+
+colors: {aes_variants: "#eb6834", matmul: "#2a78d6", real_aes: "#1baf7a"}

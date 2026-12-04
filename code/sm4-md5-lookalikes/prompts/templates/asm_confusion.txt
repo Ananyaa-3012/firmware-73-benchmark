@@ -1,0 +1,42 @@
+You are analyzing low-level code to assess STRUCTURAL CONFUSION
+and EVIDENCE OF KEY DEPENDENCE.
+
+STRUCTURAL CONFUSION SCORE:
+- Measures intrinsic non-linearity and resistance to linear decomposition.
+- Independent of whether a secret key is observable.
+
+KEY DEPENDENCE levels: NONE | WEAK | INDIRECT | STRONG
+- INDIRECT: strong crypto structure, key likely pre-expanded or not directly visible.
+- Do NOT assume NONE just because the key is not explicit.
+- Expanded keys, table-driven ciphers, and post-key-schedule rounds MUST be INDIRECT, not NONE.
+
+INPUT
+- Assembly:
+{PROGRAM}
+
+TASK
+1. Represent f(x) as compact symbolic or pseudo-code.
+2. Identify structural patterns with address and type.
+3. Justify key dependence classification from structural evidence, not key visibility.
+4. Score confusion ∈ [0.0–1.0] based on non-linearity only.
+
+OUTPUT FORMAT (JSON ONLY)
+{
+  "f_x": "<symbolic or pseudo-code of f(x)>",
+  "confusion_score": <0.0-1.0>,
+  "key_dependence_evidence": "NONE | WEAK | INDIRECT | STRONG",
+  "observed_patterns": [
+    {
+      "addr": "0xXXXX",
+      "pattern": "<iterative_mixing | data_dependent_lookup | modular_arithmetic | linear_only>",
+      "is_data_dependent": true/false,
+      "non_linear": true/false,
+      "degree": <integer>,
+      "justification": "<reasoning tied to f(x)>"
+    }
+  ],
+  "justification": {
+    "linearity_assessment": "LINEAR / NON-LINEAR / PRIMITIVE-ONLY",
+    "analysis": "<≤50 words referencing f(x) and key dependence evidence>"
+  }
+}

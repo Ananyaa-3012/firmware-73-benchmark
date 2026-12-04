@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-asm",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "754c88f1a9c9a104a68b1e7c5c5b0d017517d12e9a49cc1c5f2678c618519105",
+  "prompt_chars": 3032,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.25,\n  \"diffusion_level\": \"LOCAL\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x1249\",\n      \"what\": \"ArrayA element in rbp and ArrayB element in rsi\",\n      \"spread\": \"Multiplies elements, spreading lower input bits upward across 64-bit product bits\"\n    },\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x1254\",\n      \"what\": \"accumulated sum in r13 and product in rsi\",\n      \"spread\": \"Propagates addition carry bits upward into higher bit positions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 1\n  },\n  \"summary\": \"Matrix multiplication spreads input bits strictly upward into multiple output row elements through single-stage integer multiplication and addition carries.\"\n}\n```",
+  "parsed": {
+    "score": 0.25,
+    "level": "LOCAL",
+    "text": "Matrix multiplication spreads input bits strictly upward into multiple output row elements through single-stage integer multiplication and addition carries."
+  },
+  "usage": {
+    "promptTokenCount": 1503,
+    "candidatesTokenCount": 258,
+    "totalTokenCount": 3437,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1503
+      }
+    ],
+    "thoughtsTokenCount": 1676,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 1,
+  "wall_s": 27.6,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T18:47:39+00:00"
+}

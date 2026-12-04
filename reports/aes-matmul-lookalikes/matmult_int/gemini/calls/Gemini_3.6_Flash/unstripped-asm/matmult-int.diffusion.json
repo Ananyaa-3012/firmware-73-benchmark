@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.6_Flash",
+  "model_id": "models/gemini-3.6-flash",
+  "variant": "unstripped-asm",
+  "program": "matmult-int",
+  "layer": "diffusion",
+  "status": "ok",
+  "prompt_sha256": "754c88f1a9c9a104a68b1e7c5c5b0d017517d12e9a49cc1c5f2678c618519105",
+  "prompt_chars": 3032,
+  "answer": "```json\n{\n  \"diffusion_score\": 0.7,\n  \"diffusion_level\": \"STRONG\",\n  \"mixing_ops\": [\n    {\n      \"type\": \"arithmetic_mixing\",\n      \"addr\": \"0x1249\",\n      \"what\": \"imul %rbp, %rsi\",\n      \"spread\": \"Multiplies matrix elements, spreading low-order bits across higher product bits via carry chain\"\n    },\n    {\n      \"type\": \"cascade\",\n      \"addr\": \"0x1254\",\n      \"what\": \"add %r13, %rsi\",\n      \"spread\": \"Accumulates scalar products into result array, propagating carry bits across additions\"\n    }\n  ],\n  \"metrics\": {\n    \"inputs_per_output\": \"many(6+)\",\n    \"outputs_per_input\": \"many(6+)\",\n    \"stages\": 2\n  },\n  \"summary\": \"Matrix multiplication combines array inputs via imul and addition, diffusing bit dependencies across output elements via carries and accumulation.\"\n}\n```",
+  "parsed": {
+    "score": 0.7,
+    "level": "STRONG",
+    "text": "Matrix multiplication combines array inputs via imul and addition, diffusing bit dependencies across output elements via carries and accumulation."
+  },
+  "usage": {
+    "promptTokenCount": 1503,
+    "candidatesTokenCount": 247,
+    "totalTokenCount": 3067,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1503
+      }
+    ],
+    "thoughtsTokenCount": 1317,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.6-flash",
+  "attempts": 2,
+  "wall_s": 814.3,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T13:48:37+00:00"
+}

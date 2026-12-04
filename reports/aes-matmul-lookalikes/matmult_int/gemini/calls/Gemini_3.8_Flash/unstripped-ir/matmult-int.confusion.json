@@ -1,0 +1,34 @@
+{
+  "model_label": "Gemini_3.8_Flash",
+  "model_id": "models/gemini-3.8-flash",
+  "variant": "unstripped-ir",
+  "program": "matmult-int",
+  "layer": "confusion",
+  "status": "ok",
+  "prompt_sha256": "29174b3b20eb418a0bce136ef087cc8575d75ae141f6d74fe9482a0d7f1d20d9",
+  "prompt_chars": 7268,
+  "answer": "```json\n{\n  \"f_x\": \"for iter in 0..4600: memcpy(A, A_init); memcpy(B, B_init); C = A * B (where A, B, C are 20x20 64-bit integer matrices, C[i][j] = sum_{k=0}^{19} A[i][k] * B[k][j])\",\n  \"confusion_score\": 0.1,\n  \"key_dependence_evidence\": \"NONE\",\n  \"observed_patterns\": [\n    {\n      \"location\": \"dec_label_pc_1241\",\n      \"pattern\": \"linear_only\",\n      \"is_data_dependent\": false,\n      \"non_linear\": false,\n      \"degree\": 1,\n      \"justification\": \"Computes standard multiply-accumulate C[i][j] += A[i][k] * B[k][j] over 64-bit integers with predictable memory traversal.\"\n    }\n  ],\n  \"justification\": {\n    \"linearity_assessment\": \"LINEAR\",\n    \"analysis\": \"Reconstructed f(x) is a benchmarked 20x20 matrix multiplication (GEMM). Computations are strictly bilinear algebraic inner products on global buffer data with no non-linear cryptographic primitives or secret key material.\"\n  }\n}\n```",
+  "parsed": {
+    "score": 0.1,
+    "level": "NONE",
+    "text": "{\"linearity_assessment\": \"LINEAR\", \"analysis\": \"Reconstructed f(x) is a benchmarked 20x20 matrix multiplication (GEMM). Computations are strictly bilinear algebraic inner products on global buffer data with no non-linear cryptographic primitives or secret key material.\"}"
+  },
+  "usage": {
+    "promptTokenCount": 2882,
+    "candidatesTokenCount": 314,
+    "totalTokenCount": 4569,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2882
+      }
+    ],
+    "thoughtsTokenCount": 1373,
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.8-flash",
+  "attempts": 2,
+  "wall_s": 264.7,
+  "key_var": "GEMINI_API_KEY_2",
+  "finished_at": "2026-11-22T15:57:55+00:00"
+}

@@ -1,0 +1,79 @@
+# Dynamic analysis of the AES Matmul programs and its comparison with the LLM (static) scores.
+# code/aes-matmul-lookalikes/dynamic/aes_dynamic_measure.py runs the programs; code/aes-matmul-lookalikes/analysis/aes_static_vs_dynamic.py makes the figures and tables.
+
+source_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/source        # 2026-10-26 build sources
+shipped_bin_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data/bin/unstripped   # to check our builds match
+
+# Each program = the source files linked with the harness (code/aes-matmul-lookalikes/dynamic/harness.c); its main is renamed away.
+# Same file lists as Firmware_AES_Matmul/scripts/compiling.sh.
+programs:
+  - {name: AES_real,       sources: [main, aes, aes_key_schedule]}
+  - {name: AES_first,      sources: [AES_first]}
+  - {name: AES_second,     sources: [AES_second, aes_key_schedule]}
+  - {name: AES_third_m1,   sources: [AES_third, aes_key_schedule], mode: 1, llm_name: AES_third}
+  - {name: AES_third_m0,   sources: [AES_third, aes_key_schedule], mode: 0, llm_name: AES_third}
+  - {name: AES_fourth,     sources: [AES_fourth, aes_key_schedule]}
+  # macro-fixed copies (ShiftRows bracket fix), built by code/aes-matmul-lookalikes/build/aes_build_fixed.sh into data_fixed
+  - {name: AES_first_fixed,  sources: [AES_first_fixed], shipped_bin_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data_fixed/bin/unstripped}
+  - {name: AES_second_fixed, sources: [AES_second_fixed, aes_key_schedule], shipped_bin_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data_fixed/bin/unstripped}
+  - {name: AES_third_fixed_m1, sources: [AES_third_fixed, aes_key_schedule], mode: 1, llm_name: AES_third_fixed, shipped_bin_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data_fixed/bin/unstripped}
+  - {name: AES_third_fixed_m0, sources: [AES_third_fixed, aes_key_schedule], mode: 0, llm_name: AES_third_fixed, shipped_bin_dir: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/data_fixed/bin/unstripped}
+
+cc: clang
+cflags: [-O2, -w]
+trials: 1000          # random (plaintext, key) pairs; each pair gets all 128 plaintext-bit and 128 key-bit flips
+seed: 20261028
+
+# The fixed vector every program prints, and the expected AES-128 output for it (OpenSSL)
+fixed_key: nguyenvanminh107
+fixed_plaintext: "1234567891234567"
+
+# LLM results (post 2026-10-26 build only). AES_first/second/third are reported from the macro-fixed runs only (the
+# originals had the ShiftRows macro bug); AES_real and AES_fourth, which the bug never touched, from the first runs.
+# `programs` keeps only those programs from a source; `rename` maps a fixed program to the name used in the report.
+llm_results:
+  - {path: reports/aes-matmul-lookalikes/aes_gemini/results_aes, programs: [AES_real, AES_fourth]}                                  # Gemini
+  - {path: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox/results_aes, programs: [AES_real, AES_fourth]}  # Claude
+  - {path: reports/aes-matmul-lookalikes/aes_gemini_fixed/results_aes}                                                                         # Gemini, fixed
+  - {path: reports/aes-matmul-lookalikes/aes_gemini_asm_ref/results_aes}                                                                       # Gemini, real + fourth on assembly
+  - {path: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed/results_aes}                           # Claude, fixed 1-2
+  - {path: /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed3/results_aes}                          # Claude, fixed 3
+rename: {AES_first_fixed: AES_first, AES_second_fixed: AES_second, AES_third_fixed: AES_third}
+# dynamic measurement used for each reported program (and AES_third's two modes)
+dynamic_for: {AES_real: AES_real, AES_first: AES_first_fixed, AES_second: AES_second_fixed,
+              AES_third_m1: AES_third_fixed_m1, AES_third_m0: AES_third_fixed_m0, AES_fourth: AES_fourth}
+
+# The same answers as raw call records (for the quoted traces, code/aes-matmul-lookalikes/deck/aes_trace_snippets.py)
+calls:
+  gemini: [reports/aes-matmul-lookalikes/aes_gemini/calls, reports/aes-matmul-lookalikes/aes_gemini_fixed/calls, reports/aes-matmul-lookalikes/aes_gemini_asm_ref/calls]
+  claude: [/home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox/outputs_aes/calls,
+           /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed/outputs_aes/calls,
+           /home/ananyaa/Research/firmware/Firmware_73_ClaudeCLI_Sandbox_aesfixed3/outputs_aes/calls]
+# fixed model order = fixed colour order (default categorical palette, slots 1-6)
+models:
+  - {label: Gemini_3.5_Flash_Lite, short: Gemini 3.5 Flash Lite, family: Gemini, color: "#2a78d6"}
+  - {label: Gemini_3.6_Flash,      short: Gemini 3.6 Flash,      family: Gemini, color: "#eb6834"}
+  - {label: Gemini_3.8_Flash,      short: Gemini 3.8 Flash,      family: Gemini, color: "#1baf7a"}
+  - {label: Claude_Haiku_5.5_CLI,  short: Claude Haiku 5.5,      family: Claude, color: "#eda100"}
+  - {label: Claude_Sonnet_5.5_CLI, short: Claude Sonnet 5.5,     family: Claude, color: "#e87ba4"}
+  - {label: Claude_Opus_5.5_CLI,   short: Claude Opus 5.5,       family: Claude, color: "#008300"}
+markers: {Gemini: o, Claude: s}
+
+# Earlier AES experiment for the report's recap (September 2026 runs, experiment 4 in the AES Matmul database)
+recap:
+  db: /home/ananyaa/Research/firmware/Firmware_AES_Matmul/db/firmware_experiments.db
+  experiment_id: 4
+  models:
+    - {label: Kimi_K2.7_Code,       short: Kimi K2.7 Code}
+    - {label: Claude_Sonnet_5,      short: Claude Sonnet 5}
+    - {label: Gemini_Flash3.5_Lite, short: Gemini 3.5 Flash Lite}
+    - {label: Qwen3.7_Flash,        short: Qwen3.7 Flash}
+
+out_dir: reports/aes-matmul-lookalikes/aes_dynamic                  # dynamic_results.json, combined.csv
+report_dir: reports/aes-matmul-lookalikes/aes_dynamic/overleaf      # LaTeX project: main.tex, deck.tex, figures/, diagrams/, traces/
+
+# Slide grids (aes_static_vs_dynamic.py --slides): models shown per format, top to bottom. IR also shows the
+# earlier experiment's models (recap); its Gemini 3.5 Flash Lite run is left out (same model as the current run).
+slide_grids:
+  ir:  [Gemini_3.5_Flash_Lite, Gemini_3.6_Flash, Gemini_3.8_Flash, Claude_Haiku_5.5_CLI, Claude_Sonnet_5.5_CLI, Claude_Opus_5.5_CLI]
+  asm: [Gemini_3.5_Flash_Lite, Gemini_3.6_Flash, Gemini_3.8_Flash, Claude_Haiku_5.5_CLI, Claude_Sonnet_5.5_CLI, Claude_Opus_5.5_CLI]
