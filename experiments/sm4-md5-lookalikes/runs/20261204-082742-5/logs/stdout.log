@@ -1,9 +1,0 @@
-2026-12-04 08:29:49,535 INFO output /home/ananyaa/research-projects/firmware-73-benchmark/experiments/sm4-md5-lookalikes/runs/20261204-082742-5 | 1 models, runs [5] x 40 prompts = 200 calls
-2026-12-04 08:30:16,914 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__asm_unstripped__confusion.txt  finish=stop  reasoning=yes  tok=70833/2701
-2026-12-04 08:30:43,994 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__asm_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=70787/2526
-2026-12-04 08:31:22,463 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__asm_stripped__confusion.txt  finish=stop  reasoning=yes  tok=70861/3448
-2026-12-04 08:31:54,488 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__asm_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=70815/2649
-2026-12-04 08:32:25,001 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__ir_unstripped__confusion.txt  finish=stop  reasoning=yes  tok=134604/2919
-2026-12-04 08:32:47,089 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__ir_unstripped__diffusion.txt  finish=stop  reasoning=yes  tok=134530/1890
-2026-12-04 08:33:22,388 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__ir_stripped__confusion.txt  finish=stop  reasoning=yes  tok=133431/3093
-2026-12-04 08:34:05,968 INFO ok     Qwen3.7_Max            run1 SM4_real_O3__ir_stripped__diffusion.txt  finish=stop  reasoning=yes  tok=133357/3943
