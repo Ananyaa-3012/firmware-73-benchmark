@@ -65,3 +65,8 @@ Kimi K2.7 Code, Kimi K3). Runs <model>_retry2; answers moved in from <model>_ret
 DeepSeek V4 Pro's run finished with 172/200 answered; all 28 failed/truncated calls were served by Relace (25 ASM, 3 IR
 stripped). Decision (researcher): retry them with `routing: {ignore: [Relace]}` (commit e0fbcd6; review round 6 PASS).
 Run DeepSeek_V4_Pro_retry; answers moved in from DeepSeek_V4_Pro, only non-ok calls re-sent.
+
+## Kimi K2.7 Code second retry, SiliconFlow also excluded (2026-12-04)
+First retry: 37/40 answered; remaining 3 = 1 failed on SiliconFlow (8192-token output cap), 1 failed + 1 truncated on
+Inceptron. Decision (researcher): exclude SiliconFlow as well as Relace (commit 3fb7f20; review round 7 PASS).
+Run Kimi_K2.7_Code_retry2; answers moved in from Kimi_K2.7_Code_retry, only non-ok calls re-sent.
