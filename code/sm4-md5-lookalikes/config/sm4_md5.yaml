@@ -65,12 +65,16 @@ models:
   - {label: Qwen3.7_Plus,               provider: openrouter, model_id: qwen/qwen3.7-plus,                   family: Qwen,     rpm: null}
   - {label: Qwen3.7_Max,                provider: openrouter, model_id: qwen/qwen3.7-max,                    family: Qwen,     rpm: null}
   # ---- OpenRouter: Nemotron
-  - {label: Nemotron_3_Nano_30B,        provider: openrouter, model_id: nvidia/nemotron-3-nano-30b-a3b,      family: Nemotron, rpm: null}
-  - {label: Nemotron_3_Super_120B,      provider: openrouter, model_id: nvidia/nemotron-3-super-120b-a12b,   family: Nemotron, rpm: null}
+  - {label: Nemotron_3_Nano_30B,        provider: openrouter, model_id: nvidia/nemotron-3-nano-30b-a3b,      family: Nemotron, rpm: null,
+     routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
+  - {label: Nemotron_3_Super_120B,      provider: openrouter, model_id: nvidia/nemotron-3-super-120b-a12b,   family: Nemotron, rpm: null,
+     routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
   - {label: Nemotron_3_Ultra_550B,      provider: openrouter, model_id: nvidia/nemotron-3-ultra-550b-a55b,   family: Nemotron, rpm: null}
   # ---- OpenRouter: Kimi
-  - {label: Kimi_K2.7_Code,             provider: openrouter, model_id: moonshotai/kimi-k2.7-code,           family: Kimi,     rpm: null, runs: 1}
-  - {label: Kimi_K3,                    provider: openrouter, model_id: moonshotai/kimi-k3,                  family: Kimi,     rpm: null, runs: 1}
+  - {label: Kimi_K2.7_Code,             provider: openrouter, model_id: moonshotai/kimi-k2.7-code,           family: Kimi,     rpm: null, runs: 1,
+     routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
+  - {label: Kimi_K3,                    provider: openrouter, model_id: moonshotai/kimi-k3,                  family: Kimi,     rpm: null, runs: 1,
+     routing: {ignore: [Relace]}}   # 2026-12-04: second retry of the remaining length-failures, Relace excluded
   # ---- OpenRouter: GPT
   - {label: GPT_5_Nano,                 provider: openrouter, model_id: openai/gpt-5-nano,                   family: GPT,      rpm: null, runs: 1}
   - {label: GPT_5_Mini,                 provider: openrouter, model_id: openai/gpt-5-mini,                   family: GPT,      rpm: null, runs: 1}

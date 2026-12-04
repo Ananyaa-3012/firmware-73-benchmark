@@ -54,3 +54,9 @@ All 8 DeepSeek V4 Flash failures were served by Relace, whose answers run ~3x lo
 1.5-1.9k on DeepInfra / StreamLake / Venice, 0 failures in 108 calls). Decision (researcher): retry the failed calls
 with Relace excluded for DeepSeek V4 Flash (config `routing: {ignore: [Relace]}`, sent as OpenRouter `provider`).
 Retried calls may be served by a different host than the original ones; each call's JSON records served_by.
+
+## Second retry of the remaining failures, Relace excluded (2026-12-04)
+First retry: DeepSeek V4 Flash 8/8, Qwen3.7 Plus 1/1, Nemotron Ultra 3/3, Nemotron Super 14/16, Nemotron Nano 2/3,
+Kimi K3 2/3 (the remaining one served by Relace), Kimi K2.7 Code 3/6 answered. Decision (researcher): retry the
+remaining failures with Relace excluded (config `routing: {ignore: [Relace]}` added for Nemotron Nano, Nemotron Super,
+Kimi K2.7 Code, Kimi K3). Runs <model>_retry2; answers moved in from <model>_retry, only non-ok calls re-sent.
