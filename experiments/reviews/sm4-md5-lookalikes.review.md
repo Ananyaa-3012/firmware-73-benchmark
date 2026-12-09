@@ -1,4 +1,4 @@
-reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024
+reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -264,3 +264,28 @@ None.
 - `git show 417ea7e:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical. `git diff --quiet 417ea7e..HEAD` on the 40 SM4 prompt files -> unchanged.
 - Manifest sha256 vs `sha256sum` (CRLF stripped) -> all 48 match.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 28 passed in 0.76s.
+
+# Round 12 — review of fbdab49..e9dbb1b
+reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae
+VERDICT: PASS
+(Header lines 1-2 updated to e9dbb1b / PASS.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| Gemini_3.5_Flash (google/gemini-3.5-flash) and Gemini_3.1_Pro (google/gemini-3.1-pro-preview): openrouter, family Gemini, runs 1. Header comment says 21 models. | yes | config/sm4_md5.yaml:91-94 | yes. Logged in execution.md. The schema matches run_llm.py (label/provider/model_id/family/rpm/runs; routing is optional). |
+| New test test_openrouter_gemini_models_single_run | yes | tests/test_pipeline.py:276-281 | yes |
+| project.yaml id_format commits | n/a | project.yaml | no net change fbdab49..HEAD |
+
+## Blocking
+None.
+
+## Should fix
+- As for Claude: the OpenRouter Gemini calls send temperature 0.2 + reasoning.enabled. Check that one call per model returns reasoning and that the served model matches (AI Studio answered 3.5 Flash as gemini-3.6-flash).
+- The 17 runs prepared under round 11 hold config snapshots without the Gemini entries. That is expected, and the snapshots are unaffected because the earlier entries are unchanged.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae`, `uncommitted_reviewed_files: []`.
+- `git diff --stat fbdab49..HEAD` -> config (+5/-1), tests (+8), execution.md, review file. No other code changed.
+- Python: 21 models with unique labels. Exact-label `--models Gemini_3.5_Flash,Gemini_3.1_Pro` filter (the same expression as run_llm.py) -> both selected. Gemini_3.5_Flash_Lite is not matched, because labels are split on commas and compared exactly. There are 8 families, unchanged, so the notebook's 7-colour FAM_COL (Gemma excluded) is still enough.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 29 passed in 0.77s.
