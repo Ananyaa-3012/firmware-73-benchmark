@@ -119,3 +119,11 @@ kept in code/sm4-md5-lookalikes/runs/pilot/ but are not part of the results (oth
 MD5_real rebuilt after the rename (2026-12-09): only its 4 IR prompts changed (embedded path now
 ../embench_iot/support/beebsc.c); build_extract.sh's guard listed exactly these 4 as changed and no SM4 prompt.
 No calls had been made on the old MD5 prompts.
+
+## Gemini 3.5 Flash and 3.1 Pro added via OpenRouter (2026-12-09)
+Decision (researcher): add the matrix's other two Gemini models, all 48 prompts, 1 run, through OpenRouter
+(google/gemini-3.5-flash, google/gemini-3.1-pro-preview; no plain gemini-3.1-pro on OpenRouter). AI Studio was tested
+first with one tiny real call per key (2026-12-09, by Claude at the researcher's request): gemini-3.5-flash answered
+on all 3 keys but reported modelVersion gemini-3.6-flash; gemini-3.1-pro-preview returned 429 RESOURCE_EXHAUSTED
+("exceeded your current quota") on all 3 keys. Route differs from Gemini 3.5 Flash Lite (AI Studio).
+Estimated cost of the whole Claude + Gemini + MD5 batch: ~$60.

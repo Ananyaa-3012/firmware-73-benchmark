@@ -271,3 +271,11 @@ def test_stripped_inputs_and_prompts_carry_no_algorithm_name():
     assert any("MD5_real_O3" in f.name for f in files)
     hits = {f.name: m.group(0) for f in files if (m := ALGO_NAMES.search(f.read_text()))}
     assert not hits, hits
+
+
+def test_openrouter_gemini_models_single_run():
+    cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
+    g = {m["label"]: m for m in cfg["models"] if m["family"] == "Gemini" and m["provider"] == "openrouter"}
+    assert {k: v["model_id"] for k, v in g.items()} == {"Gemini_3.5_Flash": "google/gemini-3.5-flash",
+                                                         "Gemini_3.1_Pro": "google/gemini-3.1-pro-preview"}
+    assert all(v["runs"] == 1 for v in g.values())

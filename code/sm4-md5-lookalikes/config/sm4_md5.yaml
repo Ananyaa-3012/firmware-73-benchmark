@@ -54,7 +54,7 @@ providers:
                # (wait grows by retry.wait_s per attempt, capped at max_wait_s; every attempt is logged)
                retry_until_ok: [429, 500, 503, 504], max_wait_s: 300}
 
-# 19 models (16 + 3 Claude added 2026-12-09), taken from the 73-benchmark's model list (configs/models.json).
+# 21 models (16 + 3 Claude + 2 Gemini via OpenRouter, added 2026-12-09), taken from the 73-benchmark's model list (configs/models.json).
 # rpm: requests per minute allowed for that model (null = fill in before running).
 models:
   # ---- OpenRouter: DeepSeek
@@ -88,6 +88,10 @@ models:
   - {label: Claude_Opus_5,              provider: openrouter, model_id: anthropic/claude-opus-5,             family: Claude,   rpm: null, runs: 1}
   # ---- AI Studio: Gemini
   - {label: Gemini_3.5_Flash_Lite,      provider: aistudio,   model_id: gemini-3.5-flash-lite,               family: Gemini,   rpm: 15}
+  # ---- OpenRouter: Gemini (added 2026-12-09, the matrix's other two Gemini models, 1 run; AI Studio not used:
+  #      3.5 Flash answered as gemini-3.6-flash there, 3.1 Pro had no quota on any key - tested 2026-12-09)
+  - {label: Gemini_3.5_Flash,           provider: openrouter, model_id: google/gemini-3.5-flash,             family: Gemini,   rpm: null, runs: 1}
+  - {label: Gemini_3.1_Pro,             provider: openrouter, model_id: google/gemini-3.1-pro-preview,       family: Gemini,   rpm: null, runs: 1}
   # ---- AI Studio: Gemma (API, not local). IDs confirmed 2026-12-04 from the API's model list for this key.
   - {label: Gemma4_26B,                 provider: aistudio,   model_id: gemma-4-26b-a4b-it,                  family: Gemma,    rpm: null}
   - {label: Gemma4_31B,                 provider: aistudio,   model_id: gemma-4-31b-it,                      family: Gemma,    rpm: null}
