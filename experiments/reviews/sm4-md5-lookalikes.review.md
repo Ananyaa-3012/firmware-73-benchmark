@@ -1,4 +1,4 @@
-reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551
+reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
@@ -154,3 +154,45 @@ None.
 - `git diff 3fb7f20..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro routing line.
 - Notebook diff grep for EXCLUDE/savefig/save/open -> only the EXCLUDE change. No new output targets.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.61s.
+
+# Round 9 — incremental review of 525ed95..417ea7e (6d31ef0, b9a722a, 43831b4, 417ea7e)
+reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584
+VERDICT: PASS
+(Header line 1 updated from 525ed95 to 417ea7e. Rounds 1-8 cover everything up to 525ed95. Logged in execution.md as a deviation chosen by the researcher, 2026-12-09.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| 3 Claude models (Haiku/Sonnet/Opus 5.5), openrouter, family Claude, runs 1 (6d31ef0) | yes | config/sm4_md5.yaml:84-88 | yes. The schema matches run_llm.py (label/provider/model_id/family/rpm/runs; routing is optional via .get). `--models` matches exact labels (run_llm.py:334). |
+| report/ helpers (b9a722a) | yes | report/tables.py, trace_snippets.py, quotes.tsv | Researcher's analysis scripts. Not imported by the pipeline. |
+| MD5_real reference: Makefile + embench_md5/ (43831b4) | yes | MD5_real/Makefile, embench_md5/ | yes. The sources are byte-identical to the benchmark's Embench copy. Built with gcc 13.3 -O3, like SM4_real. |
+| `references: [MD5_real]`, MD5_real_O3 in programs (417ea7e) | yes | config/sm4_md5.yaml:8-9 | yes |
+| build_extract.sh builds SM4_<v> + references, checks the MD5_real exit code is 0, takes the prompt count from the config, and fails on a changed existing prompt | yes | pipeline/build_extract.sh | yes, see notes below |
+| extract_asm.py / lift_ir.py select binaries from config programs | yes | extract_asm.py:108, lift_ir.py:102 | yes |
+| run_llm.py `--programs` via select_rows() | yes | run_llm.py:307-311, 327, 334 | yes. It filters by program, then applies --limit. |
+| 3 new tests | yes | tests/test_pipeline.py:238-260 | yes |
+
+## Specific checks
+1. **Prompt-unchanged guard:** the manifest header is `file,program,view,layer,chars,sha256`, so $1 = file and $6 = sha256 are correct. File names contain no commas or quotes. The awk keeps the old sha per file and prints new rows whose file existed before with a different sha, so the logic is right for its purpose. Edge cases:
+   (a) With no previous manifest, the temp file is empty. `NR==FNR` is then true for the new manifest too, so the check passes vacuously. That is acceptable on a first build.
+   (b) An old prompt that disappears is not reported by this check. The count check only partly covers that case.
+2. **Binary selection:** `CFG["programs"]` lists the same 5 SM4_*_O3 names the old glob found. The output file names are per binary, so the ordering change does not matter. Missing binaries are still skipped silently, as before.
+3. **MD5_real function set:** I built into the scratchpad (`make -C MD5_real BIN=<tmp>/u BIN_S=<tmp>/s all`), not into data/. Its `nm --defined-only` T/t list is **identical** to that of ~/Research/firmware/Dataset/binaries_unstripped/md5sum_O3_unstripped (`diff` empty, 22 symbols). The binary exits 0. `git status` was clean afterwards.
+4. **our_functions():** it drops only the 7 CRT start-up symbols. For MD5 it therefore keeps the Embench harness: benchmark, benchmark_body.*, warm_caches, initialise_benchmark, initialise_board, start/stop_trigger, verify_benchmark, the *_beebs heap helpers and main. The benchmark's md5sum binary had the same functions, so this matches the benchmark input. However, it goes beyond a strict reading of "our functions only". -> Should fix (document).
+5. **Notebook:** every plot iterates `VARIANTS` and `NAME`, which are fixed to the 5 SM4 programs, and nothing indexes them by values taken from the data. MD5_real_O3 rows will therefore be silently left out rather than crash the notebook. I agree this is a non-blocking follow-up.
+
+## Blocking
+None.
+
+## Should fix
+- Record in execution.md that MD5_real prompts include the Embench harness functions (they are also in the benchmark's md5sum binary), as a caveat on "our functions only".
+- Notebook: add MD5_real_O3 to VARIANTS/NAME when the baseline is plotted. Until then it is silently absent.
+- Before the Claude runs: run_llm sends temperature 0.2 + top_p 1 + reasoning enabled. Anthropic does not accept non-default temperature with extended thinking. Make one `--limit 1` call per Claude model and check whether OpenRouter rejects the request or silently drops temperature or reasoning. If either is dropped, log it as a deviation, because the record's `settings` field would otherwise misstate the sampling.
+- Optional: make the prompt guard also fail when an old prompt disappears.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 525ed95..HEAD` -> MD5_real/Makefile, embench_md5/*, config, pipeline/{build_extract.sh, build_prompts.py (docstring), extract_asm.py, lift_ir.py, run_llm.py}, tests, report/*, notebook, review file, execution.md. No project.yaml change and no other code.
+- `cmp` of the 8 embench_md5 files against ~/Research/firmware/Dataset/firmware_codes/embench-iot (src/md5sum, support/, config/native/boards/default) -> all identical.
+- MD5_real scratch build: gcc 13.3.0, exit 0. `nm` T/t list diff vs md5sum_O3_unstripped -> empty.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
