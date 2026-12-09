@@ -53,7 +53,7 @@ providers:
                # (wait grows by retry.wait_s per attempt, capped at max_wait_s; every attempt is logged)
                retry_until_ok: [429, 500, 503, 504], max_wait_s: 300}
 
-# 16 models, taken from the 73-benchmark's model list (configs/models.json).
+# 19 models (16 + 3 Claude added 2026-12-09), taken from the 73-benchmark's model list (configs/models.json).
 # rpm: requests per minute allowed for that model (null = fill in before running).
 models:
   # ---- OpenRouter: DeepSeek
@@ -80,6 +80,11 @@ models:
   - {label: GPT_5_Nano,                 provider: openrouter, model_id: openai/gpt-5-nano,                   family: GPT,      rpm: null, runs: 1}
   - {label: GPT_5_Mini,                 provider: openrouter, model_id: openai/gpt-5-mini,                   family: GPT,      rpm: null, runs: 1}
   - {label: GPT_5.6_Sol,                provider: openrouter, model_id: openai/gpt-5.6-sol,                  family: GPT,      rpm: null, runs: 1}
+  # ---- OpenRouter: Claude (added 2026-12-09, researcher: single run, same versions as the 73-benchmark matrix;
+  #      via OpenRouter, not the Claude CLI sandbox the benchmark used)
+  - {label: Claude_Haiku_5.5,           provider: openrouter, model_id: anthropic/claude-haiku-5.5,          family: Claude,   rpm: null, runs: 1}
+  - {label: Claude_Sonnet_5.5,          provider: openrouter, model_id: anthropic/claude-sonnet-5.5,         family: Claude,   rpm: null, runs: 1}
+  - {label: Claude_Opus_5.5,            provider: openrouter, model_id: anthropic/claude-opus-5.5,           family: Claude,   rpm: null, runs: 1}
   # ---- AI Studio: Gemini
   - {label: Gemini_3.5_Flash_Lite,      provider: aistudio,   model_id: gemini-3.5-flash-lite,               family: Gemini,   rpm: 15}
   # ---- AI Studio: Gemma (API, not local). IDs confirmed 2026-12-04 from the API's model list for this key.

@@ -77,3 +77,10 @@ DeepSeek V4 Pro 187/200. All 16 remaining calls ended with finish_reason "length
 SiliconFlow after Relace was excluded), Super 1 (DeepInfra), Kimi K2.7 Code 2 (Inceptron). Decision (researcher):
 retry V4 Pro once more with SiliconFlow also excluded (run DeepSeek_V4_Pro_retry2); the 3 Super / Kimi K2.7 Code
 calls stay missing (reasoning used the full 16384-token budget on two retries).
+
+## Claude models added (2026-12-09)
+DeepSeek V4 Pro second retry: 200/200 answered. Decision (researcher): also run Claude Haiku 5.5, Sonnet 5.5 and
+Opus 5.5 (the versions in the 73-benchmark matrix), 1 run each, through the existing pipeline via OpenRouter
+(anthropic/claude-*-5.5), same settings as the other models. Deviation from the 73-benchmark, which ran Claude through
+the Claude CLI sandbox (effort high): route and settings differ, so Claude's SM4 scores are not directly comparable
+with its benchmark / AES scores. Runs named Claude_<model>.
