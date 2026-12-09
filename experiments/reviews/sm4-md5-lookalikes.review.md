@@ -1,5 +1,5 @@
-reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584
-VERDICT: PASS
+reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937
+VERDICT: FAIL
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
 ## Plan coverage (table)
@@ -195,4 +195,42 @@ None.
 - `git diff --stat 525ed95..HEAD` -> MD5_real/Makefile, embench_md5/*, config, pipeline/{build_extract.sh, build_prompts.py (docstring), extract_asm.py, lift_ir.py, run_llm.py}, tests, report/*, notebook, review file, execution.md. No project.yaml change and no other code.
 - `cmp` of the 8 embench_md5 files against ~/Research/firmware/Dataset/firmware_codes/embench-iot (src/md5sum, support/, config/native/boards/default) -> all identical.
 - MD5_real scratch build: gcc 13.3.0, exit 0. `nm` T/t list diff vs md5sum_O3_unstripped -> empty.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
+
+# Round 10 — incremental review of 417ea7e..a2ce755 (6d75120: MD5_real build outputs + 8 prompts)
+reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937
+VERDICT: FAIL
+(Header lines 1-2 updated to a2ce755 / FAIL, so that the file's first verdict line reflects this round.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| MD5_real binaries, ASM, IR (6d75120) | yes | data/bin, data/asm, data/ir `*/MD5_real_O3*` | **no**: the stripped IR contains an algorithm name (see Blocking) |
+| 8 MD5_real_O3 prompts + 8 manifest rows | yes | prompts/, prompts/manifest.csv:42-49 | additions only. The sha256 values match. |
+| project.yaml id_format commits (21b1ee3, a2ce755) | n/a | project.yaml | no net change |
+
+## Blocking
+1. **The algorithm name leaks into the stripped MD5 inputs.** `assert()` in Embench's beebsc.c embeds `__FILE__`. Because the Makefile compiles `../embench_md5/support/beebsc.c`, the string "md5" ends up in the binary's .rodata:
+   `data/ir/stripped/MD5_real_O3.ll:14: @global_var_21a8 = constant [32 x i8] c"../embench_md5/support/beebsc.c\00"`
+   The same line is in `prompts/MD5_real_O3__ir_stripped__confusion.txt:60` and `__ir_stripped__diffusion.txt:40` (and in the unstripped IR prompts). `strings data/bin/stripped/MD5_real_O3` shows it too.
+   This breaks the spec's held-fixed rule: "No algorithm name appears in the stripped inputs or stripped prompts". The benchmark's own `md5sum_O3_stripped` has `/home/meishtypande/.../embench-iot/support/beebsc.c` instead, which contains no "md5". So this is a difference from the benchmark input, not something inherited from it. The stripped ASM is clean (0 hits).
+   Fix (implementer): stop the source path from naming the algorithm. Either rename `embench_md5/` to a neutral name, or add `-fmacro-prefix-map=` to MD5_real's CFLAGS. Do not use -DNDEBUG, which would change the code. Then rebuild the 8 MD5 prompts. The 40 SM4 prompts are unaffected, and the prompt-unchanged guard does not check new rows. The round-9 review missed this: I checked only the `nm` function set, not the strings.
+2. **No test catches it.** The spec says the no-name rule is "checked case-insensitively by the tests". tests/test_pipeline.py has no such scan covering MD5_real_O3 and the names md5/sms4/sm4/lucifer/sbox/`_at_`, and all 27 tests pass with the leak present. Add a test over `prompts/*_stripped__*.txt` and `data/{asm,ir}/stripped/*`.
+
+## Should fix
+- **Function coverage differs between views** (our_functions() = 15 functions):
+  - unstripped IR: 15/15;
+  - stripped IR: 14/15, missing 0x1580 `benchmark_body.constprop.0` (present in the stripped ASM as FUN_00101580);
+  - ASM, both views: 13/15, missing the thunks `warm_caches` (0x17e0) and `benchmark` (0x17f0).
+  
+  `md5` itself is present in all four. The spec says functions missed in stripped binaries are added from the unstripped twin's addresses. That is evidently not happening for RetDec's stripped IR here (SM4 programs had 5/5 in both). Either add the missing function or record the gap in execution.md.
+- The round-9 should-fixes still stand (Claude temperature+reasoning probe, notebook VARIANTS).
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937`, `uncommitted_reviewed_files: []`.
+- `git diff --numstat --diff-filter=MDR 417ea7e..HEAD` -> only manifest.csv (+8/-0), review file and execution.md. All code changes are additions.
+- `git show 417ea7e:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical (header + 40 old rows). `git diff --quiet 417ea7e..HEAD` on the 40 old prompt files -> no change.
+- Manifest sha256 vs `sha256sum` of each file (after stripping the CSV's CRLF) -> all 48 match. The manifest has 49 lines.
+- `grep -ciE 'md5|sms4|sm4|lucifer|sbox|_at_'` -> stripped ASM 0; stripped IR 1 and the two stripped IR prompts 1 each, all on the `embench_md5` path.
+- `grep -c '^define'` on the MD5 IR -> unstripped 15, stripped 14. `our_functions(data/bin/unstripped/MD5_real_O3)` -> 15. ASM labels -> 13 in both views.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
