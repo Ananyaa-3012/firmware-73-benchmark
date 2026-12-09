@@ -147,3 +147,5 @@ Opus 5's 4 content_filter refusals are recorded above and not repeated. Retry af
 | Nemotron_3_Nano_30B_md5 | run4 | MD5_real_O3__asm_stripped__confusion | failed | length | Nebius | 16384 |
 | Nemotron_3_Nano_30B_md5 | run4 | MD5_real_O3__ir_stripped__diffusion | failed | length | Nebius | 16384 |
 | Nemotron_3_Nano_30B_md5 | run5 | MD5_real_O3__asm_stripped__confusion | failed | length | Nebius | 16384 |
+Decision (researcher, 2026-12-09 ~10:55): retry only Gemini 3.5 Flash's truncated call (run Gemini_3.5_Flash_retry,
+answers moved in from Gemini_3.5_Flash); Nemotron Nano's 4 failed MD5_real calls are NOT retried and stay missing.
