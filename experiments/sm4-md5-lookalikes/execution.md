@@ -136,3 +136,14 @@ settings: Claude Haiku 4.5 and Sonnet 5 accepted the same request (temperature 0
 The session was stopped after the 4 refusals (Claude, to avoid further cost). Decision (researcher): drop Claude
 Opus 5 from this experiment and record the refusal as a result. Its run folder (4 refused calls) is kept.
 Negative result: Claude Opus 5 declines to score confusion/diffusion of these decompiled cipher programs via OpenRouter.
+
+## Calls without a full answer, Claude / Gemini / MD5 runs (snapshot 2026-12-09 10:46, runs still in progress)
+Opus 5's 4 content_filter refusals are recorded above and not repeated. Retry after the runs finish.
+
+| Run | Run no. | Prompt | Status | Finish | Served by | Output tokens |
+|---|---|---|---|---|---|---|
+| Gemini_3.5_Flash | run1 | SM4_second_O3__asm_stripped__confusion | truncated | length | Google | 16380 |
+| Nemotron_3_Nano_30B_md5 | run1 | MD5_real_O3__asm_unstripped__confusion | failed | length | Nebius | 16384 |
+| Nemotron_3_Nano_30B_md5 | run4 | MD5_real_O3__asm_stripped__confusion | failed | length | Nebius | 16384 |
+| Nemotron_3_Nano_30B_md5 | run4 | MD5_real_O3__ir_stripped__diffusion | failed | length | Nebius | 16384 |
+| Nemotron_3_Nano_30B_md5 | run5 | MD5_real_O3__asm_stripped__confusion | failed | length | Nebius | 16384 |
