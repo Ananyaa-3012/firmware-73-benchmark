@@ -25,7 +25,7 @@ if os.environ.get("RP_RUN_DIR"):
     from run_context import RunContext
     CTX = RunContext.from_env()
 CFG = CTX.config() if CTX else yaml.safe_load((ROOT / "config" / "sm4_md5.yaml").read_text())
-PROMPTS = ROOT / CFG["prompts_dir"]                                     # the 40 filled prompts + manifest.csv
+PROMPTS = ROOT / CFG["prompts_dir"]                                     # the filled prompts (8 per program) + manifest.csv
 
 
 def load_env(path: Path) -> None:
@@ -304,10 +304,17 @@ def run_one(model: dict, run: int, row: dict) -> tuple[str, dict | None]:
     return status, fail
 
 
+def select_rows(rows: list, programs: str | None, limit: int | None) -> list:
+    """The manifest rows to send, in manifest order: only the comma-separated `programs` (all if None),
+    then the first `limit` of those (all if None)."""
+    keep = set(programs.split(",")) if programs else None
+    return [r for r in rows if keep is None or r["program"] in keep][:limit]
+
+
 def main() -> int:
     """Parse the options, then send every prompt to every selected model, `runs` times.
 
-    Options: --models (comma-separated labels), --runs, --limit (first N prompts only), --dry-run (print the
+    Options: --models (comma-separated labels), --programs (comma-separated program names), --runs, --limit (first N prompts only), --dry-run (print the
     number of calls and stop). Order: model → run → prompt, so one model finishes before the next starts.
     In all cases (finish, error or Ctrl-C) the `finally` block flushes queued Langfuse traces and writes
     metrics/summary_<TAG>.json: per-model counts of ok / failed / truncated / skipped, and a `failures` list
@@ -317,13 +324,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", help="comma-separated labels (default: all in the config)")
     ap.add_argument("--runs", type=int, help="runs per model (default: the model's `runs`, else the config's)")
+    ap.add_argument("--programs", help="comma-separated program names, e.g. MD5_real_O3 (default: all in the manifest)")
     ap.add_argument("--limit", type=int, help="only the first N prompts (for a test)")
     ap.add_argument("--dry-run", action="store_true", help="count the calls, send nothing")
     a = ap.parse_args()
     tag = a.models.replace(",", "+") if a.models else "all"
     setup_logging(tag)
 
-    rows = list(csv.DictReader(open(PROMPTS / "manifest.csv")))[: a.limit]          # the prompts, in manifest order
+    rows = select_rows(list(csv.DictReader(open(PROMPTS / "manifest.csv"))), a.programs, a.limit)
     models = [m for m in CFG["models"] if not a.models or m["label"] in a.models.split(",")]
     runs_of = {m["label"]: a.runs or m.get("runs") or CFG["runs"] for m in models}
     total = sum(runs_of.values()) * len(rows)

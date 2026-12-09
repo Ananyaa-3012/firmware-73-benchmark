@@ -5,7 +5,8 @@ experiment_id: sm4-md5-lookalikes
 
 # ---- programs and builds (step 1-2)
 variants: [real, first, second, third, fourth]          # folders SM4_<v>/ (read by build_extract.sh)
-programs: [SM4_real_O3, SM4_first_O3, SM4_second_O3, SM4_third_O3, SM4_fourth_O3]
+references: [MD5_real]                                  # baseline folders built as named (2026-12-09: MD5, 2nd baseline)
+programs: [SM4_real_O3, SM4_first_O3, SM4_second_O3, SM4_third_O3, SM4_fourth_O3, MD5_real_O3]
 # compiler and flags live in each SM4_<v>/Makefile (gcc 13.3.0, -O3, same as the benchmark's sm4 binary)
 
 # ---- folders

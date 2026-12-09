@@ -84,3 +84,15 @@ Opus 5.5 (the versions in the 73-benchmark matrix), 1 run each, through the exis
 (anthropic/claude-*-5.5), same settings as the other models. Deviation from the 73-benchmark, which ran Claude through
 the Claude CLI sandbox (effort high): route and settings differ, so Claude's SM4 scores are not directly comparable
 with its benchmark / AES scores. Runs named Claude_<model>.
+
+## Deviation: MD5_real as a second baseline; Claude in the same runs (2026-12-09)
+Decision (researcher): add real MD5 as a second baseline next to SM4_real, so each look-alike can be compared with
+both the cipher whose structure it keeps (SM4) and the algorithm its constants come from (MD5). The researcher judged
+this a small deviation, recorded here rather than as a new experiment or spec. MD5_real = the 73-benchmark's md5sum
+source, unchanged (Embench-IoT md5sum + its native harness, copied to code/sm4-md5-lookalikes/embench_md5/), built
+like SM4_real (gcc 13.3.0 -O3, section GC; same functions as the benchmark's md5sum binary, which used gcc 11.4.0).
+Pipeline: config `references: [MD5_real]` + MD5_real_O3 in `programs` (8 new prompts; the 40 existing prompts must
+stay byte-identical, checked by build_extract.sh); run_llm.py `--programs` option. Runs: the 14 earlier models get
+MD5_real only (runs <model>_md5, same runs per model as before); Claude Haiku/Sonnet/Opus 5.5 get all 6 programs,
+1 run (runs Claude_<model>). A one-prompt Claude test (pilot, not counted) checks how OpenRouter handles
+temperature 0.2 with reasoning on for Anthropic models.

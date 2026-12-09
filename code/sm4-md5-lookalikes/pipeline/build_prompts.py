@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fill the 4 templates (prompts/templates/<asm|ir>_<layer>.txt) with the WHOLE program text from
-data/asm/ and data/ir/, one prompt per (program, view, layer) = 40 files in prompts/, plus prompts/manifest.csv
+data/asm/ and data/ir/, one prompt per (program, view, layer) = programs x views x layers files in prompts/, plus prompts/manifest.csv
 (file, program, view, layer, chars, sha256). run_llm.py only reads prompts/. Needs only pyyaml."""
 import csv
 import hashlib

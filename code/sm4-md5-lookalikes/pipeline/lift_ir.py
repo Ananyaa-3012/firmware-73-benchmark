@@ -92,14 +92,15 @@ def lift(binary: Path, kind: str) -> Path:
     return out
 
 def main() -> int:
-    """Lift all binaries in data/bin/{unstripped,stripped}/ (SM4_*_O3) and print one line per file.
+    """Lift all binaries in data/bin/{unstripped,stripped}/ (the config's programs) and print one line per file.
 
     Stops with a message if RetDec is not where the config says, or if nothing has been built. Each output
     line shows the file size and its first line, which should be RetDec's `source_filename = "test"`.
     """
     if not Path(RETDEC).is_file():
         sys.exit(f"RetDec not found at {RETDEC} (config: retdec_bin)")
-    bins = [(kind, p) for kind in KINDS for p in sorted((DATA / "bin" / kind).glob("SM4_*_O3"))]
+    bins = [(kind, DATA / "bin" / kind / name) for kind in KINDS for name in CFG["programs"]
+            if (DATA / "bin" / kind / name).is_file()]          # the config's programs (SM4_* and MD5_real)
     if not bins:
         sys.exit(f"no binaries in {DATA / 'bin'} - build first")
     for kind, binary in bins:

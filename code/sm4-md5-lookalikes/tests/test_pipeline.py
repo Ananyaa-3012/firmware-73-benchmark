@@ -233,3 +233,28 @@ def test_openrouter_sends_model_routing(rl, monkeypatch):
     rl.call_openrouter("m", "p", {"ignore": ["Relace"]})
     rl.call_openrouter("m", "p")
     assert sent[0]["provider"] == {"ignore": ["Relace"]} and "provider" not in sent[1]
+
+
+# ---------------------------------------------------------------- MD5_real baseline (added 2026-12-09)
+
+def test_md5_reference_is_configured():
+    """MD5_real is built from its own folder (references) and is one of the programs."""
+    cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
+    assert cfg["references"] == ["MD5_real"]
+    assert cfg["programs"][-1] == "MD5_real_O3" and cfg["programs"][:5] == PROGRAMS
+    assert (ROOT / "MD5_real/Makefile").is_file() and (ROOT / "embench_md5/src/md5.c").is_file()
+
+
+def test_select_rows_filters_programs_then_limits(rl):
+    rows = [{"program": p, "file": f"{p}__{i}"} for p in ("SM4_real_O3", "MD5_real_O3") for i in range(3)]
+    assert [r["file"] for r in rl.select_rows(rows, "MD5_real_O3", None)] == [f"MD5_real_O3__{i}" for i in range(3)]
+    assert [r["file"] for r in rl.select_rows(rows, None, 2)] == ["SM4_real_O3__0", "SM4_real_O3__1"]
+    assert len(rl.select_rows(rows, "SM4_real_O3,MD5_real_O3", None)) == 6
+    assert rl.select_rows(rows, "MD5_real_O3", 1) == [rows[3]]
+
+
+def test_claude_models_single_run():
+    cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
+    claude = {m["label"]: m for m in cfg["models"] if m["family"] == "Claude"}
+    assert set(claude) == {"Claude_Haiku_5.5", "Claude_Sonnet_5.5", "Claude_Opus_5.5"}
+    assert all(m["runs"] == 1 and m["provider"] == "openrouter" for m in claude.values())

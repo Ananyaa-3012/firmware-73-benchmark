@@ -100,12 +100,13 @@ def extract(binary: Path, kind: str, project_dir: str) -> tuple[Path, int]:
 
 
 def main() -> int:
-    """Disassemble all binaries in data/bin/{unstripped,stripped}/ (SM4_*_O3) and print one line per file.
+    """Disassemble all binaries in data/bin/{unstripped,stripped}/ (the config's programs) and print one line per file.
 
     Stops with a message if nothing has been built. Ghidra's project files live in a temporary folder that
     is deleted at the end, so nothing Ghidra-specific ends up in the repo.
     """
-    bins = [(kind, p) for kind in KINDS for p in sorted((DATA / "bin" / kind).glob("SM4_*_O3"))]
+    bins = [(kind, DATA / "bin" / kind / name) for kind in KINDS for name in CFG["programs"]
+            if (DATA / "bin" / kind / name).is_file()]          # the config's programs (SM4_* and MD5_real)
     if not bins:
         sys.exit(f"no binaries in {DATA / 'bin'} - run make in each SM4_<v> folder first")
     with tempfile.TemporaryDirectory() as project_dir:
