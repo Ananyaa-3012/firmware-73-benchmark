@@ -242,7 +242,7 @@ def test_md5_reference_is_configured():
     cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
     assert cfg["references"] == ["MD5_real"]
     assert cfg["programs"][-1] == "MD5_real_O3" and cfg["programs"][:5] == PROGRAMS
-    assert (ROOT / "MD5_real/Makefile").is_file() and (ROOT / "embench_md5/src/md5.c").is_file()
+    assert (ROOT / "MD5_real/Makefile").is_file() and (ROOT / "embench_iot/src/md5.c").is_file()
 
 
 def test_select_rows_filters_programs_then_limits(rl):
@@ -258,3 +258,16 @@ def test_claude_models_single_run():
     claude = {m["label"]: m for m in cfg["models"] if m["family"] == "Claude"}
     assert set(claude) == {"Claude_Haiku_5.5", "Claude_Sonnet_5.5", "Claude_Opus_5.5"}
     assert all(m["runs"] == 1 and m["provider"] == "openrouter" for m in claude.values())
+
+
+ALGO_NAMES = re.compile(r"md5|sms4|sm4|lucifer|sbox|@[A-Za-z][A-Za-z0-9_]*_at_[0-9a-f]+", re.I)
+
+
+def test_stripped_inputs_and_prompts_carry_no_algorithm_name():
+    """Every stripped input (asm, IR) and stripped prompt, for every program incl. MD5_real: no algorithm name
+    (also not in embedded strings such as source paths) and no RetDec crypto label."""
+    files = [*(ROOT / "data/asm/stripped").glob("*.s"), *(ROOT / "data/ir/stripped").glob("*.ll"),
+             *(ROOT / "prompts").glob("*__*_stripped__*.txt")]
+    assert any("MD5_real_O3" in f.name for f in files)
+    hits = {f.name: m.group(0) for f in files if (m := ALGO_NAMES.search(f.read_text()))}
+    assert not hits, hits

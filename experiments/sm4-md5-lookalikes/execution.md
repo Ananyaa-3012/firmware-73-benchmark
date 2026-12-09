@@ -99,3 +99,13 @@ temperature 0.2 with reasoning on for Anthropic models.
 Note (review round 9): MD5_real's prompts include the Embench harness functions (main, benchmark, benchmark_body,
 warm_caches, initialise_*, start/stop_trigger, verify_benchmark, *_beebs heap helpers), since our_functions() drops
 only compiler start-up code. The benchmark's md5sum binary contains the same 22 functions.
+
+## Review round 10 FAIL and fix (2026-12-09)
+The stripped MD5_real IR (and its 2 IR prompts) contained "md5": assert() in Embench's beebsc.c embeds the source
+path, which was ../embench_md5/support/beebsc.c. Fix: folder renamed embench_md5 -> embench_iot (code unchanged; the
+benchmark's own binary carries .../embench-iot/support/beebsc.c), MD5_real rebuilt; new test scans every stripped
+input and prompt for md5/sms4/sm4/lucifer/sbox and RetDec crypto labels.
+Known gap (not fixed, recorded): the views of MD5_real do not hold the same functions. our_functions() = 15;
+unstripped IR 15, stripped IR 14 (no benchmark_body.constprop.0), ASM 13 in both views (the two one-jump thunks
+warm_caches and benchmark are not listed). md5() itself is in all four views. The SM4 programs have all functions in
+every view.

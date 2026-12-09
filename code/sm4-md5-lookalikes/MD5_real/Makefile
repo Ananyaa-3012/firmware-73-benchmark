@@ -1,7 +1,7 @@
 # Real MD5 reference, the counterpart of SM4_real for the "closer to SM4 or to MD5?" comparison.
 # Source = the 73-benchmark's md5sum program, unchanged: Embench-IoT md5sum (src/md5.c, Creationix MD5, MIT) with
 # Embench's native harness (support/main.c, beebsc.c, board.c + board/boardsupport.c), copied verbatim into
-# ../embench_md5/. main prints nothing, so no algorithm name reaches the stripped inputs.
+# ../embench_iot/. main prints nothing, so no algorithm name reaches the stripped inputs.
 # Built like SM4_real (gcc 13.3.0, -O3), NOT like the benchmark's md5sum binary (gcc 11.4.0): same compiler as the
 # SM4 variants. Section flags + -gc-sections, HAVE_BOARDSUPPORT_H / WARMUP_HEAT as Embench's native build passes them.
 # Binaries go straight to the experiment's data folder:
@@ -9,7 +9,7 @@
 CC     = gcc
 CFLAGS = -O3 -fdata-sections -ffunction-sections -DHAVE_BOARDSUPPORT_H=1 -DWARMUP_HEAT=1
 LDFLAGS = -Wl,-gc-sections
-E      = ../embench_md5
+E      = ../embench_iot
 SRC    = $(E)/src/md5.c $(E)/support/main.c $(E)/support/beebsc.c $(E)/support/board.c
 CFLAGS += -I$(E)/support -I$(E)/board
 NAME   = MD5_real_O3
