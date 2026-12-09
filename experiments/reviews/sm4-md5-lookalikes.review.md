@@ -1,5 +1,5 @@
-reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937
-VERDICT: FAIL
+reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024
+VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 
 ## Plan coverage (table)
@@ -234,3 +234,33 @@ VERDICT: FAIL
 - `grep -ciE 'md5|sms4|sm4|lucifer|sbox|_at_'` -> stripped ASM 0; stripped IR 1 and the two stripped IR prompts 1 each, all on the `embench_md5` path.
 - `grep -c '^define'` on the MD5 IR -> unstripped 15, stripped 14. `our_functions(data/bin/unstripped/MD5_real_O3)` -> 15. ASM labels -> 13 in both views.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
+
+# Round 11 — review of a2ce755..fbdab49 (07eeaf5, a5b647b, fbdab49)
+reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024
+VERDICT: PASS
+(Header lines 1-2 updated to fbdab49 / PASS.)
+
+## Plan coverage (table)
+| Change | Implemented | Where | As planned |
+|---|---|---|---|
+| Round-10 blocking 1: embench_md5 -> embench_iot, Makefile `E` updated (07eeaf5) | yes | MD5_real/Makefile:4,12, embench_iot/* | yes. All 8 source files are git renames at 100% similarity, so no code changed. |
+| Round-10 blocking 2: test for algorithm names in stripped inputs/prompts (07eeaf5) | yes | tests/test_pipeline.py:263-273 | yes. It scans data/asm/stripped, data/ir/stripped and prompts/*_stripped__*, asserts that MD5_real_O3 is included, and uses the pattern md5/sms4/sm4/lucifer/sbox/`@…_at_<hex>`, case-insensitive. |
+| Claude entries = matrix versions Haiku 4.5 / Sonnet 5 / Opus 5, runs 1 (a5b647b) | yes | config/sm4_md5.yaml:84-88, test updated | yes. Logged in execution.md. The 5.5 pilot answers are kept out of the results. |
+| MD5_real rebuild (fbdab49) | yes | data/bin/*/MD5_real_O3, data/ir/*/MD5_real_O3.ll, the 4 MD5 IR prompts, 4 manifest rows | yes. The only content change is the embedded path line. |
+| Round-10 should-fix: function-coverage gap recorded | yes | execution.md "Review round 10 FAIL and fix" | yes (15 / 14 / 13 / 13 functions, md5 present in all views) |
+
+## Blocking
+None.
+
+## Should fix
+- Claude sampling: the pilot noted in execution.md returned reasoning text only from Haiku 5.5. With temperature 0.2 + reasoning enabled, it is still unconfirmed what OpenRouter actually applies for the Claude models. Before the full run, check a single call per model on the new versions (4.5 / 5) and log the result.
+- Notebook VARIANTS/NAME still lack MD5_real_O3 (known follow-up).
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> `reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024`, `uncommitted_reviewed_files: []`.
+- `git diff --name-status -M a2ce755..HEAD` -> the embench_iot files are R100. The modified files are only the Makefile, config, tests, the MD5_real bins, its 2 IR files, its 4 IR prompts and manifest.csv. Outside code/: execution.md and the review file only.
+- `git diff a2ce755..HEAD -- prompts data/ir` -> each changed text file has the single line `../embench_md5/support/beebsc.c` -> `../embench_iot/support/beebsc.c`, plus the 4 MD5 IR manifest rows (new sha256 values, same char counts).
+- `grep -liE 'md5|sms4|sm4|lucifer|sbox|_at_' data/asm/stripped/* data/ir/stripped/* prompts/*_stripped__*.txt` -> no files. `strings data/bin/stripped/MD5_real_O3 | grep -iE 'md5|sm4'` -> only `../embench_iot/support/beebsc.c` (no match on the names).
+- `git show 417ea7e:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical. `git diff --quiet 417ea7e..HEAD` on the 40 SM4 prompt files -> unchanged.
+- Manifest sha256 vs `sha256sum` (CRLF stripped) -> all 48 match.
+- `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 28 passed in 0.76s.
