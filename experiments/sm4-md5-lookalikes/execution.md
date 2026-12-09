@@ -96,3 +96,6 @@ stay byte-identical, checked by build_extract.sh); run_llm.py `--programs` optio
 MD5_real only (runs <model>_md5, same runs per model as before); Claude Haiku/Sonnet/Opus 5.5 get all 6 programs,
 1 run (runs Claude_<model>). A one-prompt Claude test (pilot, not counted) checks how OpenRouter handles
 temperature 0.2 with reasoning on for Anthropic models.
+Note (review round 9): MD5_real's prompts include the Embench harness functions (main, benchmark, benchmark_body,
+warm_caches, initialise_*, start/stop_trigger, verify_benchmark, *_beebs heap helpers), since our_functions() drops
+only compiler start-up code. The benchmark's md5sum binary contains the same 22 functions.
