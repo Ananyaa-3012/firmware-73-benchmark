@@ -37,7 +37,7 @@ target datalayout = "e-m:e-p:64:64-i64:64-f80:128-n8:16:32:64-S128"
 @global_var_4c50 = local_unnamed_addr global i64 0
 @global_var_4c48 = local_unnamed_addr global i64 0
 @global_var_21f0 = constant [16 x i8] c"init_heap_beebs\00"
-@global_var_21a8 = constant [32 x i8] c"../embench_md5/support/beebsc.c\00"
+@global_var_21a8 = constant [32 x i8] c"../embench_iot/support/beebsc.c\00"
 @global_var_21c8 = constant [32 x i8] c"heap_size % sizeof(void *) == 0\00"
 @0 = external global i32
 @global_var_4020 = local_unnamed_addr global i8 0

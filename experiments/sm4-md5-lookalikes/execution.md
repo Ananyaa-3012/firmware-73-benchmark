@@ -116,3 +116,6 @@ Sonnet 5 and Opus 5, which the researcher asked for. Config now: anthropic/claud
 claude-opus-5 (1 run). The one-prompt pilot (2026-12-09, SM4_real asm_unstripped confusion) used the 5.5 models; its 3
 answers (HTTP 200, scores Haiku 5.5 0.85, Sonnet 5.5 0.93, Opus 5.5 0.85; reasoning text only from Haiku 5.5) are
 kept in code/sm4-md5-lookalikes/runs/pilot/ but are not part of the results (other model versions).
+MD5_real rebuilt after the rename (2026-12-09): only its 4 IR prompts changed (embedded path now
+../embench_iot/support/beebsc.c); build_extract.sh's guard listed exactly these 4 as changed and no SM4 prompt.
+No calls had been made on the old MD5 prompts.
