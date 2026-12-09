@@ -109,3 +109,10 @@ Known gap (not fixed, recorded): the views of MD5_real do not hold the same func
 unstripped IR 15, stripped IR 14 (no benchmark_body.constprop.0), ASM 13 in both views (the two one-jump thunks
 warm_caches and benchmark are not listed). md5() itself is in all four views. The SM4 programs have all functions in
 every view.
+
+## Claude versions corrected (2026-12-09)
+The Claude entries first used Haiku/Sonnet/Opus 5.5; the 73-benchmark's experiment_matrix.json lists Claude Haiku 4.5,
+Sonnet 5 and Opus 5, which the researcher asked for. Config now: anthropic/claude-haiku-4.5, claude-sonnet-5,
+claude-opus-5 (1 run). The one-prompt pilot (2026-12-09, SM4_real asm_unstripped confusion) used the 5.5 models; its 3
+answers (HTTP 200, scores Haiku 5.5 0.85, Sonnet 5.5 0.93, Opus 5.5 0.85; reasoning text only from Haiku 5.5) are
+kept in code/sm4-md5-lookalikes/runs/pilot/ but are not part of the results (other model versions).

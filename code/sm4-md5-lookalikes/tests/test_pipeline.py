@@ -256,7 +256,7 @@ def test_select_rows_filters_programs_then_limits(rl):
 def test_claude_models_single_run():
     cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
     claude = {m["label"]: m for m in cfg["models"] if m["family"] == "Claude"}
-    assert set(claude) == {"Claude_Haiku_5.5", "Claude_Sonnet_5.5", "Claude_Opus_5.5"}
+    assert set(claude) == {"Claude_Haiku_4.5", "Claude_Sonnet_5", "Claude_Opus_5"}
     assert all(m["runs"] == 1 and m["provider"] == "openrouter" for m in claude.values())
 
 
