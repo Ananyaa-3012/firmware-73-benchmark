@@ -16,7 +16,7 @@
 | 2026-12-04 | Pipeline scripts to be written by the researcher, from scratch; Langfuse: new dedicated project | researcher |
 
 ## Negative results
-(none yet)
+- 2026-12-09: Claude Opus 5 refused every call (finish_reason content_filter); dropped. See "Claude Opus 5 dropped" below.
 
 ## Implementation review round 1 (2026-12-04)
 Review of commit 5a16c7b: FAIL (no tests; SM4_real's printed "sms4" text in stripped IR; should-fixes). Fixed:
@@ -127,3 +127,12 @@ first with one tiny real call per key (2026-12-09, by Claude at the researcher's
 on all 3 keys but reported modelVersion gemini-3.6-flash; gemini-3.1-pro-preview returned 429 RESOURCE_EXHAUSTED
 ("exceeded your current quota") on all 3 keys. Route differs from Gemini 3.5 Flash Lite (AI Studio).
 Estimated cost of the whole Claude + Gemini + MD5 batch: ~$60.
+
+## Claude Opus 5 dropped: refused by the content filter (2026-12-09)
+Run Claude_Opus_5 (OpenRouter anthropic/claude-opus-5, served by Claude Platform on AWS) answered none of its first
+4 calls: each returned HTTP 200 with finish_reason "content_filter" and an empty answer (no reasoning, no token
+counts recorded). Prompts: SM4_real_O3, asm unstripped/stripped, confusion/diffusion. Not caused by the sampling
+settings: Claude Haiku 4.5 and Sonnet 5 accepted the same request (temperature 0.2, top_p 1, reasoning on).
+The session was stopped after the 4 refusals (Claude, to avoid further cost). Decision (researcher): drop Claude
+Opus 5 from this experiment and record the refusal as a result. Its run folder (4 refused calls) is kept.
+Negative result: Claude Opus 5 declines to score confusion/diffusion of these decompiled cipher programs via OpenRouter.
