@@ -48,7 +48,7 @@ if os.environ.get("SM4_ALL_RUNS_DONE") == "1":   # researcher confirmed every ru
     done = {p.name for p in RUNS.iterdir() if p.is_dir()}
 rows = []
 for f in glob.glob(str(RUNS / "*/artifacts/calls/*/run*/*.json")):
-    if Path(f).parents[4].name not in done:
+    if Path(f).parents[4].name not in done or "smoke" in Path(f).parents[4].name:   # smoke answers are copied into the full run
         continue
     d = json.load(open(f))
     if d["status"] != "ok" or d["model"] in EXCLUDE or d["program"] not in NAME:

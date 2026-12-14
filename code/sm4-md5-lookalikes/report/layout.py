@@ -136,7 +136,15 @@ NOTES = {
     "GPT_5_Mini": "It identifies the stripped DeadCode binary as Blowfish.",
     "GPT_5.6_Sol": "It reads the code precisely, including UserFlag's flag split on stripped IR, but treats the carries "
                    "of modular addition as enough non-linearity, so it separates the programs very little.",
-    "Gemini_3.5_Flash_Lite": "It answers almost only 0.95 or 0.98 on both calls, so its pairs barely move between "
+    "Claude_Opus_5": "It was run with a system prompt, unlike every other model, because without one the provider's "
+                     "content filter refused every call, and two of its calls on stripped IR were still cut off by "
+                     "the filter, so it has 22 of 24 points. On assembly it takes SameCFG apart, writing that it keeps "
+                     "the genuine S-box key schedule but that encrypt() substitutes an affine $3b+7$ map with ADD/AND "
+                     "mixing, and lowers the confusion "
+                     "score to 0.62 on stripped assembly against 0.93 for Real\\_SM4. Its ArithOnly confusion gap "
+                     "(about $-0.20$, over three points) is the largest of any model, and its SameCFG gap (about "
+                     "$-0.11$) is second only to Kimi K3's.",
+    "Gemini_3.5_Flash_Lite":"It answers almost only 0.95 or 0.98 on both calls, so its pairs barely move between "
                              "programs.",
 }
 quotes = [l.split("\t") for l in (OUT / "traces/index.tsv").read_text().splitlines() if l]
