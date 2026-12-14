@@ -180,7 +180,7 @@ def test_aistudio_key_rotation_on_429(rl, monkeypatch):
     """A 429 switches to the next AI Studio key at once (no wait); the call then succeeds."""
     used = []
 
-    def fake_call(model_id, prompt, routing=None):
+    def fake_call(model_id, prompt, routing=None, system=None):
         used.append(rl.api_key("aistudio")[0])
         return {"http": 429, "error": "quota"} if len(used) == 1 else {"http": 200, "text": "ok"}
 
@@ -195,7 +195,7 @@ def test_aistudio_key_rotation_on_429(rl, monkeypatch):
 
 def test_openrouter_gives_up_after_max_attempts(rl, monkeypatch):
     calls = []
-    monkeypatch.setitem(rl.CALL, "openrouter", lambda m, p, r=None: calls.append(1) or {"http": 503, "error": "busy"})
+    monkeypatch.setitem(rl.CALL, "openrouter", lambda m, p, r=None, s=None: calls.append(1) or {"http": 503, "error": "busy"})
     res = rl.call_with_retry(MODEL, "p")
     assert res["http"] == 503 and len(calls) == rl.CFG["retry"]["max_attempts"]
 
@@ -233,6 +233,29 @@ def test_openrouter_sends_model_routing(rl, monkeypatch):
     rl.call_openrouter("m", "p", {"ignore": ["Relace"]})
     rl.call_openrouter("m", "p")
     assert sent[0]["provider"] == {"ignore": ["Relace"]} and "provider" not in sent[1]
+
+
+def test_openrouter_system_prompt_only_when_set(rl, monkeypatch):
+    """No system message by default; a model's `system_prompt` goes first as a system message."""
+    sent = []
+
+    class R:
+        status_code, content = 200, b"x"
+        def json(self):
+            return {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}], "usage": {}}
+
+    monkeypatch.setattr(rl.requests, "post", lambda url, json, **k: sent.append(json) or R())
+    monkeypatch.setattr(rl, "api_key", lambda p: ("K", "k"))
+    rl.call_openrouter("m", "p")
+    rl.call_openrouter("m", "p", None, "S")
+    assert sent[0]["messages"] == [{"role": "user", "content": "p"}]
+    assert sent[1]["messages"] == [{"role": "system", "content": "S"}, {"role": "user", "content": "p"}]
+
+
+def test_only_opus_has_a_system_prompt():
+    """The system prompt is set for Claude_Opus_5 only; every other model's request is unchanged."""
+    cfg = __import__("yaml").safe_load((ROOT / "config/sm4_md5.yaml").read_text())
+    assert [m["label"] for m in cfg["models"] if m.get("system_prompt")] == ["Claude_Opus_5"]
 
 
 # ---------------------------------------------------------------- MD5_real baseline (added 2026-12-09)
