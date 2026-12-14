@@ -558,3 +558,6 @@ Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_sysprom
 Note: Opus 5 full run with system prompt (48 calls); 2 smoke answers copied in
 Links: experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_sysprompt
 Origin: ai-suggested
+
+## 2026-12-14 23:46 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
