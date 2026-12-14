@@ -21,8 +21,8 @@
     },
     "impl-review:sm4-md5-lookalikes": {
       "artifact": "experiments/reviews/sm4-md5-lookalikes.review.md",
-      "sha256": "422d1a32c9dcf805fae2e8f12312204b6746a190122c698870ce92c92f9b5bf8",
-      "approved_at": "2026-12-04T08:38:07+05:30",
+      "sha256": "1da2988c41ceaaa0fb2d2883185ec476b05b2d88676c44c1d47376b496c2107b",
+      "approved_at": "2026-12-14T22:36:40+05:30",
       "note": "",
       "confirmed_via": "terminal",
       "os_user": "ananyaa"

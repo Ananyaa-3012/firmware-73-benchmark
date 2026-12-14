@@ -15,3 +15,4 @@ reports/f73-benchmark/f73_textbook/overleaf/
 # sm4-md5-lookalikes: pilot LLM outputs (counted runs live in experiments/<exp>/runs/)
 code/sm4-md5-lookalikes/runs/*
 !code/sm4-md5-lookalikes/runs/.gitkeep
+reports/sm4-md5-lookalikes/overleaf/

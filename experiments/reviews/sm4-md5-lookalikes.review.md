@@ -1,4 +1,56 @@
-reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae
+reviewed_commit: 840ae624668a745f7d6ca514ce23f77d008ce6ac
+VERDICT: PASS
+Round: fixes for the previous FAIL, diff b67efb2..840ae62 under code/ (minus plans). Previous rounds kept below.
+
+## Plan coverage (table)
+| Previous blocking item | Fix | Where | Resolved |
+|---|---|---|---|
+| Hardcoded system prompt | per-model config key `system_prompt`, set only on Claude_Opus_5 | config/sm4_md5.yaml:88-91; run_llm.py call_openrouter(system=None), msgs.insert(0, system) only if set; call_with_retry passes model.get("system_prompt") | yes |
+| Applied to every OpenRouter model / unlogged deviation | opt-in per model; aistudio raises ValueError if set; Ruling logged | run_llm.py call_aistudio; experiments/sm4-md5-lookalikes/execution.md:153-154 | yes |
+| Should fix: test default vs set | test_openrouter_system_prompt_only_when_set, test_only_opus_has_a_system_prompt | tests/test_pipeline.py:238-259 | yes |
+
+## Blocking
+None.
+
+## Should fix
+- Claude_Opus_5 results with the system prompt are not comparable with the other models (no system prompt). The write-up must flag them as such, and keep them apart from any earlier Opus 5 runs made without it (the Ruling records this as a deviation from spec).
+- Carried over: record the report scripts' output folder in COMMANDS.md.
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> reviewed_commit 840ae624668a745f7d6ca514ce23f77d008ce6ac; uncommitted_reviewed_files [].
+- `git diff --stat b67efb2..HEAD` -> config/sm4_md5.yaml, pipeline/run_llm.py, tests/test_pipeline.py, execution.md only; no drive-by changes. Existing test stubs changed only to accept the new argument.
+- Logic: with no `system_prompt` the request body is `[{"role":"user",...}]`, the same as before 2026-12-14. The new test asserts this, along with the system-first order when the key is set.
+- `~/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 31 passed in 0.77s.
+- `grep Ruling execution.md` -> line 153-154 entry (researcher, 2026-12-14, Opus 5 only).
+
+---
+VERDICT: FAIL
+Round: diff e9dbb1bb5c2d..b67efb2 under code/ (minus plans). Previous rounds kept below.
+
+## Plan coverage (table)
+| Change | Where | In approved plan/spec? |
+|---|---|---|
+| OpenRouter system message before user prompt | pipeline/run_llm.py:98-99 | No. Spec/plan send user prompt only; no Ruling entry exists (no *.progress.md found; grep "Ruling"/"system" in plan, spec, execution.md -> nothing) |
+| report/tables.py, trace_snippets.py, quotes.tsv, new layout.py | report/ | Analysis-only: read run folders + config, write under argv output dir; no API calls, no run outputs touched |
+| scatterplots.ipynb figure fixes (legend, label de-dup, y-range) | analysis/scatterplots.ipynb | Analysis-only |
+
+## Blocking
+1. Hardcoded system prompt (CODING_STANDARDS §1, config-only values). The string is a literal inside `call_openrouter`, so it is not a config key and is not recorded in the run's config snapshot. Fix: move to a config key (e.g. `providers.openrouter.system_prompt`, default null = no system message), and only add the system message when set; enable it via the smoke-test run's settings.
+2. Fairness / unlogged deviation. As written, it applies unconditionally to every OpenRouter model on every future run, so new runs would differ from all existing runs (no system prompt) in more than the variable under test. Needs a `Ruling:` entry in the plan progress record (researcher's deliberate change, smoke test Claude_Opus_5 --limit 2) and, after the run, a note in experiments/sm4-md5-lookalikes/execution.md that it deviates from the approved spec. Making it opt-in (item 1) resolves the fairness part.
+
+## Should fix
+- Report scripts write to a path given on the command line rather than through run_context.py. Acceptable for write-up code that sits outside runs, but record the output dir used in COMMANDS.md.
+- Add a test that the default config sends no system message (and that it is sent when the key is set).
+
+## Verified (command -> result)
+- `tools.runs.runs code-version` -> reviewed_commit b67efb2dda2e2bf2b1dde7a1e30bd572187977e9; uncommitted_reviewed_files [].
+- `check-approval --gate code-plan:sm4-md5-lookalikes` / `spec:sm4-md5-lookalikes` -> approved (2026-12-04).
+- `git diff --stat e9dbb1bb5c2d..HEAD -- code/` -> 6 files: run_llm.py (+2/-1), report/{layout.py new, quotes.tsv, tables.py, trace_snippets.py}, analysis/scatterplots.ipynb. No other pipeline/config/evaluator changes.
+- `grep open(/write_text/to_csv report/*.py` -> reads runs + config/sm4_md5.yaml, writes only under OUT=argv; no network calls.
+- `~/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 29 passed in 0.87s. (With the framework env Python: 19 passed, 10 errors, ModuleNotFoundError urllib3, an environment issue, not code.)
+- No formula changes; no symbolic_verification spec applicable.
+
+---
 VERDICT: PASS
 Round 3. Diff reviewed: 87c1b50..f495423 under code/ (minus plans) and project.yaml. Plan and spec were updated in this round and still need the researcher's re-approval before `runs prepare`.
 

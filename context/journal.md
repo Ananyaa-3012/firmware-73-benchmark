@@ -323,3 +323,238 @@ Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Gemma4_31B/run.sh`
 Note: Gemma4_31B
 Links: experiments/sm4-md5-lookalikes/runs/Gemma4_31B
 Origin: ai-suggested
+
+## 2026-12-04 12:34 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+round 4: per-model routing, DeepSeek V4 Flash excludes Relace
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run DeepSeek_V4_Flash_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Flash_retry/run.sh`
+Note: DeepSeek_V4_Flash retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Flash_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Qwen3.7_Plus_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Qwen3.7_Plus_retry/run.sh`
+Note: Qwen3.7_Plus retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Qwen3.7_Plus_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Nano_30B_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_retry/run.sh`
+Note: Nemotron_3_Nano_30B retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Super_120B_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_retry/run.sh`
+Note: Nemotron_3_Super_120B retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Ultra_550B_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Ultra_550B_retry/run.sh`
+Note: Nemotron_3_Ultra_550B retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Ultra_550B_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K2.7_Code_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_retry/run.sh`
+Note: Kimi_K2.7_Code retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_retry
+Origin: ai-suggested
+
+## 2026-12-04 12:37 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K3_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K3_retry/run.sh`
+Note: Kimi_K3 retry of failed calls (Relace excluded for DeepSeek V4 Flash)
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K3_retry
+Origin: ai-suggested
+
+## 2026-12-04 15:42 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-04 15:43 +0530 · run · Prepared sm4-md5-lookalikes run DeepSeek_V4_Pro_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_retry/run.sh`
+Note: DeepSeek_V4_Pro retry of failed calls, Relace excluded
+Links: experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_retry
+Origin: ai-suggested
+
+## 2026-12-04 15:43 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Nano_30B_retry2 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_retry2/run.sh`
+Note: Nemotron_3_Nano_30B retry of failed calls, Relace excluded
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_retry2
+Origin: ai-suggested
+
+## 2026-12-04 15:43 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Super_120B_retry2 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_retry2/run.sh`
+Note: Nemotron_3_Super_120B retry of failed calls, Relace excluded
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_retry2
+Origin: ai-suggested
+
+## 2026-12-04 15:43 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K3_retry2 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K3_retry2/run.sh`
+Note: Kimi_K3 retry of failed calls, Relace excluded
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K3_retry2
+Origin: ai-suggested
+
+## 2026-12-04 15:44 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-04 15:44 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K2.7_Code_retry2 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_retry2/run.sh`
+Note: Kimi_K2.7_Code retry of failed calls, Relace + SiliconFlow excluded
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_retry2
+Origin: ai-suggested
+
+## 2026-12-04 18:31 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-04 18:31 +0530 · run · Prepared sm4-md5-lookalikes run DeepSeek_V4_Pro_retry2 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_retry2/run.sh`
+Note: DeepSeek_V4_Pro retry of failed calls, Relace + SiliconFlow excluded
+Links: experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_retry2
+Origin: ai-suggested
+
+## 2026-12-09 10:13 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-09 10:28 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run DeepSeek_V4_Flash_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Flash_md5/run.sh`
+Note: DeepSeek_V4_Flash: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Flash_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run DeepSeek_V4_Pro_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_md5/run.sh`
+Note: DeepSeek_V4_Pro: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/DeepSeek_V4_Pro_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Qwen3.7_Flash_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Qwen3.7_Flash_md5/run.sh`
+Note: Qwen3.7_Flash: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Qwen3.7_Flash_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Qwen3.7_Plus_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Qwen3.7_Plus_md5/run.sh`
+Note: Qwen3.7_Plus: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Qwen3.7_Plus_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Qwen3.7_Max_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Qwen3.7_Max_md5/run.sh`
+Note: Qwen3.7_Max: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Qwen3.7_Max_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Nano_30B_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_md5/run.sh`
+Note: Nemotron_3_Nano_30B: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Nano_30B_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Super_120B_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_md5/run.sh`
+Note: Nemotron_3_Super_120B: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Super_120B_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Nemotron_3_Ultra_550B_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Nemotron_3_Ultra_550B_md5/run.sh`
+Note: Nemotron_3_Ultra_550B: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Nemotron_3_Ultra_550B_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K2.7_Code_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_md5/run.sh`
+Note: Kimi_K2.7_Code: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K2.7_Code_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Kimi_K3_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Kimi_K3_md5/run.sh`
+Note: Kimi_K3: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Kimi_K3_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run GPT_5_Nano_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/GPT_5_Nano_md5/run.sh`
+Note: GPT_5_Nano: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/GPT_5_Nano_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run GPT_5_Mini_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/GPT_5_Mini_md5/run.sh`
+Note: GPT_5_Mini: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/GPT_5_Mini_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run GPT_5.6_Sol_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/GPT_5.6_Sol_md5/run.sh`
+Note: GPT_5.6_Sol: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/GPT_5.6_Sol_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Claude_Haiku_4.5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Haiku_4.5/run.sh`
+Note: Claude_Haiku_4.5: all 6 programs incl. MD5_real, 1 run
+Links: experiments/sm4-md5-lookalikes/runs/Claude_Haiku_4.5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Claude_Sonnet_5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Sonnet_5/run.sh`
+Note: Claude_Sonnet_5: all 6 programs incl. MD5_real, 1 run
+Links: experiments/sm4-md5-lookalikes/runs/Claude_Sonnet_5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Claude_Opus_5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Opus_5/run.sh`
+Note: Claude_Opus_5: all 6 programs incl. MD5_real, 1 run
+Links: experiments/sm4-md5-lookalikes/runs/Claude_Opus_5
+Origin: ai-suggested
+
+## 2026-12-09 10:29 +0530 · run · Prepared sm4-md5-lookalikes run Gemini_3.5_Flash_Lite_md5 — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash_Lite_md5/run.sh`
+Note: Gemini_3.5_Flash_Lite: MD5_real baseline only
+Links: experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash_Lite_md5
+Origin: ai-suggested
+
+## 2026-12-09 10:36 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-09 10:37 +0530 · run · Prepared sm4-md5-lookalikes run Gemini_3.5_Flash — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash/run.sh`
+Note: Gemini_3.5_Flash (OpenRouter): all 6 programs incl. MD5_real, 1 run
+Links: experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash
+Origin: ai-suggested
+
+## 2026-12-09 10:37 +0530 · run · Prepared sm4-md5-lookalikes run Gemini_3.1_Pro — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Gemini_3.1_Pro/run.sh`
+Note: Gemini_3.1_Pro (OpenRouter, preview): all 6 programs incl. MD5_real, 1 run
+Links: experiments/sm4-md5-lookalikes/runs/Gemini_3.1_Pro
+Origin: ai-suggested
+
+## 2026-12-09 10:55 +0530 · run · Prepared sm4-md5-lookalikes run Gemini_3.5_Flash_retry — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash_retry/run.sh`
+Note: Gemini_3.5_Flash retry of the 1 truncated call
+Links: experiments/sm4-md5-lookalikes/runs/Gemini_3.5_Flash_retry
+Origin: ai-suggested
+
+## 2026-12-14 22:36 +0530 · decision · Approved impl-review:sm4-md5-lookalikes
+Links: experiments/reviews/sm4-md5-lookalikes.review.md
+
+## 2026-12-14 22:36 +0530 · run · Prepared sm4-md5-lookalikes run Claude_Opus_5_smoke — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_smoke/run.sh`
+Note: Opus 5 smoke test: system prompt, 2 calls
+Links: experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_smoke
+Origin: ai-suggested
+
+## 2026-12-14 22:38 +0530 · run · Prepared sm4-md5-lookalikes run Claude_Opus_5_sysprompt — waiting for you to run it
+Run it yourself: `bash experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_sysprompt/run.sh`
+Note: Opus 5 full run with system prompt (48 calls); 2 smoke answers copied in
+Links: experiments/sm4-md5-lookalikes/runs/Claude_Opus_5_sysprompt
+Origin: ai-suggested
