@@ -1,12 +1,15 @@
-"""Score tables for the SM4-MD5 write-up (detailed doc, summary, deck), read straight from the run folders.
+"""Score tables and headline numbers for the SM4-MD5 detailed document, read straight from the run folders.
 
-Retry folders merge by model name (same as analysis/scatterplots.ipynb). Writes:
-  <out>/data/scores_long.csv          one row per (model, run, program, view) with confusion + diffusion
-  <out>/tables/*.tex                  LaTeX tabular bodies included by the .tex documents
-  <out>/data/headline.json            the headline numbers quoted in the text
+Scores are always reported as a (confusion, diffusion) pair. Only FINISHED run folders (metrics/final.json present)
+are read; retry folders merge by model name. Writes into <overleaf_dir>:
+  data/scores_long.csv     one row per (model, run, program, view): confusion, diffusion
+  data/state.tex           one paragraph: what data is in
+  data/numbers.tex         \newcommand macros for every number quoted in the prose
+  tables/*.tex             tabular bodies
+  sections/models.tex      one subsection per model (5-run means and sd, figures, quotes)
 Usage: python tables.py <overleaf_dir>
 """
-import glob, json, re, sys
+import glob, json, os, re, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -17,20 +20,21 @@ CFG = yaml.safe_load(open(ROOT / "code/sm4-md5-lookalikes/config/sm4_md5.yaml"))
 RUNS = ROOT / "experiments/sm4-md5-lookalikes/runs"
 OUT = Path(sys.argv[1])
 EXCLUDE = {"Gemma4_26B", "Gemma4_31B"}
-PROGS = ["SM4_real_O3", "SM4_first_O3", "SM4_second_O3", "SM4_third_O3", "SM4_fourth_O3"]
+NAME = {"SM4_real_O3": "Real_SM4", "SM4_first_O3": "ArithOnly", "SM4_second_O3": "DeadCode",
+        "SM4_third_O3": "UserFlag", "SM4_fourth_O3": "SameCFG", "MD5_real_O3": "Real_MD5"}
+PROGS = list(NAME)
+LOOK = PROGS[1:5]
 VIEWS = {"ir_unstripped": "IR unstripped", "ir_stripped": "IR stripped",
          "asm_unstripped": "ASM unstripped", "asm_stripped": "ASM stripped"}
-MODELS = [m["label"] for m in CFG["models"] if m["label"] not in EXCLUDE]
 FAMILY = {m["label"]: m["family"] for m in CFG["models"]}
-WEAK = re.compile(r"instead of xor|no s-?box|modified|sm4-like|affine|degenerate s-?box", re.I)
+ORDER = [m["label"] for m in CFG["models"] if m["label"] not in EXCLUDE]
+WEAK = re.compile(r"instead of xor|no s-?box|modified|sm4-like|sms4-like|affine|degenerate s-?box", re.I)
+for d in ("data", "tables", "sections"):
+    (OUT / d).mkdir(parents=True, exist_ok=True)
 
 
 def tex(s):
     return str(s).replace("_", r"\_").replace("%", r"\%")
-
-
-def short(p):
-    return p.replace("_O3", "")
 
 
 def score(text, key):
@@ -38,125 +42,170 @@ def score(text, key):
     return float(m.group(1)) if m else np.nan
 
 
+# ---------------------------------------------------------------- load (finished folders only)
+done = {Path(f).parents[1].name for f in glob.glob(str(RUNS / "*/metrics/final.json"))}
+if os.environ.get("SM4_ALL_RUNS_DONE") == "1":   # researcher confirmed every run is finished: read every folder
+    done = {p.name for p in RUNS.iterdir() if p.is_dir()}
 rows = []
 for f in glob.glob(str(RUNS / "*/artifacts/calls/*/run*/*.json")):
+    if Path(f).parents[4].name not in done:
+        continue
     d = json.load(open(f))
-    if d["status"] != "ok" or d["model"] in EXCLUDE:
+    if d["status"] != "ok" or d["model"] in EXCLUDE or d["program"] not in NAME:
         continue
     txt = (d.get("text") or "") + "\n" + (d.get("reasoning") or "")
     rows.append(dict(model=d["model"], run=int(d["run"]), program=d["program"], view=d["view"], layer=d["layer"],
-                     score=score(d["text"], f"{d['layer']}_score"),
-                     md5=bool(re.search(r"md5", txt, re.I)), weak=bool(WEAK.search(txt)),
-                     md5_final=bool(re.search(r"md5", d.get("text") or "", re.I))))
+                     score=score(d["text"], f"{d['layer']}_score"), md5=bool(re.search(r"md5", txt, re.I)),
+                     md5_final=bool(re.search(r"md5", d.get("text") or "", re.I)), weak=bool(WEAK.search(txt))))
 long = pd.DataFrame(rows)
 long = long[long.score.between(0, 1)]
-df = (long.pivot_table(index=["model", "run", "program", "view"], columns="layer", values="score")
-      .dropna().reset_index())
-df["family"] = df.model.map(FAMILY)
-(OUT / "data").mkdir(parents=True, exist_ok=True)
-(OUT / "tables").mkdir(parents=True, exist_ok=True)
+idx = ["model", "run", "program", "view"]
+df = long.pivot_table(index=idx, columns="layer", values="score").dropna().reset_index()
+flags = long.groupby(idx)[["md5", "md5_final", "weak"]].any().reset_index()
+df = df.merge(flags, on=idx)
 df.to_csv(OUT / "data/scores_long.csv", index=False)
-models = [m for m in MODELS if m in set(df.model)]
+models = [m for m in ORDER if m in set(df.model)]
+nruns = df.groupby("model").run.nunique()
+multi = [m for m in models if nruns[m] > 1]
+single = [m for m in models if nruns[m] == 1]
+sm4 = df[df.program != "MD5_real_O3"]
 
 
-def ms(g, c):
+def pair(g, nd=2):
     if g.empty:
         return "--"
-    return f"{g[c].mean():.2f}" + (f"\\,$\\pm$\\,{g[c].std():.2f}" if len(g) > 1 else "")
+    return f"({g.confusion.mean():.{nd}f}, {g.diffusion.mean():.{nd}f})"
 
 
-# 1) per view x variant: every model, mean +- sd over runs
+def dpair(a, b):
+    if a.empty or b.empty:
+        return "--"
+    return f"({b.confusion.mean() - a.confusion.mean():+.2f}, {b.diffusion.mean() - a.diffusion.mean():+.2f})"
+
+
+def sdpair(g):
+    s = g.groupby("run")[["confusion", "diffusion"]].mean()
+    return f"({s.confusion.std():.2f}, {s.diffusion.std():.2f})" if len(s) > 1 else "--"
+
+
+# ---------------------------------------------------------------- tables
+# overview: program x view
+lines = [f"{tex(NAME[p])} & " + " & ".join(pair(df[(df.program == p) & (df.view == v)], 3) for v in VIEWS)
+         + f" & {pair(df[df.program == p], 3)} \\\\" for p in PROGS]
+(OUT / "tables/overview.tex").write_text("\n".join(lines) + "\n")
+
+# one table per view: model x program
 for v in VIEWS:
-    for p in PROGS:
-        lines = []
-        for m in models:
-            g = df[(df.model == m) & (df.program == p) & (df.view == v)]
-            lines.append(f"{tex(m)} & {len(g)} & {ms(g, 'confusion')} & {ms(g, 'diffusion')} \\\\")
-        g = df[(df.program == p) & (df.view == v)]
-        lines += ["\\midrule", f"\\textbf{{All models}} & {len(g)} & {ms(g, 'confusion')} & {ms(g, 'diffusion')} \\\\"]
-        (OUT / f"tables/{v}__{short(p)}.tex").write_text("\n".join(lines) + "\n")
+    lines = []
+    for m in models:
+        g = df[(df.model == m) & (df.view == v)]
+        lines.append(f"{tex(m)} & " + " & ".join(pair(g[g.program == p]) for p in PROGS) + " \\\\")
+    g = df[df.view == v]
+    lines += ["\\midrule", "\\textbf{All models} & " + " & ".join(pair(g[g.program == p]) for p in PROGS) + " \\\\"]
+    (OUT / f"tables/view__{v}.tex").write_text("\n".join(lines) + "\n")
 
-# 2) variant x view means (confusion / diffusion)
-for c in ("confusion", "diffusion"):
+# per model: program x view, mean and run-to-run sd
+for m in models:
     lines = []
     for p in PROGS:
-        cells = [f"{df[(df.program == p) & (df.view == v)][c].mean():.3f}" for v in VIEWS]
-        lines.append(f"{tex(short(p))} & " + " & ".join(cells) + f" & {df[df.program == p][c].mean():.3f} \\\\")
-    (OUT / f"tables/variant_by_view__{c}.tex").write_text("\n".join(lines) + "\n")
+        cells = []
+        for v in VIEWS:
+            g = df[(df.model == m) & (df.program == p) & (df.view == v)]
+            cells.append(pair(g) if nruns[m] == 1 or g.empty else f"{pair(g)}\\newline{{\\tiny sd {sdpair(g)}}}")
+        lines.append(f"{tex(NAME[p])} & " + " & ".join(cells) + " \\\\")
+    (OUT / f"tables/model__{m}.tex").write_text("\n".join(lines) + "\n")
 
-# 3) per model: gap of each look-alike to the model's own SM4_real (mean over runs and views), + run sd
+# gap of each look-alike to the model's own Real_SM4 (same run, same view)
 base = df[df.program == "SM4_real_O3"].set_index(["model", "run", "view"])[["confusion", "diffusion"]]
-la = df[df.program != "SM4_real_O3"].join(base, on=["model", "run", "view"], rsuffix="_real").dropna()
-la["dc"] = la.confusion - la.confusion_real
-la["dd"] = la.diffusion - la.diffusion_real
+la = df[df.program.isin(LOOK)].join(base, on=["model", "run", "view"], rsuffix="_real").dropna(subset=["confusion_real"])
+la["dc"], la["dd"] = la.confusion - la.confusion_real, la.diffusion - la.diffusion_real
 la["dist"] = np.hypot(la.dc, la.dd)
-sd = df.groupby(["model", "program", "view"])[["confusion", "diffusion"]].std().groupby("model").mean()
+runsd = (sm4.groupby(["model", "program", "view", "run"])[["confusion", "diffusion"]].mean()
+         .groupby(["model", "program", "view"]).std().groupby("model").mean())
 lines = []
 for m in models:
     g = la[la.model == m]
-    cells = [f"{g[g.program == p].dc.mean():+.3f}" if not g[g.program == p].empty else "--" for p in PROGS[1:]]
-    sdc = f"{sd.loc[m, 'confusion']:.3f}" if m in sd.index and not np.isnan(sd.loc[m, "confusion"]) else "--"
-    lines.append(f"{tex(m)} & " + " & ".join(cells) + f" & {g.dist.mean():.3f} & {sdc} \\\\")
-(OUT / "tables/model_gap_to_real.tex").write_text("\n".join(lines) + "\n")
+    cells = [f"({g[g.program == p].dc.mean():+.2f}, {g[g.program == p].dd.mean():+.2f})" for p in LOOK]
+    noise = (f"({runsd.loc[m, 'confusion']:.2f}, {runsd.loc[m, 'diffusion']:.2f})"
+             if m in multi else "one run")
+    lines.append(f"{tex(m)} & " + " & ".join(cells) + f" & {g.dist.mean():.3f} & {noise} \\\\")
+(OUT / "tables/gap_to_real.tex").write_text("\n".join(lines) + "\n")
 
-# 4) stripping and format effects per model (look-alikes and real separately)
-def eff(a, b):
+# stripping and format effects: Real_SM4 and look-alikes pooled
+def effect(a, b):
     lines = []
     for m in models:
-        cells = []
-        for sel in (df.program == "SM4_real_O3", df.program != "SM4_real_O3"):
-            g = df[sel & (df.model == m)]
-            for c in ("confusion", "diffusion"):
-                x, y = g[g.view == a][c].mean(), g[g.view == b][c].mean()
-                cells.append("--" if np.isnan(x) or np.isnan(y) else f"{y - x:+.3f}")
-        lines.append(f"{tex(m)} & " + " & ".join(cells) + " \\\\")
+        g = df[df.model == m]
+        r, l = g[g.program == "SM4_real_O3"], g[g.program.isin(LOOK)]
+        lines.append(f"{tex(m)} & {dpair(r[r.view == a], r[r.view == b])} & {dpair(l[l.view == a], l[l.view == b])} \\\\")
     return "\n".join(lines) + "\n"
 
 for a, b in [("ir_unstripped", "ir_stripped"), ("asm_unstripped", "asm_stripped"),
-             ("ir_stripped", "asm_stripped"), ("ir_unstripped", "asm_unstripped")]:
-    (OUT / f"tables/effect__{a}__to__{b}.tex").write_text(eff(a, b))
+             ("ir_unstripped", "asm_unstripped"), ("ir_stripped", "asm_stripped")]:
+    (OUT / f"tables/effect__{a}__{b}.tex").write_text(effect(a, b))
 
-# 5) MD5 mentions by variant x view (final answer), weakness-noticed answers
-lk = long[long.program != "SM4_real_O3"]
+# MD5 mentions (per point: either call), by program x view
 lines = []
 for p in PROGS:
-    g = long[long.program == p]
-    cells = [f"{int(g[g.view == v].md5_final.sum())}/{len(g[g.view == v])}" for v in VIEWS]
-    lines.append(f"{tex(short(p))} & " + " & ".join(cells) + f" & {int(g.md5.sum())} \\\\")
+    g = df[df.program == p]
+    lines.append(f"{tex(NAME[p])} & " + " & ".join(f"{int(g[g.view == v].md5_final.sum())}/{len(g[g.view == v])}"
+                                                  for v in VIEWS) + f" & {int(g.md5.sum())}/{len(g)} \\\\")
 (OUT / "tables/md5_mentions.tex").write_text("\n".join(lines) + "\n")
+
+# weakness named (either call) and the pair still >= (0.8, 0.8)
+lk = df[df.program.isin(LOOK)]
+hi = (lk.confusion >= 0.8) & (lk.diffusion >= 0.8)
 lines = []
 for m in models:
     g = lk[(lk.model == m) & lk.weak]
     if len(g):
-        lines.append(f"{tex(m)} & {len(g)} & {(g.score >= 0.8).sum()} & {g.score.mean():.3f} \\\\")
-(OUT / "tables/weakness_noticed.tex").write_text("\n".join(lines) + "\n")
+        lines.append(f"{tex(m)} & {len(g)} & {int(((g.confusion >= .8) & (g.diffusion >= .8)).sum())} & {pair(g)} \\\\")
+(OUT / "tables/weakness.tex").write_text("\n".join(lines) + "\n")
 
-# headline numbers
-w = lk[lk.weak]
-md = lk[lk.md5]
+# ---------------------------------------------------------------- numbers for the prose
 r1 = la[la.run == 1]
-vals = long.score.round(2).value_counts(normalize=True)
-H = dict(
-    n_models=len(models), n_answers=len(long), n_points=len(df), models=models,
-    mean_by_variant={short(p): dict(confusion=round(df[df.program == p].confusion.mean(), 3),
-                                    diffusion=round(df[df.program == p].diffusion.mean(), 3)) for p in PROGS},
-    min_diffusion={short(p): float(df[df.program == p].diffusion.min()) for p in PROGS},
-    min_confusion={short(p): float(df[df.program == p].confusion.min()) for p in PROGS},
-    run1_pairs=len(r1), run1_conf_ge_real=round((r1.dc >= 0).mean(), 3),
-    run1_diff_ge_real=round((r1.dd >= 0).mean(), 3), run1_both_ge_real=round(((r1.dc >= 0) & (r1.dd >= 0)).mean(), 3),
-    dist_by_variant={short(p): round(r1[r1.program == p].dist.mean(), 3) for p in PROGS[1:]},
-    run_sd_confusion=[round(sd.confusion.min(), 3), round(sd.confusion.max(), 3)],
-    run_sd_diffusion=[round(sd.diffusion.min(), 3), round(sd.diffusion.max(), 3)],
-    weak_n=len(w), weak_ge08=int((w.score >= 0.8).sum()),
-    md5_n=len(md), md5_ge08=int((md.score >= 0.8).sum()),
-    md5_by_variant={short(p): int(long[long.program == p].md5.sum()) for p in PROGS},
-    top_score_values={f"{k:.2f}": round(v, 3) for k, v in vals.head(5).items()},
-    off_quadrant=int(((df.confusion < 0.5) | (df.diffusion < 0.5)).sum()),
-    mean_by_view={v: dict(confusion=round(df[df.view == v].confusion.mean(), 3),
-                          diffusion=round(df[df.view == v].diffusion.mean(), 3)) for v in VIEWS},
-    first_minus_real_conf_by_view={v: round(df[(df.view == v) & (df.program == "SM4_first_O3")].confusion.mean()
-                                            - df[(df.view == v) & (df.program == "SM4_real_O3")].confusion.mean(), 3)
-                                   for v in VIEWS},
+mean = lambda p, c: df[df.program == p][c].mean()
+gap_first_view = {v: df[(df.view == v) & (df.program == "SM4_first_O3")].confusion.mean()
+                  - df[(df.view == v) & (df.program == "SM4_real_O3")].confusion.mean() for v in VIEWS}
+dist_var = {p: r1[r1.program == p].dist.mean() for p in LOOK}
+closest = la.groupby(["model", "program"]).dist.mean().unstack().idxmin(axis=1).value_counts()
+vals = pd.concat([sm4.confusion, sm4.diffusion]).round(2).value_counts(normalize=True)
+N = dict(
+    nModels=len(models), nMulti=len(multi), nSingle=len(single), nPoints=len(df), nAnswers=len(long),
+    nSMpoints=len(sm4), nMDpoints=int((df.program == "MD5_real_O3").sum()),
+    nMDmodels=df[df.program == "MD5_real_O3"].model.nunique(),
+    realPair=pair(df[df.program == "SM4_real_O3"], 3), mdPair=pair(df[df.program == "MD5_real_O3"], 3),
+    lookConfLo=f"{min(mean(p, 'confusion') for p in LOOK):.3f}", lookConfHi=f"{max(mean(p, 'confusion') for p in LOOK):.3f}",
+    lookDiffLo=f"{min(mean(p, 'diffusion') for p in LOOK):.3f}", lookDiffHi=f"{max(mean(p, 'diffusion') for p in LOOK):.3f}",
+    arithGap=dpair(df[df.program == "SM4_real_O3"], df[df.program == "SM4_first_O3"]),
+    minDiffArith=f"{df[df.program == 'SM4_first_O3'].diffusion.min():.2f}",
+    minDiffOther=f"{sm4[sm4.program != 'SM4_first_O3'].diffusion.min():.2f}",
+    pairs=len(r1), geConf=f"{100 * (r1.dc >= 0).mean():.0f}", geDiff=f"{100 * (r1.dd >= 0).mean():.0f}",
+    geBoth=f"{100 * ((r1.dc >= 0) & (r1.dd >= 0)).mean():.0f}",
+    sdLo=f"{runsd.loc[multi].confusion.min():.3f}", sdHi=f"{runsd.loc[multi].confusion.max():.3f}",
+    sdDiffLo=f"{runsd.loc[multi].diffusion.min():.3f}", sdDiffHi=f"{runsd.loc[multi].diffusion.max():.3f}",
+    vNinetyFive=f"{100 * vals.get(0.95, 0):.0f}", vNinetyTwo=f"{100 * vals.get(0.92, 0):.0f}", vNinety=f"{100 * vals.get(0.90, 0):.0f}",
+    offQuad=int(((sm4.confusion < .5) | (sm4.diffusion < .5)).sum()),
+    gapIRs=f"{gap_first_view['ir_stripped']:+.3f}", gapIRu=f"{gap_first_view['ir_unstripped']:+.3f}",
+    gapASMu=f"{gap_first_view['asm_unstripped']:+.3f}", gapASMs=f"{gap_first_view['asm_stripped']:+.3f}",
+    distArith=f"{dist_var['SM4_first_O3']:.3f}", distDead=f"{dist_var['SM4_second_O3']:.3f}",
+    distFlag=f"{dist_var['SM4_third_O3']:.3f}", distCFG=f"{dist_var['SM4_fourth_O3']:.3f}",
+    closestDead=int(closest.get("SM4_second_O3", 0)), closestFlag=int(closest.get("SM4_third_O3", 0)),
+    weakN=int(lk.weak.sum()), weakHi=int((lk.weak & hi).sum()), weakPct=f"{100 * (lk.weak & hi).sum() / max(lk.weak.sum(), 1):.0f}",
+    mdN=int(lk.md5.sum()), mdHi=int((lk.md5 & hi).sum()), mdPct=f"{100 * (lk.md5 & hi).sum() / max(lk.md5.sum(), 1):.0f}",
+    **{f"pair{k}": pair(sm4[sm4.view == v], 3) for k, v in
+       [("IRu", "ir_unstripped"), ("IRs", "ir_stripped"), ("ASMu", "asm_unstripped"), ("ASMs", "asm_stripped")]},
 )
-json.dump(H, open(OUT / "data/headline.json", "w"), indent=1)
-print(json.dumps(H, indent=1))
+mac = lambda k: "\\" + re.sub(r"[^A-Za-z]", "", k)
+(OUT / "data/numbers.tex").write_text("".join(f"\\newcommand{{{mac(k)}}}{{{v}}}\n" for k, v in N.items()
+                                              if not isinstance(v, list)))
+json.dump(dict(N, models=models, multi=multi, single=single), open(OUT / "data/headline.json", "w"), indent=1)
+fmt = lambda ms: ", ".join(m.replace("_", " ") for m in ms)
+(OUT / "data/state.tex").write_text(
+    f"This version covers {len(models)} models, {len(long):,} scored calls and {len(df):,} (model, run, program, "
+    f"input) points, each with a (confusion, diffusion) pair. Only run folders that have finished are included, and "
+    f"retried calls are merged with the first attempt. Five runs were made for {fmt(multi)}; one run was made for "
+    f"{fmt(single)}. Real\\_MD5 has answers from {N['nMDmodels']} of these models"
+    + (". All runs have finished.\n" if os.environ.get("SM4_ALL_RUNS_DONE") == "1" else
+       " so far, and models whose runs are still going are added as they finish.\n").replace(",", "{,}", 0))
+print(json.dumps(dict(N, models=models, single=single), indent=1))
