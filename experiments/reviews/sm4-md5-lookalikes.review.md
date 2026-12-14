@@ -1,6 +1,35 @@
-reviewed_commit: 840ae624668a745f7d6ca514ce23f77d008ce6ac
+reviewed_commit: 67a293e30d26e5adf5d18886df5f0a7682152c1c
 VERDICT: PASS
-Round: fixes for the previous FAIL, diff b67efb2..840ae62 under code/ (minus plans). Previous rounds kept below.
+Round 7: diff b5f35fe..67a293e under code/ (minus plans): one commit, e418109 (Opus 5 included in the report and analysis; smoke run folders skipped; Opus 5 NOTES text). Earlier rounds kept below.
+
+## Plan coverage (table)
+| Change | Where | As intended? |
+|---|---|---|
+| Claude_Opus_5 removed from EXCLUDE | analysis/scatterplots.ipynb (EXCLUDE cell); tables.py:22 already without it | Yes. Its old run `Claude_Opus_5` has only 4 calls, all `status: failed`, so the `status != "ok"` filter drops them. Only `Claude_Opus_5_sysprompt` contributes. |
+| Skip run folders with "smoke" in the name | tables.py:51, scatterplots.ipynb (loop cell) | Yes. `Claude_Opus_5_smoke` has 2 ok calls, and both are byte-identical (`cmp`) to the same files in `Claude_Opus_5_sysprompt`, so without the filter they would be counted twice. |
+| NOTES text for Claude_Opus_5 | report/layout.py:139-146 | Text only. "22 of 24 points" matches the data: sysprompt has 47 of 48 calls (SM4_third ir_stripped diffusion is missing), and SM4_first ir_stripped confusion is `ok` but finish=content_filter with truncated text and no parseable score, so `between(0,1)`/`dropna` drop it. That leaves 22 complete points. |
+
+## Blocking
+None.
+
+## Should fix
+- Calls cut off by the content filter are saved as `status: ok` with `finish: content_filter` (for example SM4_first ir_stripped confusion, and MD5_real asm_stripped confusion in the log). They are kept out only because no score can be parsed. A truncated answer that still contains a parseable score would be counted. Consider also filtering on `finish == "stop"` in tables.py and the notebook.
+- I did not recompute the gap numbers in the NOTES text (ArithOnly about -0.20, SameCFG about -0.11, 0.62 vs 0.93). They are report prose and should be checked against `scores_long.csv` when the report is regenerated.
+
+## Verified (command -> result)
+- `check-approval --gate spec:sm4-md5-lookalikes` -> approved 2026-12-04T08:37:44; `--gate code-plan:sm4-md5-lookalikes` -> approved 2026-12-04T08:37:54.
+- `runs code-version` -> reviewed_commit 67a293e…, uncommitted_reviewed_files [].
+- `git diff --stat b5f35fe..HEAD -- code/` -> 3 files (notebook, layout.py, tables.py), +12/-4; no drive-by edits.
+- `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 31 passed in 0.74s. (With the framework env: 20 passed, 11 errors, ModuleNotFoundError urllib3, an environment issue, as in earlier rounds.)
+- `py_compile layout.py tables.py` -> ok; notebook JSON loads (32 cells).
+- Call counts by (model, status): Claude_Opus_5 -> 4 failed; Claude_Opus_5_smoke -> 2 ok; Claude_Opus_5_sysprompt -> 47 ok.
+- `cmp` of the 2 smoke call files against the sysprompt copies -> identical.
+- Other readers of run folders: only report/trace_snippets.py has no smoke filter. It looks up the files for specific quotes, so a duplicate does not change any count.
+- No evaluation, scoring or pipeline code changed. Outputs still go under reports/ as before.
+
+---
+Hashes re-pinned 2026-12-14 after a message-only history rewrite (trees verified identical).
+Round: fixes for the previous FAIL, diff 3df2371..b5f35fe under code/ (minus plans). Previous rounds kept below.
 
 ## Plan coverage (table)
 | Previous blocking item | Fix | Where | Resolved |
@@ -17,15 +46,15 @@ None.
 - Carried over: record the report scripts' output folder in COMMANDS.md.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> reviewed_commit 840ae624668a745f7d6ca514ce23f77d008ce6ac; uncommitted_reviewed_files [].
-- `git diff --stat b67efb2..HEAD` -> config/sm4_md5.yaml, pipeline/run_llm.py, tests/test_pipeline.py, execution.md only; no drive-by changes. Existing test stubs changed only to accept the new argument.
+- `tools.runs.runs code-version` -> reviewed_commit b5f35fe45815fc2c29bb6487652d2184b1cae18d; uncommitted_reviewed_files [].
+- `git diff --stat 3df2371..HEAD` -> config/sm4_md5.yaml, pipeline/run_llm.py, tests/test_pipeline.py, execution.md only; no drive-by changes. Existing test stubs changed only to accept the new argument.
 - Logic: with no `system_prompt` the request body is `[{"role":"user",...}]`, the same as before 2026-12-14. The new test asserts this, along with the system-first order when the key is set.
 - `~/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 31 passed in 0.77s.
 - `grep Ruling execution.md` -> line 153-154 entry (researcher, 2026-12-14, Opus 5 only).
 
 ---
 VERDICT: FAIL
-Round: diff e9dbb1bb5c2d..b67efb2 under code/ (minus plans). Previous rounds kept below.
+Round: diff 3b8bd23228f3..3df2371 under code/ (minus plans). Previous rounds kept below.
 
 ## Plan coverage (table)
 | Change | Where | In approved plan/spec? |
@@ -43,9 +72,9 @@ Round: diff e9dbb1bb5c2d..b67efb2 under code/ (minus plans). Previous rounds kep
 - Add a test that the default config sends no system message (and that it is sent when the key is set).
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> reviewed_commit b67efb2dda2e2bf2b1dde7a1e30bd572187977e9; uncommitted_reviewed_files [].
+- `tools.runs.runs code-version` -> reviewed_commit 3df237194a2f9e45b2eebeffc497fe55857f4ed7; uncommitted_reviewed_files [].
 - `check-approval --gate code-plan:sm4-md5-lookalikes` / `spec:sm4-md5-lookalikes` -> approved (2026-12-04).
-- `git diff --stat e9dbb1bb5c2d..HEAD -- code/` -> 6 files: run_llm.py (+2/-1), report/{layout.py new, quotes.tsv, tables.py, trace_snippets.py}, analysis/scatterplots.ipynb. No other pipeline/config/evaluator changes.
+- `git diff --stat 3b8bd23228f3..HEAD -- code/` -> 6 files: run_llm.py (+2/-1), report/{layout.py new, quotes.tsv, tables.py, trace_snippets.py}, analysis/scatterplots.ipynb. No other pipeline/config/evaluator changes.
 - `grep open(/write_text/to_csv report/*.py` -> reads runs + config/sm4_md5.yaml, writes only under OUT=argv; no network calls.
 - `~/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 29 passed in 0.87s. (With the framework env Python: 19 passed, 10 errors, ModuleNotFoundError urllib3, an environment issue, not code.)
 - No formula changes; no symbolic_verification spec applicable.
@@ -82,10 +111,10 @@ None.
 - Prompt sha256 vs manifest.csv -> 40/40 match.
 - No symbolic-verification spec needed: no formula changed.
 
-# Round 4 — incremental review of 32964a5 + c04ff9b (vs 8a1f169)
-reviewed_commit: c04ff9bb827056d1f44d86d8f7e28e062a67fe95
+# Round 4 — incremental review of 36202e6 + 74a05f8 (vs 8a1f169)
+reviewed_commit: 74a05f833d9f8013e98ec6870c2f9ea625ba4b25
 VERDICT: PASS
-(Header line 1 updated from f495423 to c04ff9b; rounds 1-3 cover everything up to f495423.)
+(Header line 1 updated from f495423 to 74a05f8; rounds 1-3 cover everything up to f495423.)
 
 ## Plan coverage (table)
 | Item | Implemented | Where | As planned |
@@ -99,21 +128,21 @@ VERDICT: PASS
 None.
 
 ## Should fix
-None. Note: c04ff9b adds analysis notebooks only (code/*/analysis/scatterplots.ipynb). They read results and save figures, and they don't import or change the pipeline.
+None. Note: 74a05f8 adds analysis notebooks only (code/*/analysis/scatterplots.ipynb). They read results and save figures, and they don't import or change the pipeline.
 
 ## Verified (command -> result)
-- `git diff 8a1f169..32964a5 --stat` -> 4 files (config, run_llm.py, test_pipeline.py, execution.md); no drive-by edits.
-- `git diff 32964a5..c04ff9b --stat` -> 2 notebooks only.
+- `git diff 8a1f169..36202e6 --stat` -> 4 files (config, run_llm.py, test_pipeline.py, execution.md); no drive-by edits.
+- `git diff 36202e6..74a05f8 --stat` -> 2 notebooks only.
 - `body["provider"]` is set only `if routing:`, so models without `routing` send exactly the same request as before.
 - Snapshot path: `CFG = CTX.config()` (run_llm.py:27) and models come from `CFG["models"]` (run_llm.py:327), so `routing` comes from the run's config snapshot.
-- `tools.runs.runs code-version` -> reviewed_commit c04ff9b..., uncommitted_reviewed_files [].
+- `tools.runs.runs code-version` -> reviewed_commit 74a05f8..., uncommitted_reviewed_files [].
 - `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
 - No formula changed -> no symbolic-verification spec needed.
 
-# Round 5 — incremental review of c04ff9b..2b9b3cc (config change in a5b9ad5)
-reviewed_commit: 2b9b3cc69afeab1f302af444c2cb294e75a581b1
+# Round 5 — incremental review of 74a05f8..ea61ce6 (config change in 164a202)
+reviewed_commit: ea61ce62582d73644847ba16817f6f51adc964e4
 VERDICT: PASS
-(Header line 1 updated to 2b9b3cc.)
+(Header line 1 updated to ea61ce6.)
 
 ## Plan coverage (table)
 | Item | Implemented | Where | As planned |
@@ -127,21 +156,21 @@ None.
 None.
 
 ## Verified (command -> result)
-- `git diff --stat c04ff9b..HEAD` -> under code/: only sm4_md5.yaml and analysis/scatterplots.ipynb (notebook commits 63aab37, 2a8d1a8, 0a42cb0); no pipeline/ or tests/ change. Other files: execution.md and this review.
+- `git diff --stat 74a05f8..HEAD` -> under code/: only sm4_md5.yaml and analysis/scatterplots.ipynb (notebook commits 7cca170, 88290e2, dcd5cb4); no pipeline/ or tests/ change. Other files: execution.md and this review.
 - YAML parse -> models with routing: DeepSeek_V4_Flash, Nemotron_3_Nano_30B, Nemotron_3_Super_120B, Kimi_K2.7_Code, Kimi_K3, each {'ignore': ['Relace']}.
-- `tools.runs.runs code-version` -> reviewed_commit 2b9b3cc..., uncommitted_reviewed_files [].
+- `tools.runs.runs code-version` -> reviewed_commit ea61ce6..., uncommitted_reviewed_files [].
 - `~/miniconda3/envs/firmware/bin/python -m pytest -q code/sm4-md5-lookalikes/tests` -> 24 passed in 0.58s.
 
-# Round 6 — incremental review of 2b9b3cc..54b4007
-reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969
+# Round 6 — incremental review of ea61ce6..208f988
+reviewed_commit: 208f988d2df4aff5ac47f0a6c29af7766c363a62
 VERDICT: PASS
-(Header line 1 updated from 2b9b3cc to 54b4007. Rounds 1-5 cover everything up to 2b9b3cc.)
+(Header line 1 updated from ea61ce6 to 208f988. Rounds 1-5 cover everything up to ea61ce6.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| `routing: {ignore: [Relace]}` for DeepSeek_V4_Pro (e0fbcd6) | yes | config/sm4_md5.yaml:62-63 | yes. Uses the routing mechanism reviewed in round 4, as for the models in round 5. The researcher decided on 2026-12-04 to retry V4 Pro's 28 failed calls without Relace. |
-| Scatter notebook (01eeb87, f40bc8e, 189b7ff, 149e3db, 54b4007) | yes | analysis/scatterplots.ipynb | Analysis only. It reads run outputs and writes PNGs/GIFs under `OUT = ROOT / "reports/sm4-md5-lookalikes/figures/scatter"`. It is not imported by the pipeline. |
+| `routing: {ignore: [Relace]}` for DeepSeek_V4_Pro (c51eb3e) | yes | config/sm4_md5.yaml:62-63 | yes. Uses the routing mechanism reviewed in round 4, as for the models in round 5. The researcher decided on 2026-12-04 to retry V4 Pro's 28 failed calls without Relace. |
+| Scatter notebook (6dcea0e, 9a466f1, 26884ad, accaafb, 208f988) | yes | analysis/scatterplots.ipynb | Analysis only. It reads run outputs and writes PNGs/GIFs under `OUT = ROOT / "reports/sm4-md5-lookalikes/figures/scatter"`. It is not imported by the pipeline. |
 
 ## Blocking
 None.
@@ -151,22 +180,22 @@ None.
 - Gate check: `check-approval --gate spec:sm4-md5-lookalikes` (and `code-plan:`) returns "not in config gates.registry". The registry keys are templated (`"spec:{exp}"`), and state.json holds the expanded names `spec:sm4-md5-lookalikes` and `code-plan:sm4-md5-lookalikes`. This looks like a template-expansion problem in the CLI, not missing approvals. It was not verified through the tool.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: 54b4007cf00ed7cad4b5e96dd7d771a11433d969`, `uncommitted_reviewed_files: []`.
-- `git diff --stat 2b9b3cc..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+2/-1) and analysis/scatterplots.ipynb. Excluding analysis/, only the config file changed.
-- `git diff 2b9b3cc..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro entry gaining `routing: {ignore: [Relace]}`.
+- `tools.runs.runs code-version` -> `reviewed_commit: 208f988d2df4aff5ac47f0a6c29af7766c363a62`, `uncommitted_reviewed_files: []`.
+- `git diff --stat ea61ce6..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+2/-1) and analysis/scatterplots.ipynb. Excluding analysis/, only the config file changed.
+- `git diff ea61ce6..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro entry gaining `routing: {ignore: [Relace]}`.
 - Notebook diff grep for savefig/write/open -> outputs only to OUT (reports/.../figures/scatter) via savefig and PillowWriter. No pipeline code is touched.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.68s.
 
-# Round 7 — incremental review of 54b4007..3fb7f20
-reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67
+# Round 7 — incremental review of 208f988..93d9e35
+reviewed_commit: 93d9e35587edb83b3199fa04c3b93cfd502a9d72
 VERDICT: PASS
-(Header line 1 updated from 54b4007 to 3fb7f20. Rounds 1-6 cover everything up to 54b4007.)
+(Header line 1 updated from 208f988 to 93d9e35. Rounds 1-6 cover everything up to 208f988.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| Kimi_K2.7_Code routing becomes `{ignore: [Relace, SiliconFlow]}` (3fb7f20) | yes | config/sm4_md5.yaml:75-76 | yes. Same routing mechanism as rounds 4-6. The researcher decided this on 2026-12-04 because SiliconFlow caps output at 8192 tokens. |
-| project.yaml id_format commits (1b913d7, 30d7bcc, 71a399a, 4f9842e, e13f3e4) | n/a | project.yaml | Not under review paths. The net diff 54b4007..HEAD shows no project.yaml change (the id_format was restored). |
+| Kimi_K2.7_Code routing becomes `{ignore: [Relace, SiliconFlow]}` (93d9e35) | yes | config/sm4_md5.yaml:75-76 | yes. Same routing mechanism as rounds 4-6. The researcher decided this on 2026-12-04 because SiliconFlow caps output at 8192 tokens. |
+| project.yaml id_format commits (8f2d047, dc2e42d, 10b8cd1, 45c6aa5, f7e4f5f) | n/a | project.yaml | Not under review paths. The net diff 208f988..HEAD shows no project.yaml change (the id_format was restored). |
 
 ## Blocking
 None.
@@ -175,24 +204,24 @@ None.
 - If execution.md doesn't record the SiliconFlow exclusion for Kimi_K2.7_Code yet, add it there.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: 3fb7f20dc3b71a8805422642a64f0d3bd1a6df67`, `uncommitted_reviewed_files: []`.
-- `git diff --stat 54b4007..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+1/-1).
-- `git diff 54b4007..HEAD -- config/` -> the only change is the Kimi_K2.7_Code routing line.
-- `git diff --stat 54b4007..HEAD` (whole repo) -> config, review file, execution.md. No net project.yaml change.
+- `tools.runs.runs code-version` -> `reviewed_commit: 93d9e35587edb83b3199fa04c3b93cfd502a9d72`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 208f988..HEAD -- code (minus plans/progress)` -> only config/sm4_md5.yaml (+1/-1).
+- `git diff 208f988..HEAD -- config/` -> the only change is the Kimi_K2.7_Code routing line.
+- `git diff --stat 208f988..HEAD` (whole repo) -> config, review file, execution.md. No net project.yaml change.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.58s.
 
-# Round 8 — incremental review of 3fb7f20..525ed95
-reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551
+# Round 8 — incremental review of 93d9e35..c5d61c9
+reviewed_commit: c5d61c9014bfc4ccd1e97ee6dc9162c7126d4a91
 VERDICT: PASS
-(Header line 1 updated from 3fb7f20 to 525ed95. Rounds 1-7 cover everything up to 3fb7f20.)
+(Header line 1 updated from 93d9e35 to c5d61c9. Rounds 1-7 cover everything up to 93d9e35.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| DeepSeek_V4_Pro routing becomes `{ignore: [Relace, SiliconFlow]}` (525ed95) | yes | config/sm4_md5.yaml:62-63 | yes. Same routing mechanism as rounds 4-7. The researcher decided this on 2026-12-04 and it is logged in execution.md. |
-| Notebook now includes DeepSeek_V4_Pro (819eb39): EXCLUDE = {Gemma4_26B, Gemma4_31B} | yes | analysis/scatterplots.ipynb | Analysis only |
-| Ladder GIFs keep earlier variants faded and label points with values only (c6c72eb, f189a77) | yes | analysis/scatterplots.ipynb | Analysis only. Output paths are unchanged (no new savefig/save/open targets in the diff). |
-| project.yaml id_format commits (065e56e, c69b617) | n/a | project.yaml | No net change 3fb7f20..HEAD |
+| DeepSeek_V4_Pro routing becomes `{ignore: [Relace, SiliconFlow]}` (c5d61c9) | yes | config/sm4_md5.yaml:62-63 | yes. Same routing mechanism as rounds 4-7. The researcher decided this on 2026-12-04 and it is logged in execution.md. |
+| Notebook now includes DeepSeek_V4_Pro (a271efb): EXCLUDE = {Gemma4_26B, Gemma4_31B} | yes | analysis/scatterplots.ipynb | Analysis only |
+| Ladder GIFs keep earlier variants faded and label points with values only (3018571, 3cff64a) | yes | analysis/scatterplots.ipynb | Analysis only. Output paths are unchanged (no new savefig/save/open targets in the diff). |
+| project.yaml id_format commits (e732c5a, 604925c) | n/a | project.yaml | No net change 93d9e35..HEAD |
 
 ## Blocking
 None.
@@ -201,24 +230,24 @@ None.
 None.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: 525ed950c07791622a35687f5146ac4262adc551`, `uncommitted_reviewed_files: []`.
-- `git diff --stat 3fb7f20..HEAD` -> notebook, config (+1/-1), review file, execution.md. No project.yaml change and no other code.
-- `git diff 3fb7f20..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro routing line.
+- `tools.runs.runs code-version` -> `reviewed_commit: c5d61c9014bfc4ccd1e97ee6dc9162c7126d4a91`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 93d9e35..HEAD` -> notebook, config (+1/-1), review file, execution.md. No project.yaml change and no other code.
+- `git diff 93d9e35..HEAD -- config/` -> the only change is the DeepSeek_V4_Pro routing line.
 - Notebook diff grep for EXCLUDE/savefig/save/open -> only the EXCLUDE change. No new output targets.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 24 passed in 0.61s.
 
-# Round 9 — incremental review of 525ed95..417ea7e (6d31ef0, b9a722a, 43831b4, 417ea7e)
-reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584
+# Round 9 — incremental review of c5d61c9..10489a3 (6b6d645, 5cbb835, d31a0c6, 10489a3)
+reviewed_commit: 10489a3af8ff25e8ae7d46a7869c9e5f3a0d4b0b
 VERDICT: PASS
-(Header line 1 updated from 525ed95 to 417ea7e. Rounds 1-8 cover everything up to 525ed95. Logged in execution.md as a deviation chosen by the researcher, 2026-12-09.)
+(Header line 1 updated from c5d61c9 to 10489a3. Rounds 1-8 cover everything up to c5d61c9. Logged in execution.md as a deviation chosen by the researcher, 2026-12-09.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| 3 Claude models (Haiku/Sonnet/Opus 5.5), openrouter, family Claude, runs 1 (6d31ef0) | yes | config/sm4_md5.yaml:84-88 | yes. The schema matches run_llm.py (label/provider/model_id/family/rpm/runs; routing is optional via .get). `--models` matches exact labels (run_llm.py:334). |
-| report/ helpers (b9a722a) | yes | report/tables.py, trace_snippets.py, quotes.tsv | Researcher's analysis scripts. Not imported by the pipeline. |
-| MD5_real reference: Makefile + embench_md5/ (43831b4) | yes | MD5_real/Makefile, embench_md5/ | yes. The sources are byte-identical to the benchmark's Embench copy. Built with gcc 13.3 -O3, like SM4_real. |
-| `references: [MD5_real]`, MD5_real_O3 in programs (417ea7e) | yes | config/sm4_md5.yaml:8-9 | yes |
+| 3 Claude models (Haiku/Sonnet/Opus 5.5), openrouter, family Claude, runs 1 (6b6d645) | yes | config/sm4_md5.yaml:84-88 | yes. The schema matches run_llm.py (label/provider/model_id/family/rpm/runs; routing is optional via .get). `--models` matches exact labels (run_llm.py:334). |
+| report/ helpers (5cbb835) | yes | report/tables.py, trace_snippets.py, quotes.tsv | Researcher's analysis scripts. Not imported by the pipeline. |
+| MD5_real reference: Makefile + embench_md5/ (d31a0c6) | yes | MD5_real/Makefile, embench_md5/ | yes. The sources are byte-identical to the benchmark's Embench copy. Built with gcc 13.3 -O3, like SM4_real. |
+| `references: [MD5_real]`, MD5_real_O3 in programs (10489a3) | yes | config/sm4_md5.yaml:8-9 | yes |
 | build_extract.sh builds SM4_<v> + references, checks the MD5_real exit code is 0, takes the prompt count from the config, and fails on a changed existing prompt | yes | pipeline/build_extract.sh | yes, see notes below |
 | extract_asm.py / lift_ir.py select binaries from config programs | yes | extract_asm.py:108, lift_ir.py:102 | yes |
 | run_llm.py `--programs` via select_rows() | yes | run_llm.py:307-311, 327, 334 | yes. It filters by program, then applies --limit. |
@@ -243,23 +272,23 @@ None.
 - Optional: make the prompt guard also fail when an old prompt disappears.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: 417ea7e316d176cc2e78b5990916796531d26584`, `uncommitted_reviewed_files: []`.
-- `git diff --stat 525ed95..HEAD` -> MD5_real/Makefile, embench_md5/*, config, pipeline/{build_extract.sh, build_prompts.py (docstring), extract_asm.py, lift_ir.py, run_llm.py}, tests, report/*, notebook, review file, execution.md. No project.yaml change and no other code.
+- `tools.runs.runs code-version` -> `reviewed_commit: 10489a3af8ff25e8ae7d46a7869c9e5f3a0d4b0b`, `uncommitted_reviewed_files: []`.
+- `git diff --stat c5d61c9..HEAD` -> MD5_real/Makefile, embench_md5/*, config, pipeline/{build_extract.sh, build_prompts.py (docstring), extract_asm.py, lift_ir.py, run_llm.py}, tests, report/*, notebook, review file, execution.md. No project.yaml change and no other code.
 - `cmp` of the 8 embench_md5 files against ~/Research/firmware/Dataset/firmware_codes/embench-iot (src/md5sum, support/, config/native/boards/default) -> all identical.
 - MD5_real scratch build: gcc 13.3.0, exit 0. `nm` T/t list diff vs md5sum_O3_unstripped -> empty.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
 
-# Round 10 — incremental review of 417ea7e..a2ce755 (6d75120: MD5_real build outputs + 8 prompts)
-reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937
+# Round 10 — incremental review of 10489a3..5565169 (6f43149: MD5_real build outputs + 8 prompts)
+reviewed_commit: 556516994e16d9ce43f68a4402eefb0b4a6e99f1
 VERDICT: FAIL
-(Header lines 1-2 updated to a2ce755 / FAIL, so that the file's first verdict line reflects this round.)
+(Header lines 1-2 updated to 5565169 / FAIL, so that the file's first verdict line reflects this round.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| MD5_real binaries, ASM, IR (6d75120) | yes | data/bin, data/asm, data/ir `*/MD5_real_O3*` | **no**: the stripped IR contains an algorithm name (see Blocking) |
+| MD5_real binaries, ASM, IR (6f43149) | yes | data/bin, data/asm, data/ir `*/MD5_real_O3*` | **no**: the stripped IR contains an algorithm name (see Blocking) |
 | 8 MD5_real_O3 prompts + 8 manifest rows | yes | prompts/, prompts/manifest.csv:42-49 | additions only. The sha256 values match. |
-| project.yaml id_format commits (21b1ee3, a2ce755) | n/a | project.yaml | no net change |
+| project.yaml id_format commits (5fd1db1, 5565169) | n/a | project.yaml | no net change |
 
 ## Blocking
 1. **The algorithm name leaks into the stripped MD5 inputs.** `assert()` in Embench's beebsc.c embeds `__FILE__`. Because the Makefile compiles `../embench_md5/support/beebsc.c`, the string "md5" ends up in the binary's .rodata:
@@ -279,26 +308,26 @@ VERDICT: FAIL
 - The round-9 should-fixes still stand (Claude temperature+reasoning probe, notebook VARIANTS).
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: a2ce755dea83567511ce7867a55a5f2fb2772937`, `uncommitted_reviewed_files: []`.
-- `git diff --numstat --diff-filter=MDR 417ea7e..HEAD` -> only manifest.csv (+8/-0), review file and execution.md. All code changes are additions.
-- `git show 417ea7e:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical (header + 40 old rows). `git diff --quiet 417ea7e..HEAD` on the 40 old prompt files -> no change.
+- `tools.runs.runs code-version` -> `reviewed_commit: 556516994e16d9ce43f68a4402eefb0b4a6e99f1`, `uncommitted_reviewed_files: []`.
+- `git diff --numstat --diff-filter=MDR 10489a3..HEAD` -> only manifest.csv (+8/-0), review file and execution.md. All code changes are additions.
+- `git show 10489a3:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical (header + 40 old rows). `git diff --quiet 10489a3..HEAD` on the 40 old prompt files -> no change.
 - Manifest sha256 vs `sha256sum` of each file (after stripping the CSV's CRLF) -> all 48 match. The manifest has 49 lines.
 - `grep -ciE 'md5|sms4|sm4|lucifer|sbox|_at_'` -> stripped ASM 0; stripped IR 1 and the two stripped IR prompts 1 each, all on the `embench_md5` path.
 - `grep -c '^define'` on the MD5 IR -> unstripped 15, stripped 14. `our_functions(data/bin/unstripped/MD5_real_O3)` -> 15. ASM labels -> 13 in both views.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 27 passed in 0.58s.
 
-# Round 11 — review of a2ce755..fbdab49 (07eeaf5, a5b647b, fbdab49)
-reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024
+# Round 11 — review of 5565169..8db8a94 (caf0648, 2a1cf0d, 8db8a94)
+reviewed_commit: 8db8a94323e31167758c9e006d5261a7f7ab237b
 VERDICT: PASS
-(Header lines 1-2 updated to fbdab49 / PASS.)
+(Header lines 1-2 updated to 8db8a94 / PASS.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
-| Round-10 blocking 1: embench_md5 -> embench_iot, Makefile `E` updated (07eeaf5) | yes | MD5_real/Makefile:4,12, embench_iot/* | yes. All 8 source files are git renames at 100% similarity, so no code changed. |
-| Round-10 blocking 2: test for algorithm names in stripped inputs/prompts (07eeaf5) | yes | tests/test_pipeline.py:263-273 | yes. It scans data/asm/stripped, data/ir/stripped and prompts/*_stripped__*, asserts that MD5_real_O3 is included, and uses the pattern md5/sms4/sm4/lucifer/sbox/`@…_at_<hex>`, case-insensitive. |
-| Claude entries = matrix versions Haiku 4.5 / Sonnet 5 / Opus 5, runs 1 (a5b647b) | yes | config/sm4_md5.yaml:84-88, test updated | yes. Logged in execution.md. The 5.5 pilot answers are kept out of the results. |
-| MD5_real rebuild (fbdab49) | yes | data/bin/*/MD5_real_O3, data/ir/*/MD5_real_O3.ll, the 4 MD5 IR prompts, 4 manifest rows | yes. The only content change is the embedded path line. |
+| Round-10 blocking 1: embench_md5 -> embench_iot, Makefile `E` updated (caf0648) | yes | MD5_real/Makefile:4,12, embench_iot/* | yes. All 8 source files are git renames at 100% similarity, so no code changed. |
+| Round-10 blocking 2: test for algorithm names in stripped inputs/prompts (caf0648) | yes | tests/test_pipeline.py:263-273 | yes. It scans data/asm/stripped, data/ir/stripped and prompts/*_stripped__*, asserts that MD5_real_O3 is included, and uses the pattern md5/sms4/sm4/lucifer/sbox/`@…_at_<hex>`, case-insensitive. |
+| Claude entries = matrix versions Haiku 4.5 / Sonnet 5 / Opus 5, runs 1 (2a1cf0d) | yes | config/sm4_md5.yaml:84-88, test updated | yes. Logged in execution.md. The 5.5 pilot answers are kept out of the results. |
+| MD5_real rebuild (8db8a94) | yes | data/bin/*/MD5_real_O3, data/ir/*/MD5_real_O3.ll, the 4 MD5 IR prompts, 4 manifest rows | yes. The only content change is the embedded path line. |
 | Round-10 should-fix: function-coverage gap recorded | yes | execution.md "Review round 10 FAIL and fix" | yes (15 / 14 / 13 / 13 functions, md5 present in all views) |
 
 ## Blocking
@@ -309,25 +338,25 @@ None.
 - Notebook VARIANTS/NAME still lack MD5_real_O3 (known follow-up).
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: fbdab494d8a3893c4cb37eb34b6d40a6cd0f4024`, `uncommitted_reviewed_files: []`.
-- `git diff --name-status -M a2ce755..HEAD` -> the embench_iot files are R100. The modified files are only the Makefile, config, tests, the MD5_real bins, its 2 IR files, its 4 IR prompts and manifest.csv. Outside code/: execution.md and the review file only.
-- `git diff a2ce755..HEAD -- prompts data/ir` -> each changed text file has the single line `../embench_md5/support/beebsc.c` -> `../embench_iot/support/beebsc.c`, plus the 4 MD5 IR manifest rows (new sha256 values, same char counts).
+- `tools.runs.runs code-version` -> `reviewed_commit: 8db8a94323e31167758c9e006d5261a7f7ab237b`, `uncommitted_reviewed_files: []`.
+- `git diff --name-status -M 5565169..HEAD` -> the embench_iot files are R100. The modified files are only the Makefile, config, tests, the MD5_real bins, its 2 IR files, its 4 IR prompts and manifest.csv. Outside code/: execution.md and the review file only.
+- `git diff 5565169..HEAD -- prompts data/ir` -> each changed text file has the single line `../embench_md5/support/beebsc.c` -> `../embench_iot/support/beebsc.c`, plus the 4 MD5 IR manifest rows (new sha256 values, same char counts).
 - `grep -liE 'md5|sms4|sm4|lucifer|sbox|_at_' data/asm/stripped/* data/ir/stripped/* prompts/*_stripped__*.txt` -> no files. `strings data/bin/stripped/MD5_real_O3 | grep -iE 'md5|sm4'` -> only `../embench_iot/support/beebsc.c` (no match on the names).
-- `git show 417ea7e:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical. `git diff --quiet 417ea7e..HEAD` on the 40 SM4 prompt files -> unchanged.
+- `git show 10489a3:.../manifest.csv | cmp - <(head -41 manifest.csv)` -> identical. `git diff --quiet 10489a3..HEAD` on the 40 SM4 prompt files -> unchanged.
 - Manifest sha256 vs `sha256sum` (CRLF stripped) -> all 48 match.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 28 passed in 0.76s.
 
-# Round 12 — review of fbdab49..e9dbb1b
-reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae
+# Round 12 — review of 8db8a94..3b8bd23
+reviewed_commit: 3b8bd23228f35e6d70c418f5ca807a25bf21e339
 VERDICT: PASS
-(Header lines 1-2 updated to e9dbb1b / PASS.)
+(Header lines 1-2 updated to 3b8bd23 / PASS.)
 
 ## Plan coverage (table)
 | Change | Implemented | Where | As planned |
 |---|---|---|---|
 | Gemini_3.5_Flash (google/gemini-3.5-flash) and Gemini_3.1_Pro (google/gemini-3.1-pro-preview): openrouter, family Gemini, runs 1. Header comment says 21 models. | yes | config/sm4_md5.yaml:91-94 | yes. Logged in execution.md. The schema matches run_llm.py (label/provider/model_id/family/rpm/runs; routing is optional). |
 | New test test_openrouter_gemini_models_single_run | yes | tests/test_pipeline.py:276-281 | yes |
-| project.yaml id_format commits | n/a | project.yaml | no net change fbdab49..HEAD |
+| project.yaml id_format commits | n/a | project.yaml | no net change 8db8a94..HEAD |
 
 ## Blocking
 None.
@@ -337,7 +366,7 @@ None.
 - The 17 runs prepared under round 11 hold config snapshots without the Gemini entries. That is expected, and the snapshots are unaffected because the earlier entries are unchanged.
 
 ## Verified (command -> result)
-- `tools.runs.runs code-version` -> `reviewed_commit: e9dbb1bb5c2d875e0998c3af4e78e5babed5a9ae`, `uncommitted_reviewed_files: []`.
-- `git diff --stat fbdab49..HEAD` -> config (+5/-1), tests (+8), execution.md, review file. No other code changed.
+- `tools.runs.runs code-version` -> `reviewed_commit: 3b8bd23228f35e6d70c418f5ca807a25bf21e339`, `uncommitted_reviewed_files: []`.
+- `git diff --stat 8db8a94..HEAD` -> config (+5/-1), tests (+8), execution.md, review file. No other code changed.
 - Python: 21 models with unique labels. Exact-label `--models Gemini_3.5_Flash,Gemini_3.1_Pro` filter (the same expression as run_llm.py) -> both selected. Gemini_3.5_Flash_Lite is not matched, because labels are split on commas and compared exactly. There are 8 families, unchanged, so the notebook's 7-colour FAM_COL (Gemma excluded) is still enough.
 - `/home/ananyaa/miniconda3/envs/firmware/bin/python -m pytest code/sm4-md5-lookalikes/tests -q` -> 29 passed in 0.77s.
